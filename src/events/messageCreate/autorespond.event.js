@@ -162,29 +162,33 @@ module.exports = class AutoRespondEvent extends EventScript {
     if (message.author.id === client.user.id) { return }
     let guild = await this.getGuild(client, message)
     if (message.author.id === guild?.ownerId) { return }
-    if (
-      [
-        "1450159772622913628" // ZDoI Rando Community
-      ].includes(guild.id)
-    ) {
-      if (
-        [
-          "1450373860460462161", // vc-text
-          "1450163849394258013" // multiplayer-vc-text
-        ].includes(message.channel.id)
-      ) {
-        await message.delete()
+    let webhooks = await guild.fetchWebhooks()
+    if (webhooks) {
+      let webhookIds = webhooks
+        .map(
+          w => w.id
+        )
+      if (webhookIds) {
+        if (webhookIds.includes(message.author.id)) { return }
       }
-    } else if (
-      [
-        "1300236759606497310" // Yuki TV
-      ].includes(guild.id)
-    ) {
-      if (
-        [
-          "1571373545680801893" // Adult Rules
-        ].includes(message.channel.id)
-      ) {
+    }
+    let scrubbed = {
+      "1450159772622913628": [  // ZDoI Rando Community
+        "1450373860460462161",  // vc-text
+        "1450163849394258013",  // multiplayer-vc-text
+        ""
+      ],
+      "1300236759606497310": [  // YukiTV
+        "1571373545680801893",  // Adult Rules
+        ""
+      ],
+      "1461755413270626560": [  // Rookbot Sandbox
+        "1576720140249333980",  // Scrubbed
+        ""
+      ]
+    }
+    if (guild.id in scrubbed) {
+      if (scrubbed[guild.id].contains(message.channel.id)) {
         await message.delete()
       }
     }

@@ -707,6 +707,16 @@
       "instanceClassName": "BatchModCommand",
       "parentClassName": "BotDevCommand"
     },
+    "guildboosts": {
+      "name": "guildboosts",
+      "category": "mod",
+      "description": "Guild Boosts",
+      "options": [],
+      "access": "Mod",
+      "segment": "local",
+      "instanceClassName": "GuildBoostsCommand",
+      "parentClassName": "ModCommand"
+    },
     "guildinvite": {
       "name": "guildinvite",
       "category": "mod",

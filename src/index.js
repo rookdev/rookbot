@@ -2,9 +2,13 @@
 // Set up env vars
 require('@dotenvx/dotenvx').config()
 
-const DO_FLUXER   = true
-const DO_DISCORD  = true
-const DO_STOAT    = true
+let DO_FLUXER   = true
+let DO_DISCORD  = true
+let DO_STOAT    = true
+
+DO_FLUXER   = false
+// DO_DISCORD  = false
+DO_STOAT    = false
 
 const { REST } = require('@discordjs/rest')
 const { WebSocketManager } = require('@discordjs/ws')

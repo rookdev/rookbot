@@ -72,6 +72,13 @@
       "platforms": [
         "discord"
       ]
+    },
+    "logDeletedInvite": {
+      "label": "Invite Deleted",
+      "description": "Log to a channel and to disk when an invite is deleted",
+      "platforms": [
+        "discord"
+      ]
     }
   },
   "messageCreate": {

@@ -301,16 +301,16 @@ async function getGuild(client, parent) {
 }
 
 module.exports = {
-  searchCache,
-  getCache,
-  getCachedChannel,
-  getCachedEmoji,
-  getCachedGuild,
-  getCachedGuilds,
-  getCachedMember,
-  getCachedRole,
-  getCachedUser,
-  getCachedUsers,
-  getGuild,
-  getProp
+  searchCache,      // (cacheType, collection, cacheID)
+  getCache,         // (client, parent, cacheType, cacheTest)
+  getCachedChannel, // (client, guild, channelName)
+  getCachedEmoji,   // (client, guild, emojiName)
+  getCachedGuild,   // (client, guildName)
+  getCachedGuilds,  // (client)
+  getCachedMember,  // (client, guild, memberName)
+  getCachedRole,    // (client, guild, roleName)
+  getCachedUser,    // (client, userName)
+  getCachedUsers,   // (client)
+  getGuild,         // (client, parent)
+  getProp           // (client, parent, propName)
 }
