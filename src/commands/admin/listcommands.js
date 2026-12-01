@@ -26,7 +26,6 @@ module.exports = class ListCommandsCommand extends AdminCommand {
       description: "List Commands",
       flags: {
         domain: [
-          "bot",
           "guild"
         ]
       },

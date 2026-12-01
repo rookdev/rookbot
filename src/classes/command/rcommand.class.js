@@ -746,7 +746,10 @@ class RookCommand {
           (this.flags["domain"].contains("guild"))
         ) {
           // Must be run in Guild
-          doSend = false
+          this.error = true
+          this.props.error = true
+          this.props.description = []
+          this.props.description.push("Must be run in Guild")
         }
       }
     }

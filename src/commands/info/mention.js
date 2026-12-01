@@ -7,6 +7,7 @@ module.exports = class InfoMentionCommand extends MentionCommand {
       description: "Mention Info",
       flags: {
         domain: [
+          "bot",
           "guild"
         ]
       },

@@ -401,55 +401,59 @@ module.exports = class SeedAnnounceIndexCommand extends RookCommand {
     // Get the Pinger role
     let roleObject = null
     let interactionGuild = await this.getGuild(client, interaction)
-    // DB
-    let dbRes = await dbFuncs.getDB(
-      interactionGuild.id,
-      "roleIDs"
-    )
-    let roleIDs = dbRes[0]
-    let messages = dbRes[1]
-    // /DB
 
-    if (roleIDs) {
-      // If no role, try the one listed in the guild DB
-      if (roleID == 0) {
-        if (roleIDs[randomizer]) {
-          // roleIDs[randomizer]
-          this.messages.push(`Found Game-Specific Pingable Role ID for ${mentionFuncs.guildMention(interactionGuild.name, interactionGuild.id, { showID: true, oneLine: true, textOnly: true })}`)
-          roleID = roleIDs[randomizer]
-        } else if (roleIDs["pingable-multiplayer-role"]) {
-          // roleIDs[pingable-multiplayer-role]
-          this.messages.push(`Found Pingable Role ID for ${mentionFuncs.guildMention(interactionGuild.name, interactionGuild.id, { showID: true, oneLine: true, textOnly: true })}`)
-          roleID = roleIDs["pingable-multiplayer-role"]
-        }          
-      }
-    }
+    if (interactionGuild) {
+      // DB
+      let dbRes = await dbFuncs.getDB(
+        interactionGuild.id,
+        "roleIDs"
+      )
+      let roleIDs = dbRes[0]
+      let messages = dbRes[1]
+      // /DB
 
-    if (roleID != 0) {
-      // If we've got a role, try to find it
-      roleID = roleID.replace(/[<#@&!>]/g, '')
-      if (globalFuncs.isStoat(client)) {
-        roleObject = await interactionGuild.roles.cache.get(roleID)
-      } else {
-        // "discord"
-        roleObject = await this.getCache(client, interactionGuild, "roles", roleID)
+      if (roleIDs) {
+        // If no role, try the one listed in the guild DB
+        if (roleID == 0) {
+          if (roleIDs[randomizer]) {
+            // roleIDs[randomizer]
+            this.messages.push(`Found Game-Specific Pingable Role ID for ${mentionFuncs.guildMention(interactionGuild.name, interactionGuild.id, { showID: true, oneLine: true, textOnly: true })}`)
+            roleID = roleIDs[randomizer]
+          } else if (roleIDs["pingable-multiplayer-role"]) {
+            // roleIDs[pingable-multiplayer-role]
+            this.messages.push(`Found Pingable Role ID for ${mentionFuncs.guildMention(interactionGuild.name, interactionGuild.id, { showID: true, oneLine: true, textOnly: true })}`)
+            roleID = roleIDs["pingable-multiplayer-role"]
+          }          
+        }
       }
-      if (!roleObject) {
-        this.error = true
-        this.messages.push(`Role doesn't exist in '${interactionGuild.name}' with ID of '${roleID}'`)
-        this.props.description = `Role doesn't exist in ${italic(interactionGuild?.name)} with ID of '${roleID}'.`
-        return false
-      } else {
-        this.messages.push(`Role Found`)
-      }
-    }
 
-    // Build the Pinger
-    if (roleObject && (roleID != 0)) {
-      this.messages.push("Do Ping")
-      this.content = roleMention(roleID)
-      this.messages.push(`Role Ping: On`)
-      this.props.description.push(`🔔${roleMention(roleID)}`)
+      if (roleID != 0) {
+        // If we've got a role, try to find it
+        roleID = roleID.replace(/[<#@&!>]/g, '')
+        if (globalFuncs.isStoat(client)) {
+          roleObject = await interactionGuild.roles.cache.get(roleID)
+        } else {
+          // "discord"
+          roleObject = await this.getCache(client, interactionGuild, "roles", roleID)
+        }
+        if (!roleObject) {
+          this.error = true
+          this.messages.push(`Role doesn't exist in '${interactionGuild.name}' with ID of '${roleID}'`)
+          this.props.description = `Role doesn't exist in ${italic(interactionGuild?.name)} with ID of '${roleID}'.`
+          return false
+        } else {
+          this.messages.push(`Role Found`)
+        }
+      }
+
+      // Build the Pinger
+      if (roleObject && (roleID != 0)) {
+        this.messages.push("Do Ping")
+        this.content = roleMention(roleID)
+        this.messages.push(`Role Ping: On`)
+        this.props.description.push(`🔔${roleMention(roleID)}`)
+      }
+
     }
 
     // Add the Announcement
@@ -483,7 +487,7 @@ module.exports = class SeedAnnounceIndexCommand extends RookCommand {
 
     // Setup
     let setupLink = ""
-    if (interactionGuild.name.indexOf("ZDoI") > -1) {
+    if (interactionGuild?.name.indexOf("ZDoI") > -1) {
       let setupLinks = {
         "m3maprando": "https://discord.com/channels/1450159772622913628/1465896350465130546/1465896350465130546",
         "z3m3": "https://discord.com/channels/1450159772622913628/1465896350465130546/1465896350465130546"

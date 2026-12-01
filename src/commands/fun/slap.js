@@ -78,7 +78,7 @@ module.exports = class SlapCommand extends RookCommand {
     this.props.description = italic(`${user} slaps ${mentionFuncs.userMention(targetId)} around ${distance} with ${item}`)
     let target = await this.getCache(client, interactionGuild, "members", targetId)
     if (target) {
-      let avatar = await target.displayAvatarURL( { size: 128 })
+      let avatar = await target.displayAvatarURL({ size: 128 })
       this.props.entities.target = { avatar }
     }
 

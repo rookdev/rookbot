@@ -94,7 +94,6 @@
       "instanceClassName": "ListCommandsCommand",
       "parentClassName": "AdminCommand",
       "domain": [
-        "bot",
         "guild"
       ]
     },

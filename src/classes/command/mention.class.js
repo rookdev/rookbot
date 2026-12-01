@@ -720,32 +720,39 @@ class MentionCommand extends RookCommand {
       // User
       case "user":
         targetMention = mentionFuncs.userMention(targetId)
-        if (guild) {
-          // Get Guild Member
-          try {
-            targetMember = await this.getCache(client, guild, "members", targetId)
-          } catch(err) {
-            // this.messages.push(err)
-          }
-          if (targetMember) {
-            if (!targetMember?.user) {
-              break
-            }
+
+        // Get Guild Member
+        try {
+          targetMember = await this.getCache(client, guild, "members", targetId)
+        } catch(err) {
+          // this.messages.push(err)
+        }
+        if (!targetMember) {
+          targetMember = await this.getCache(client, client, "users", targetId)
+        }
+        if (targetMember) {
+          if (targetMember?.user) {
             await targetMember.user.fetch()
-            specs = {}
-            specs.nickname      = targetMember?.nickname                ?? targetMember.displayName
-            specs.displayName   = targetMember.displayName
-            specs.globalName    = targetMember?.user?.globalName        ?? targetMember?.user?.tag      ?? "??"
-            specs.username      = targetMember?.user?.tag               ?? targetMember?.user?.username ?? "??"
-            specs.discriminator = targetMember?.user?.discriminator  ?? "0000"
-            if (specs.username != "??") {
-              specs.name = specs.username
-            } else if (targetMember?.user?.username) {
-              specs.name = `${targetMember.user.username}#${targetMember.user.discriminator}`
+          } else {
+            targetMember = {
+              user: targetMember
             }
+          }
+          specs = {}
+          specs.nickname      = targetMember?.nickname                ?? targetMember?.displayName
+          specs.displayName   = targetMember?.displayName
+          specs.globalName    = targetMember?.user?.globalName        ?? targetMember?.user?.tag      ?? "??"
+          specs.username      = targetMember?.user?.tag               ?? targetMember?.user?.username ?? "??"
+          specs.discriminator = targetMember?.user?.discriminator  ?? "0000"
+          if (specs.username != "??") {
+            specs.name = specs.username
+          } else if (targetMember?.user?.username) {
+            specs.name = `${targetMember.user.username}#${targetMember.user.discriminator}`
+          }
 
-            this.props.color = targetMember?.displayHexColor ?? ""
+          this.props.color = targetMember?.displayHexColor ?? ""
 
+          if (targetMember?.roles) {
             const roles = await targetMember
               .roles
               .valueOf()
@@ -757,52 +764,54 @@ class MentionCommand extends RookCommand {
             if (roles) {
               specs.roles = roles
             }
+          }
 
-            specs.memberFlags = targetMember?.flags       ? targetMember.flags.toArray()      : null
-            specs.userFlags   = targetMember?.user?.flags ? targetMember.user.flags.toArray() : null
+          specs.memberFlags = targetMember?.flags       ? targetMember.flags.toArray()      : null
+          specs.userFlags   = targetMember?.user?.flags ? targetMember.user.flags.toArray() : null
 
-            let highestRole = await targetMember?.roles?.highest
-            let colorRole   = await targetMember?.roles?.color
-            let iconRole    = await targetMember?.roles?.icon
+          let highestRole = await targetMember?.roles?.highest
+          let colorRole   = await targetMember?.roles?.color
+          let iconRole    = await targetMember?.roles?.icon
 
-            if (highestRole) {
-              specs.highest     = highestRole
-              specs.highestRole = highestRole
+          if (highestRole) {
+            specs.highest     = highestRole
+            specs.highestRole = highestRole
+          }
+          if (colorRole) {
+            specs.colorRole = colorRole
+          }
+          if (iconRole) {
+            specs.iconRole = iconRole
+          }
+
+          specs.clan = targetMember?.user?.primaryGuild
+          specs.banner = targetMember?.user?.banner ? { url: await targetMember.user.bannerURL({ size: 512, extension: "png" }) } : null
+
+          if (specs?.highest) {
+            let numRoles = await guild.roles.fetch()
+            numRoles = numRoles.size
+            let highName = specs.highest.name
+            let highRank = numRoles - specs.highest.position
+            if (await targetMember.guild.ownerId === targetId) {
+              highName = "Server Owner"
+              highRank = "0"
+              specs.roles = ["Server Owner", ...specs.roles]
             }
-            if (colorRole) {
-              specs.colorRole = colorRole
-            }
-            if (iconRole) {
-              specs.iconRole = iconRole
-            }
+            specs.highest = `; highest is ${highName} [#${highRank}]`
+          }
 
-            specs.clan = targetMember?.user?.primaryGuild
-            specs.banner = targetMember?.user?.banner ? { url: await targetMember.user.bannerURL({ size: 512, extension: "png" }) } : null
+          if (targetMember?.user?.createdTimestamp) {
+            specs.creationStr = timeFormat(targetMember?.user?.createdTimestamp, { with: "relative" })
+          }
+          if (targetMember?.joinedTimestamp) {
+            specs.joinedStr = timeFormat(targetMember?.joinedTimestamp, { with: "relative" })
+          }
 
-            if (specs?.highest) {
-              let numRoles = await guild.roles.fetch()
-              numRoles = numRoles.size
-              let highName = specs.highest.name
-              let highRank = numRoles - specs.highest.position
-              if (await targetMember.guild.ownerId === targetId) {
-                highName = "Server Owner"
-                highRank = "0"
-                specs.roles = ["Server Owner", ...specs.roles]
-              }
-              specs.highest = `; highest is ${highName} [#${highRank}]`
-            }
+          if (targetMember?.presence?.status) {
+            specs.status = targetMember.presence.status != "offline"
+          }
 
-            if (targetMember?.user?.createdTimestamp) {
-              specs.creationStr = timeFormat(targetMember?.user?.createdTimestamp, { with: "relative" })
-            }
-            if (targetMember?.joinedTimestamp) {
-              specs.joinedStr = timeFormat(targetMember?.joinedTimestamp, { with: "relative" })
-            }
-
-            if (targetMember?.presence?.status) {
-              specs.status = targetMember.presence.status != "offline"
-            }
-
+          if (guild) {
             let pretty_name = "Message_Stamp".split("_").map(x=>x.ucfirst()).join(" ")
             let logFilePath = fileFuncs.getAPath(
               [
@@ -872,42 +881,49 @@ class MentionCommand extends RookCommand {
                 }
               }
             }
+          }
 
-            // Set Target to Member
-            this.props.playerTypes = {
-              user: "target",
-              target: "target"
-            }
-            let targetAvatar = ""
-            let targetImage = ""
-            if (globalFuncs.isStoat(client)) {
-              targetAvatar = await targetMember.avatarURL
-              targetImage = await targetMember.avatarURL
-            } else {
-              // "discord"
+          console.log("PASSED SEENER")
+
+          // Set Target to Member
+          this.props.playerTypes = {
+            user: "target",
+            target: "target"
+          }
+          let targetAvatar = ""
+          let targetImage = ""
+          if (globalFuncs.isStoat(client)) {
+            targetAvatar = await targetMember?.avatarURL
+            targetImage = await targetMember?.avatarURL
+          } else {
+            // "discord"
+            if (targetMember?.nickname) {
               targetAvatar = await targetMember.displayAvatarURL({ size: 128 })
               targetImage = await targetMember.displayAvatarURL({ size: 256 })
+            } else {
+              targetAvatar = await targetMember.user.displayAvatarURL({ size: 128 })
+              targetImage = await targetMember.user.displayAvatarURL({ size: 256 })
             }
+          }
 
-            if (specs?.clan?.badge) {
-              targetAvatar = await targetMember.user.guildTagBadgeURL({ size: 128 })
-            } else if (specs?.iconRole) {
-              targetAvatar = specs.iconRole.iconURL({ size: 128 })
-            }
+          if (specs?.clan?.badge) {
+            targetAvatar = await targetMember.user.guildTagBadgeURL({ size: 128 })
+          } else if (specs?.iconRole) {
+            targetAvatar = specs.iconRole.iconURL({ size: 128 })
+          }
 
-            this.props.entities = {
-              target: {
-                type:   "target",
-                id:     targetId,
-                name:   targetMember.displayName,
-                url:    "http://example.com/target",
-                avatar: targetAvatar,
-                tag:    targetMember.user.tag
-              }
+          this.props.entities = {
+            target: {
+              type:   "target",
+              id:     targetId,
+              name:   specs.globalName,
+              url:    "http://example.com/target",
+              avatar: targetAvatar,
+              tag:    targetMember.user.tag
             }
-            this.props.image = {
-              image: targetImage
-            }
+          }
+          this.props.image = {
+            image: targetImage
           }
         }
         break
