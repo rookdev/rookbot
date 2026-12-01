@@ -303,3 +303,7 @@ if (DO_STOAT) {
     }
   })();
 }
+
+process.on('unhandledRejection', (error) => {
+  console.error('Unhandled rejection:', error)
+});

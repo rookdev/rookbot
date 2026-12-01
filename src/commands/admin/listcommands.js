@@ -95,7 +95,8 @@ module.exports = class ListCommandsCommand extends AdminCommand {
       options = [],
       access,
       aliases,
-      deleted
+      deleted,
+      flags
     } = await command
 
     return {
@@ -107,7 +108,8 @@ module.exports = class ListCommandsCommand extends AdminCommand {
       aliases,
       deleted,
       instanceClassName:  command.instanceClassName,
-      parentClassName:    command.parentClassName
+      parentClassName:    command.parentClassName,
+      domain:             flags?.domain
     }
   } 
 
@@ -187,6 +189,7 @@ module.exports = class ListCommandsCommand extends AdminCommand {
         "Test ",
         "Local",
         "Global",
+        "Domains",
         "Description"
       )
     let cmdOrder = Object.keys(commands[baseDomain])
@@ -196,7 +199,7 @@ module.exports = class ListCommandsCommand extends AdminCommand {
     let cmdCount = 0
     for (let cmdName of cmdOrder) {
       let cmdParts = commands[baseDomain][cmdName]
-      cmdCount += 1
+      cmdCount++
       Table.addRow(
         cmdCount,
         cmdParts?.name,
@@ -205,6 +208,7 @@ module.exports = class ListCommandsCommand extends AdminCommand {
         Object.keys(commands.test).includes(cmdParts?.name)   ? client.profile.emojis.dev   : "",
         Object.keys(commands.local).includes(cmdParts?.name)  ? client.profile.emojis.disk  : "",
         Object.keys(commands.global).includes(cmdParts?.name) ? client.profile.emojis.prod  : "",
+        cmdParts?.domain,
         cmdParts?.description
       )
     }

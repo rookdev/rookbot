@@ -19,7 +19,6 @@ module.exports = class HyperlinkCommand extends RookCommand {
       description: "Helps create markdown hyperlink",
       flags: {
         domain: [
-          "bot",
           "guild"
         ]
       },

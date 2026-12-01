@@ -194,8 +194,7 @@ module.exports = class ServerProfileCommand extends AdminCommand {
           for (let [pRoleName, pRolePerms] of Object.entries(profile.category.permissions)) {
             i = 1
             for (let arg of args) {
-              pRoleName = pRoleName.replace(`{arg${i}}`, arg.trim())
-              i++
+              pRoleName = pRoleName.replace(`{arg${i++}}`, arg.trim())
             }
             let pRole = await this.getCache(client, guild, "roles", pRoleName)
             if (pRole) {
@@ -259,13 +258,12 @@ module.exports = class ServerProfileCommand extends AdminCommand {
       let chanName = channel.name
       i = 1
       for (let arg of args) {
-        chanName = chanName.replace(`{arg${i}}`, arg.trim())
+        chanName = chanName.replace(`{arg${i++}}`, arg.trim())
         if (channel.type == "text") {
           chanName = chanName
             .replaceAll(" ", "-")
             .toLowerCase()
         }
-        i++
       }
 
       let chanType = ""

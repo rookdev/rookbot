@@ -6,13 +6,13 @@
       "description": "Edit a Channel",
       "options": [
         {
-          "name": "mode",
-          "description": "Mode",
+          "name": "channel",
+          "description": "Selected Channel (Channel)",
           "required": true
         },
         {
-          "name": "channel",
-          "description": "Selected Channel (Channel)"
+          "name": "mode",
+          "description": "Mode"
         },
         {
           "name": "channel-name",
@@ -25,16 +25,15 @@
         {
           "name": "parent",
           "description": "Parent Channel (Channel)"
-        },
-        {
-          "name": "position",
-          "description": "Position Placement"
         }
       ],
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "ChannelEditCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "delcommand": {
       "name": "delcommand",
@@ -55,7 +54,11 @@
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "DeleteCommandCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "emit": {
       "name": "emit",
@@ -71,7 +74,10 @@
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "EmitCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "listcommands": {
       "name": "listcommands",
@@ -86,7 +92,11 @@
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "ListCommandsCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "role_edit": {
       "name": "role_edit",
@@ -94,13 +104,9 @@
       "description": "Edit a Role",
       "options": [
         {
-          "name": "mode",
-          "description": "Mode",
-          "required": true
-        },
-        {
           "name": "role",
-          "description": "Selected Role (Role)"
+          "description": "Selected Role (Role)",
+          "required": true
         },
         {
           "name": "role-name",
@@ -109,12 +115,19 @@
         {
           "name": "color",
           "description": "New Color (HTML hex code)"
+        },
+        {
+          "name": "delete",
+          "description": "Delete"
         }
       ],
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "RoleEditCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "server_profile": {
       "name": "server_profile",
@@ -184,7 +197,10 @@
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "VerboseViewCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "guild"
+      ]
     }
   },
   "app": {
@@ -196,7 +212,11 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "ExitCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "goodbye": {
       "name": "goodbye",
@@ -206,7 +226,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "GoodbyeCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "hello": {
       "name": "hello",
@@ -216,7 +240,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "HelloCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "install": {
       "name": "install",
@@ -226,7 +254,11 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "InstallCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "logs": {
       "name": "logs",
@@ -241,7 +273,11 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "LogsCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "pull": {
       "name": "pull",
@@ -256,7 +292,11 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "PullCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "shutdown": {
       "name": "shutdown",
@@ -271,7 +311,11 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "ShutdownCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "testsuite": {
       "name": "testsuite",
@@ -287,7 +331,10 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "TestSuiteCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "update": {
       "name": "update",
@@ -297,7 +344,11 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "UpdateCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     }
   },
   "botdo": {
@@ -309,7 +360,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "BirthdayNotifCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "nickchange": {
       "name": "nickchange",
@@ -325,7 +379,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "NickChangeCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "castiename": {
       "name": "castiename",
@@ -336,7 +393,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "NickChangeCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "castlename": {
       "name": "castlename",
@@ -347,7 +407,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "NickChangeCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "say": {
       "name": "say",
@@ -386,7 +449,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "SayCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     }
   },
   "diagnostic": {
@@ -398,7 +464,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "PingCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "test": {
       "name": "test",
@@ -408,7 +478,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "TestCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "uptime": {
       "name": "uptime",
@@ -418,7 +491,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "UptimeCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     }
   },
   "doi": {
@@ -430,7 +507,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "FugetaboutitCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "moth": {
       "name": "moth",
@@ -440,7 +521,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "MothCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     }
   },
   "fun": {
@@ -452,7 +537,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "CoinFlipCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "diceroll": {
       "name": "diceroll",
@@ -472,7 +561,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "DiceRollCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "slap": {
       "name": "slap",
@@ -496,7 +589,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "SlapCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "trout": {
       "name": "trout",
@@ -513,7 +609,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "SlapCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     }
   },
   "help": {
@@ -534,7 +633,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "HelpCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "listevents": {
       "name": "listevents",
@@ -553,7 +656,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "ListEventsCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     }
   },
   "misc": {
@@ -571,7 +678,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "CalcCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "color": {
       "name": "color",
@@ -587,7 +698,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "ColorCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "embed": {
       "name": "embed",
@@ -597,7 +712,10 @@
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "EmbedCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "hyperlink": {
       "name": "hyperlink",
@@ -622,7 +740,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "HyperlinkCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "nl": {
       "name": "nl",
@@ -632,7 +753,10 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "NLCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "time": {
       "name": "time",
@@ -642,7 +766,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "TimeCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "wiki": {
       "name": "wiki",
@@ -662,7 +790,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "WikiCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     }
   },
   "mod": {
@@ -689,7 +821,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "BanCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "batchmod": {
       "name": "batchmod",
@@ -705,7 +840,10 @@
       "access": "BotDev",
       "segment": "local",
       "instanceClassName": "BatchModCommand",
-      "parentClassName": "BotDevCommand"
+      "parentClassName": "BotDevCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "guildboosts": {
       "name": "guildboosts",
@@ -715,7 +853,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "GuildBoostsCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "guildinvite": {
       "name": "guildinvite",
@@ -751,7 +892,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "KickCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "lock": {
       "name": "lock",
@@ -767,7 +911,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "LockCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "lockdown": {
       "name": "lockdown",
@@ -788,7 +935,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "LockdownCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "mute": {
       "name": "mute",
@@ -817,7 +967,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "MuteCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "purge": {
       "name": "purge",
@@ -837,7 +990,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "PurgeCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "clear": {
       "name": "clear",
@@ -853,7 +1009,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "PurgeCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "role_add": {
       "name": "role_add",
@@ -878,7 +1037,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "RoleAddCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "role_profile": {
       "name": "role_profile",
@@ -903,7 +1065,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "RoleProfileCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "role_remove": {
       "name": "role_remove",
@@ -928,7 +1093,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "RoleRemoveCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "rr": {
       "name": "rr",
@@ -938,7 +1106,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "ReactionRolesCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "search": {
       "name": "search",
@@ -966,7 +1137,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "SearchCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "shoutout": {
       "name": "shoutout",
@@ -987,7 +1161,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "ShoutoutCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "timeout": {
       "name": "timeout",
@@ -1013,7 +1190,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "TimeoutCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "unban": {
       "name": "unban",
@@ -1034,7 +1214,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "UnbanCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "unlock": {
       "name": "unlock",
@@ -1050,7 +1233,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "UnlockCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "unmute": {
       "name": "unmute",
@@ -1079,7 +1265,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "UnmuteCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "warn": {
       "name": "warn",
@@ -1100,7 +1289,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "WarnCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     }
   },
   "rando": {
@@ -1121,7 +1313,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "HolyImageCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "mmminfo": {
       "name": "mmminfo",
@@ -1136,7 +1332,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "MMMInfoCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     },
     "seedmeta": {
       "name": "seedmeta",
@@ -1156,7 +1356,11 @@
       "access": "unset",
       "segment": "local",
       "instanceClassName": "SeedMetaCommand",
-      "parentClassName": "RookCommand"
+      "parentClassName": "RookCommand",
+      "domain": [
+        "bot",
+        "guild"
+      ]
     }
   }
 }

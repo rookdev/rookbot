@@ -11,7 +11,6 @@ module.exports = class NLCommand extends RookCommand {
       description: "Posts a rainbow divider line",
       flags: {
         domain: [
-          "bot",
           "guild"
         ]
       }

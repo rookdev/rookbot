@@ -82,7 +82,7 @@ class RookMessage {
           if (fieldNum > 0 && fieldNum % 3 == 0) {
             stoat_content.push("---")
           }
-          fieldNum += 1
+          fieldNum++
         }
       }
       if (embed.footer) {
@@ -101,7 +101,7 @@ class RookMessage {
         .join("\n")
         .replaceAll("```\n",  "")
         .replaceAll("```",    "")
-      pageNum += 1
+      pageNum++
     }
 
     if (!stoat_package.attachments) {
@@ -414,8 +414,15 @@ class RookMessage {
         let title = page?.caption?.emoji ?? page?.title?.emoji ?? ""
         title += page?.caption?.text ?? page?.title?.text ?? ""
         msg += `[${title}]`
+        if (page?.fields) {
+          let numFields = 0
+          for (let fieldRow of page.fields) {
+            numFields += fieldRow.length
+          }
+          msg += ` [${numFields} fields]`
+        }
         this.messages.push(msg)
-        i += 1
+        i++
       }
 
       // Return the pages we built
@@ -430,7 +437,10 @@ class RookMessage {
     this.messages.push(`/${this.name}: ...and Ship it!`)
 
     // Base package is just the pages
-    let this_package = { embeds: this.pages }
+    let this_package = {
+      content: "** **",
+      embeds: this.pages
+    }
     // If we've got Message Content, set it
     if (this.content && this.content != "") {
       this.messages.push(`/${this.name}: ...with more Content!`)
@@ -533,7 +543,8 @@ class RookMessage {
             }
           }
           new_package = {
-            "embeds": [ new_embed ]
+            content: "** **",
+            embeds: [ new_embed ]
           }
           console.log(
             {

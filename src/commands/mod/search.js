@@ -248,7 +248,7 @@ module.exports = class SearchCommand extends ModCommand {
           }
         }
         foundLogs[thisNow] = slimBan.logEntry[thisNow]
-        banNum += 1
+        banNum++
       }
     }
 

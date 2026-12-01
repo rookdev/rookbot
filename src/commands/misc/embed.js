@@ -12,7 +12,6 @@ module.exports = class EmbedCommand extends AdminCommand {
       flags: {
         test: "basic",
         domain: [
-          "bot",
           "guild"
         ]
       }

@@ -4,6 +4,7 @@
 const { ApplicationCommandOptionType, italic } = require('discord.js')
 // Base Rook Command
 const { RookCommand } = require('../../classes/command/rcommand.class')
+const globalFuncs = require('../../utils/primitives/globalFuncs')
 const fileFuncs = require('../../utils/fs/fileFuncs')
 
 module.exports = class HolyImageCommand extends RookCommand {
@@ -108,6 +109,11 @@ module.exports = class HolyImageCommand extends RookCommand {
 
       // Get Image URL
       let image_url = image.url
+
+      if (globalFuncs.empty(image_url) || (image?.mode == "redirect")) {
+        image_url = await client.user.displayAvatarURL({ size: 64 })
+      }
+
       if(image_url.indexOf("http://") < 0 && image_url.indexOf("https://") < 0) {
         image_url = `http://alttp.mymm1.com/holyimage/${image_url}`
       }
@@ -116,19 +122,26 @@ module.exports = class HolyImageCommand extends RookCommand {
         user: "user",
         target: "target"
       }
-      let interactionGuild = await this.getGuild(client, interaction)
-      let minnie = await this.getCache(client, interactionGuild, "members", "263968998645956608")
+
       this.props.entities = {
         // Override User
         user: {
           name: "Minnie's Holy Images",
           url: "http://alttp.mymm1.com/holyimage/",
-          avatar: await minnie.displayAvatarURL({ size: 32 })
+          avatar: image_url
         },
         // Override Target
         target: {
           name: "Holy Image",
           avatar: image_url
+        }
+      }
+
+      let interactionGuild = await this.getGuild(client, interaction)
+      if (interactionGuild) {
+        let minnie = await this.getCache(client, interactionGuild, "members", "263968998645956608")
+        if (minnie) {
+          this.props.entities.user.avatar = await minnie.displayAvatarURL({ size: 32 })
         }
       }
 

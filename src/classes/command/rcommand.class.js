@@ -470,7 +470,7 @@ class RookCommand {
         let title = page?.caption?.text ?? page?.title?.text ?? ""
         msg += `[${title}]`
         this.messages.push(msg)
-        i += 1
+        i++
       }
 
       // Return the pages we built
@@ -567,6 +567,11 @@ class RookCommand {
         "Platforms",
         this.platforms.map(p => p.ucfirst()).join(", ")
       )
+      // Domains it's available for
+      .addRow(
+        "Domains",
+        this.flags.domain
+      )
 
     // Guild it was in
     if (guild) {
@@ -576,6 +581,20 @@ class RookCommand {
           guild?.name,
           guild?.id
         )
+    }
+
+    // If there's no channel defined, try to get it
+    if (!this.channel) {
+      if (interaction && interaction?.channel) {
+        // Use source channel
+        this.channel = interaction.channel
+      } else if (interaction && interaction?.user) {
+        // Use user whodunnit
+        this.channel = interaction.user
+      } else {
+        // Use default channel
+        this.channel = await this.getChannel(client, client, this.channelName)
+      }
     }
 
     // DMChannel it was in
@@ -592,9 +611,19 @@ class RookCommand {
     if (interaction?.channel?.name) {
       Table
         .addRow(
-          "Channel",
+          "Source Channel",
           await interaction?.channel?.name,
           interaction?.channelId
+        )
+    }
+
+    // Channel we're sending it to
+    if (this.channel) {
+      Table
+        .addRow(
+          "Destination Channel",
+          this.channel?.tag ?? this.channel.name,
+          this.channel.id
         )
     }
 
@@ -677,15 +706,6 @@ class RookCommand {
     }
 
     // this.messages.push(`/${this.name}: Rook Execute`)
-
-    // If there's no channel defined, try to get it
-    if (!this.channel) {
-      if (interaction && interaction?.channel) {
-        this.channel = interaction.channel
-      } else {
-        this.channel = await this.getChannel(client, client, this.channelName)
-      }
-    }
 
     // Pre-flight checks
     let buildResult = await this.build(client, interaction, coptions)
@@ -771,7 +791,7 @@ class RookCommand {
         }
         // Cycle through test options
         for (let thisTest of this.testOptions) {
-          this.testPageNum += 1
+          this.testPageNum++
           // Reset props
           this.props = {}
           // Reset error
@@ -795,7 +815,7 @@ class RookCommand {
             // Push this Page
             let a_page = {...this.props}
             pages.push(a_page)
-            i += 1
+            i++
           }
   
           // If Many Books

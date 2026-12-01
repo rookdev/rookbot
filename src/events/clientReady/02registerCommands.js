@@ -25,7 +25,8 @@ async function extractCommand(command) {
     options = [],
     access,
     aliases,
-    deleted
+    deleted,
+    flags
   } = await command
   let instanceProto   = Object.getPrototypeOf(command)
   let parentProto     = Object.getPrototypeOf(instanceProto)
@@ -48,7 +49,8 @@ async function extractCommand(command) {
     aliases,
     deleted,
     instanceClassName:  command.instanceClassName,
-    parentClassName:    command.parentClassName
+    parentClassName:    command.parentClassName,
+    domain:             flags?.domain
   }
 }
 function buildCommandHelp(cmdParts, segment="local") {
@@ -74,7 +76,8 @@ function buildCommandHelp(cmdParts, segment="local") {
     access:             cmdParts.access,
     segment:            segment,
     instanceClassName:  cmdParts?.instanceClassName,
-    parentClassName:    cmdParts?.parentClassName
+    parentClassName:    cmdParts?.parentClassName,
+    domain:             cmdParts?.domain
   }
 
   return cmdHelp
@@ -127,7 +130,7 @@ async function registerCommand(
 
     // If they're different
     if (areCommandsDifferent(existingCommand, cmdParts)) {
-      cmdCount += 1
+      cmdCount++
       messages.push(`${cmdCount.toString().padStart(3)} ${client.profile.emojis.reload} Updating: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}"`)
       try {
         // Edit it
@@ -164,7 +167,7 @@ async function registerCommand(
       }
     } else {
       // No change
-      cmdCount += 1
+      cmdCount++
       messages.push(`${cmdCount.toString().padStart(3)} ${client.profile.emojis.current} Current: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}"`)
       client.commands[cmdParts.name] = existingCommand
     }
@@ -182,7 +185,7 @@ async function registerCommand(
     }
 
     // Register New Command
-    cmdCount += 1
+    cmdCount++
     messages.push(`${cmdCount.toString().padStart(3)} ${client.profile.emojis.yes} Registering new: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}"`)
     try {
       // Create New

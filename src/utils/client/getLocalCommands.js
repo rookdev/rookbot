@@ -149,28 +149,6 @@ module.exports = async (client, exceptions = []) => {
     if (hasSubcommands) {
       // continue
 
-      // /chan_edit
-      //  /edit channel
-      //  -mode:
-      //   Sync:    channel must have a parent
-      //   Sort:    channel must have a parent
-      //   NSFW:    channel must not be a category
-      //   Delete:  any channel
-      //  -channel
-      //  -channel-id
-      //  -channel-name
-      //  -channel-topic
-      //  -parent
-      //  -parent-id
-      //  -position
-      // /role_edit
-      //  /edit role
-      //  -mode: Delete
-      //  -role
-      //  -role-id
-      //  -role-name
-      //  -color
-
       // Subcommand Set
       // console.log(` Subcommands: ${filenames.join(", ")}`)
       let commandsManager     = null

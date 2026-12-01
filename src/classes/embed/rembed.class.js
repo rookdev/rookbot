@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 // We're gonna base this on Discord's EmbedBuilder
-const { EmbedBuilder } = require('discord.js')
+const { EmbedBuilder, bold } = require('discord.js')
 const globalFuncs = require('../../utils/primitives/globalFuncs')
 const numFuncs = require('../../utils/primitives/numFuncs')
 
@@ -262,6 +262,114 @@ class RookEmbed extends EmbedBuilder {
       }
     }
 
+    // Sanity check Description
+    // Make object if it isn't one
+    if (
+      this.props?.description &&
+      this.props.description &&
+      this.props.description != ""
+    ) {
+      if (typeof this.props.description !== "object") {
+        this.props.description = [this.props.description]
+      }
+    } else {
+      this.props.description = []
+    }
+
+    // Set fields
+    // Fields should be an array of arrays
+    // Each top-level is a row
+    // Make them all inline
+    // Fill each row to three with dummy fields
+    let fieldCount = 0
+    if (this.props?.fields) {
+      let fieldsSent = false
+      let fields = []
+
+      // Cycle through rows
+      for (let fieldRow of this.props.fields) {
+        let i = 0
+        // If this row has fields
+        // @ts-ignore
+        if (fieldRow && fieldRow.length > 0) {
+          // Cycle through row
+          // @ts-ignore
+          for (let field of fieldRow) {
+            // If we've got a field
+            if (field) {
+              // If the field has a name and value
+              if (
+                field?.name &&
+                field.name.trim() != "" &&
+                field?.value
+              ) {
+                let field_value = field.value
+                // If the value's an object, join it with newlines
+                if (
+                  typeof field_value === "object" &&
+                  field_value?.length > 0
+                ) {
+                  field_value = field_value.join("\n")
+                }
+                field_value += "" // Stringify the value
+                // Set the field name & value, set it inline if it's not a singleton
+                fields.push(
+                  {
+                    name:   field.name.trim(),
+                    value:  field_value,
+                    // @ts-ignore
+                    inline: fieldRow.length > 1
+                  }
+                )
+                fieldCount++
+                i++
+              }
+            }
+          }
+          // We're approaching the limit, cut it off
+          if ((!fieldsSent) && (fieldCount >= (25 - 3))) {
+            console.log(`/Embed  : Hit Field Limit`)
+            fieldsSent = true       // We're gonna send the fields
+            i = 0                   // Reset column count
+            this.setFields(fields)  // Send the fields
+            fields = []             // Reset fields bucket
+          }
+
+          if (!fieldsSent) {
+            // Fill row to 3 if we've got two fields
+            if (i > 1 && i < 3) {
+              for (; i < 3; i++) {
+                // Fill with null characters
+                fields.push(
+                  {
+                    name:   client.profile.emojis.null,
+                    value:  client.profile.emojis.null,
+                    inline: true
+                  }
+                )
+                fieldCount++
+              }
+            }
+          }
+        }
+      }
+      console.log(`/Embed  : Fields Count: ${fieldCount}`)
+      if ((fieldCount > 0) && (!fieldsSent)) {
+        this.setFields(fields)
+      } else if (fieldsSent) {
+        this.props.description.push("---")
+        let extraI = fields.length
+        for (let field of fields) {
+          this.props.description.push(bold(field.name))
+          this.props.description.push(field.value)
+          if (extraI++ < fields.length) {
+            this.props.description.push("")
+          }
+        }
+        this.props.description.push("---")
+      }
+    }
+
     // Set description
     // Array.join() if it's an array
     if (
@@ -274,63 +382,6 @@ class RookEmbed extends EmbedBuilder {
         desc = desc.join("\n")
       }
       this.setDescription(desc)
-    }
-
-    // Set fields
-    // Fields should be an array of arrays
-    // Each top-level is a row
-    // Make them all inline
-    // Fill each row to three with dummy fields
-    if (this.props?.fields) {
-      let fields = []
-      for (let fieldRow of this.props.fields) {
-        let i = 0
-        // @ts-ignore
-        if (fieldRow && fieldRow.length > 0) {
-          // @ts-ignore
-          for (let field of fieldRow) {
-            if (field) {
-              if (
-                field?.name &&
-                field.name.trim() != "" &&
-                field?.value
-              ) {
-                let field_value = field.value
-                if (
-                  typeof field_value === "object" &&
-                  field_value?.length > 0
-                ) {
-                  field_value = field_value.join("\n")
-                }
-                field_value += ""
-                fields.push(
-                  {
-                    name:   field.name.trim(),
-                    value:  field_value,
-                    // @ts-ignore
-                    inline: fieldRow.length > 1
-                  }
-                )
-                i += 1
-              }
-            }
-          }
-          if (i > 1 && i < 3) {
-            for (; i < 3; i++) {
-              fields.push(
-                {
-                  name:   client.profile.emojis.null,
-                  value:  client.profile.emojis.null,
-                  inline: true
-                }
-              )
-            }
-          }
-        }
-      }
-      if (fields.length) {
-        this.setFields(fields)
-      }
     }
 
     // Set image
