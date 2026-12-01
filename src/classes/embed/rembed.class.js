@@ -357,16 +357,18 @@ class RookEmbed extends EmbedBuilder {
       if ((fieldCount > 0) && (!fieldsSent)) {
         this.setFields(fields)
       } else if (fieldsSent) {
-        this.props.description.push("---")
         let extraI = fields.length
-        for (let field of fields) {
-          this.props.description.push(bold(field.name))
-          this.props.description.push(field.value)
-          if (extraI++ < fields.length) {
-            this.props.description.push("")
+        if (extraI) {
+          this.props.description.push("---")
+          for (let field of fields) {
+            this.props.description.push(bold(field.name))
+            this.props.description.push(field.value)
+            if (extraI++ < fields.length) {
+              this.props.description.push("")
+            }
           }
+          this.props.description.push("---")
         }
-        this.props.description.push("---")
       }
     }
 
