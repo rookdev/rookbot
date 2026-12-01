@@ -116,34 +116,67 @@ module.exports = async (client, interaction) => {
       }
     }
 
-    if (commandObject.userPermissions?.length) {
-      for (const permission of commandObject.userPermissions) {
-        if (!interaction.member?.permissions.has(permission)) {
-          let content = `${client.profile.emojis.user} User is missing permissions.`
-          let intOptions = {
-            content: content,
-            flags: MessageFlags.Ephemeral
-          }
-          interaction.reply(intOptions)
-          messages.push(content)
-          return [result, messages]
+    // If there's an interaction
+    // If there's no selected channel
+    // If a user started the interaction
+    // If the user's not a bot
+    if (
+      (interaction) &&
+      (!commandObject?.channel) &&
+      (interaction?.user) &&
+      (!interaction?.user?.bot)
+    ) {
+      // User DM Channel
+      // if (
+      //   (interaction?.user?.dmChannel)
+      // ) {
+      //   coptions.bypass = true
+      // }
+      // User DM Channel via Interaction Channel ID comparison
+      if (
+        (interaction?.channelId)
+      ) {
+        let dmChannel = await interaction.user.createDM()
+        if (dmChannel.id == interaction.channelId) {
+          coptions.bypass = true
         }
       }
     }
 
-    if (commandObject.botPermissions?.length) {
-      for (const permission of commandObject.botPermissions) {
-        const bot = interaction?.guild?.members.me
+    let armed = false
+    if (coptions.hasOwnProperty("bypass") && coptions["bypass"]) {
+      armed = true
+    }
 
-        if (!bot.permissions.has(permission)) {
-          let content = `${client.profile.emojis.bot} Bot is missing permissions.`
-          let intOptions = {
-            content: content,
-            flags: MessageFlags.Ephemeral
+    if (!armed) {
+      if (commandObject.userPermissions?.length) {
+        for (const permission of commandObject.userPermissions) {
+          if (!interaction.member?.permissions.has(permission)) {
+            let content = `${client.profile.emojis.user} User is missing permissions.`
+            let intOptions = {
+              content: content,
+              flags: MessageFlags.Ephemeral
+            }
+            interaction.reply(intOptions)
+            messages.push(content)
+            return [result, messages]
           }
-          interaction.reply(intOptions)
-          messages.push(content)
-          return [result, messages]
+        }
+      }
+  
+      if (commandObject.botPermissions?.length) {
+        for (const permission of commandObject.botPermissions) {
+          const bot = interaction?.guild?.members.me
+          if (!bot.permissions.has(permission)) {
+            let content = `${client.profile.emojis.bot} Bot is missing permissions.`
+            let intOptions = {
+              content: content,
+              flags: MessageFlags.Ephemeral
+            }
+            interaction.reply(intOptions)
+            messages.push(content)
+            return [result, messages]
+          }
         }
       }
     }

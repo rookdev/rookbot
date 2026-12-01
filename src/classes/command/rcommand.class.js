@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-const { MessageFlags, codeBlock, italic } = require('discord.js')            // Message Flags
+const { MessageFlags, ChannelType, codeBlock, italic } = require('discord.js')            // Message Flags
 const { RookMessage } = require('../objects/rmessage.class')
 const { Pagination } = require('pagination.djs')          // Pagination
 const { RookEmbed } = require('../embed/rembed.class')    // Rook Embed
@@ -224,10 +224,10 @@ class RookCommand {
     return await getters.getCache(client, parent, cacheType, cacheTest)
   }
 
-  async getChannel(client, interaction, channelTypes) {
+  async getChannel(client, interaction, channelTypes=[]) {
     // console.log(`Get ${channelTypes} of guild`)
     let guild = await this.getGuild(client, interaction)
-    if (guild) {
+    if (guild && (!globalFuncs.empty(channelTypes))) {
       // console.log(`Get ${channelTypes} of ${guild.name}`)
       return await this.getCache(
         client,
@@ -235,9 +235,35 @@ class RookCommand {
         "channels",
         channelTypes
       )
-    } else if (interaction?.channel?.recipient) {
-      return interaction.channel.recipient
+    } else {
+      // Interaction Channel
+      if (interaction?.channel) {
+        // console.log("INTERACTION CHANNEL")
+        return interaction.channel
+      }
+      // User DM Channel
+      if ((interaction?.user) && (interaction?.user?.dmChannel)) {
+        // console.log("USER DM CHANNEL")
+        return interaction.user.dmChannel
+      }
+      // User DM Channel via Interaction Channel ID comparison
+      if (
+        (interaction?.user) &&
+        (interaction?.channelId)
+      ) {
+        let dmChannel = await interaction.user.createDM()
+        if (dmChannel.id == interaction.channelId) {
+          // console.log("INTERACTION DM CHANNEL")
+          return dmChannel
+        }
+      }
+      if (interaction?.channel?.recipient) {
+        // console.log("RECIPIENT CHANNEL")
+        return interaction.channel.recipient
+      }
     }
+
+    // console.log("CAN'T FIND A CHANNEL")
   }
 
   async getProp(client, parent, propName) {
@@ -532,6 +558,7 @@ class RookCommand {
         }
       }
     }
+
     // Print data about the calling of this command
     let now = moment.utc()
     let dateTable = new AsciiTable(
@@ -585,14 +612,12 @@ class RookCommand {
 
     // If there's no channel defined, try to get it
     if (!this.channel) {
-      if (interaction && interaction?.channel) {
-        // Use source channel
-        this.channel = interaction.channel
-      } else if (interaction && interaction?.user) {
-        // Use user whodunnit
-        this.channel = interaction.user
-      } else {
-        // Use default channel
+      // Sent Channel
+      if ((!this.channel) && (coptions?.channel)) { this.channel = coptions.channel }
+      // Calculate channel
+      this.channel = await this.getChannel(client, interaction)
+      // Default channel
+      if ((!this.channel)) {
         this.channel = await this.getChannel(client, client, this.channelName)
       }
     }
@@ -622,7 +647,7 @@ class RookCommand {
       Table
         .addRow(
           "Destination Channel",
-          this.channel?.tag ?? this.channel.name,
+          this.channel?.tag ?? this.channel?.name,
           this.channel.id
         )
     }
@@ -740,6 +765,15 @@ class RookCommand {
           content: this.content
         }
       )
+      if (this.channel.type == ChannelType.DM) {
+        rmessage.ephemeral = true
+      }
+      if (this.ephemeral) {
+        rmessage.ephemeral = true
+      }
+      if (this.props.ephemeral) {
+        rmessage.ephemeral = true
+      }
       let rexec = await rmessage.execute()
       sendResult = rexec
     }

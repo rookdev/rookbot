@@ -328,7 +328,7 @@ class RookEmbed extends EmbedBuilder {
           }
           // We're approaching the limit, cut it off
           if ((!fieldsSent) && (fieldCount >= (25 - 3))) {
-            console.log(`/Embed  : Hit Field Limit`)
+            // console.log(`/Embed  : Hit Field Limit`)
             fieldsSent = true       // We're gonna send the fields
             i = 0                   // Reset column count
             this.setFields(fields)  // Send the fields
@@ -353,7 +353,7 @@ class RookEmbed extends EmbedBuilder {
           }
         }
       }
-      console.log(`/Embed  : Fields Count: ${fieldCount}`)
+      // console.log(`/Embed  : Fields Count: ${fieldCount}`)
       if ((fieldCount > 0) && (!fieldsSent)) {
         this.setFields(fields)
       } else if (fieldsSent) {

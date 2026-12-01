@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 // Command Option Types, Permission Flags, Formatters: inlineCode
-const { ApplicationCommandOptionType, PermissionFlagsBits, inlineCode } = require('discord.js')
+const { ApplicationCommandOptionType, ChannelType, Collection, PermissionFlagsBits, inlineCode } = require('discord.js')
 const { RookMessage } = require('../../classes/objects/rmessage.class')
 // ModCommand
 const { ModCommand } = require('../../classes/command/modcommand.class')
@@ -59,9 +59,28 @@ module.exports = class PurgeCommand extends ModCommand {
 
   async action(client, interaction, coptions={}) {
     // Get Amount
-    const messagesToDelete = coptions.amount
+    const messagesToDelete = coptions?.amount ?? 100
     // Get Channel
-    const channel = coptions.channel ?? interaction.channel
+    let channel = null
+
+    // Sent Channel
+    if ((!channel) && (coptions?.channel)) {
+      channel = coptions.channel
+      if (!channel?.id) {
+        channel = await this.getChannel(client, interaction, channel)
+      }
+    }
+
+    // Calculate channel
+    if (!channel) {
+      channel = await this.getChannel(client, interaction)
+    }
+
+    if (!channel) {
+      this.error = true
+      this.props.description = `Invalid Channel`
+      return !this.error
+    }
 
     let props = {
       public: {},
@@ -84,11 +103,47 @@ module.exports = class PurgeCommand extends ModCommand {
 
     try {
       // Try to delete the messages
-      deletedMessages = await channel.bulkDelete(
-        messagesToDelete,
-        true
-      )
-      success = true
+      // DM Channel
+      if ((channel.type == ChannelType.DM) || (channel?.recipientIds)) {
+        let messages = await channel.messages.fetch()
+        // for (let [messageId, message] of messages) {
+        //   console.log(`Found: ` +
+        //     JSON.stringify(
+        //       {
+        //         id: messageId,
+        //         author: message.author.tag,
+        //         commandName: interaction?.commandName
+        //       }
+        //     )
+        //   )
+        // }
+        let maxMessages = Math.min(messages.size, messagesToDelete)
+        deletedMessages = new Collection()
+        for (let [messageId, message] of messages) {
+          if (deletedMessages.size <= maxMessages) {
+            if (message.deletable) {
+              deletedMessages.set(messageId, await message.delete())
+              console.log(`Deleted: ` +
+                JSON.stringify(
+                  {
+                    id: message.id,
+                    author: message.author.tag,
+                    commandName: message?.interaction?.commandName
+                  }
+                )
+              )
+            }
+          }
+        }
+        success = true
+      } else {
+        // Guild Channel
+        deletedMessages = await channel.bulkDelete(
+          messagesToDelete,
+          true
+        )
+        success = true
+      }
     } catch (error) {
       // Something failed
       success = false
@@ -114,7 +169,7 @@ module.exports = class PurgeCommand extends ModCommand {
         client,
         interaction,
         {
-          channelName: interaction.channel.id,
+          channelName: channel?.id,
           pages: [ props.public ]
         }
       )
@@ -133,22 +188,24 @@ module.exports = class PurgeCommand extends ModCommand {
           },
           fields: [
             [
-              { name: "Channel",    value: [`${channel}`, `${inlineCode(channel.id)}`] },
+              { name: "Channel",    value: [`${channel}`, `${inlineCode(channel?.id)}`] },
               { name: "Purged By",  value: [interaction.user, `${inlineCode(interaction.user.id)}`]},
               { name: "Amount",     value: deletedMessages.size }
             ]
           ]
         }
-        let logPost = await new RookMessage(
-          client,
-          interaction,
-          {
-            channelName: logsChannel.id,
-            pages: [ props.log ]
-          }
-        )
-        await logPost.execute()
-        this.messages.push(`/${this.name}: LogPost`)
+        if (logsChannel.type != ChannelType.DM) {
+          let logPost = await new RookMessage(
+            client,
+            interaction,
+            {
+              channelName: logsChannel.id,
+              pages: [ props.log ]
+            }
+          )
+          await logPost.execute(true)
+          this.messages.push(`/${this.name}: LogPost`)
+        }
       }
     }
 
@@ -164,12 +221,24 @@ module.exports = class PurgeCommand extends ModCommand {
     let logEntry = [
       `[${now.toISOString()}]`,
       `Actor:   ${interaction.user.tag} (ID: ${interaction.user.id})`,
-      `Action:  Purging ${messagesToDelete} messages`,
-      `Guild:   ${interaction.guild.name} (ID: ${interaction.guild.id})`,
-      `Channel: #${channel.name} (ID: ${channel.id})`,
-      `Amount:  ${deletedMessages.size}`,
-      '--------------------------------'
+      `Action:  Purging ${messagesToDelete} messages`
     ]
+    if (guild) {
+      logEntry.push(
+        `Guild:   ${interaction.guild.name} (ID: ${interaction.guild.id})`
+      )
+    }
+    if (channel) {
+      logEntry.push(
+        `Channel: #${channel?.name} (ID: ${channel?.id})`
+      )
+    }
+    logEntry.push(
+      `Amount:  ${deletedMessages.size}`
+    )
+    logEntry.push(
+      '--------------------------------'
+    )
 
     fs.appendFileSync(logFilePath, logEntry.join("\n") + "\n", "utf8")
     this.messages.push(`/${this.name}: LogFile`)
@@ -188,7 +257,7 @@ module.exports = class PurgeCommand extends ModCommand {
         client,
         interaction,
         {
-          channelName: interaction.channel.id,
+          channelName: interaction?.channel?.id,
           pages: [ props.mod ]
         }
       )

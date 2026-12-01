@@ -970,13 +970,16 @@ class ModCommand extends AdminCommand {
     // Get list of roles
     // DB
     let guild = await this.getGuild(client, interaction)
-    let dbRes = await dbFuncs.getDB(
-      guild.id,
-      "roles"
-    )
-    this.ROLES = dbRes[0]
-    this.messages.push(...dbRes[1])
-    // /DB
+
+    if (guild) {
+      let dbRes = await dbFuncs.getDB(
+        guild.id,
+        "roles"
+      )
+      this.ROLES = dbRes[0]
+      this.messages.push(...dbRes[1])
+      // /DB
+    }  
 
     let bail = true
     let bypass = false
