@@ -6,5 +6,11 @@
   "success":  "#00FF00",
   "bad":      "#FF0000",
   "good":     "#00FF00",
-  "boosts":   "#F47FFF"
+  "boosts":   "#F47FFF",
+
+  "invisible":  "#808080",
+  "idle":       "#ffaf00",
+  "dnd":        "#ff0000",
+  "online":     "#00ff00",
+  "offline":    "#000000"
 }

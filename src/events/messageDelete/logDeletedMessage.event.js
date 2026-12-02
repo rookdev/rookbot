@@ -229,7 +229,7 @@ module.exports = class LogDeletedMessageEvent extends EventScript {
       color: client.profile.colors.bad,
       title: {
         text: '[Log] Message Deleted',
-        emoji: "🚮"
+        emoji: await client.getEmoji(['actions','delete'])
       },
       entities: logPlayers,
       playerTypes: { user: "user", target: "target" },
@@ -277,7 +277,7 @@ module.exports = class LogDeletedMessageEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      "🚮",
+      (await client.getEmoji(['actions','delete'])),
       {
         guild: guild.name,
         member: deletedMessage.author.tag,

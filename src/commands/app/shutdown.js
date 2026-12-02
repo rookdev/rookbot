@@ -37,7 +37,9 @@ module.exports = class ShutdownCommand extends BotDevCommand {
       }
     }
     let props = {
-      title: { text: "Bot Shutdown", emoji: client.profile.emojis.emojis.vcr.down },
+      title: {
+        text: "Bot Shutdown"
+      },
       color: client.profile.colors.bad
     }
     super(
@@ -50,6 +52,8 @@ module.exports = class ShutdownCommand extends BotDevCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions={}) {
+    this.props.title.emoji = await client.getEmoji(['vcr','down'])
+
     let restart = coptions["restart"] ?? false
     this.props.playerTypes = {
       user: "caller",
@@ -103,12 +107,12 @@ module.exports = class ShutdownCommand extends BotDevCommand {
       })
     } catch (err) {
       // pm2 not found
-      this.messages.push(`${client.profile.emojis.emojis.responses.warning}PM2: No PM2!`)
+      this.messages.push(`${await client.getEmoji(['responses','warning'])}PM2: No PM2!`)
     }
 
     // pm2 didn't work
     if (!processed_pm2) {
-      this.messages.push(`${client.profile.emojis.emojis.responses.warning}/${this.name}: Skipping PM2!`)
+      this.messages.push(`${await client.getEmoji(['responses','warning'])}/${this.name}: Skipping PM2!`)
       this.props.playerTypes = {
         user: "bot",
         target: "guild"

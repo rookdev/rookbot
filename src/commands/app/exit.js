@@ -34,7 +34,6 @@ module.exports = class ExitCommand extends BotDevCommand {
     }
     let props = {
       title: {
-        emoji:  client.profile.emojis.emojis.vcr.stop,
         text:   "Exit"
       },
       color: client.profile.colors.bad
@@ -57,6 +56,8 @@ module.exports = class ExitCommand extends BotDevCommand {
     ) {
       await interaction.deferReply()
     }
+
+    this.props.title.emoji = await client.getEmoji(['vcr','stop'])
 
     // Log who called Exit
     let usertag = interaction?.user?.tag ?? interaction?.member?.tag ?? interaction?.author?.tag ?? "???"

@@ -130,7 +130,7 @@ module.exports = class LockdownCommand extends ModCommand {
       if (logs) {
         const capitalizedAction = action.charAt(0).toUpperCase() + action.slice(1)
         let logProps = {
-          color: action === 'lock' ? '#FF0000' : '#00FF00',
+          color: action === 'lock' ? this.profile.colors.bad : this.profile.colors.good,
           title: {
             text: `[Log] Lockdown \(${capitalizedAction}\)`,
             emoji: "🔒🔒"

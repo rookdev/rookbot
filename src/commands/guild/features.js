@@ -67,7 +67,7 @@ module.exports = class GuildFeaturesCommand extends RookCommand {
       (serverBoostEmoji == serverBoostEmojiName) ||
       (serverBoostEmoji == `[${serverBoostEmojiName}]`)
     ) {
-      serverBoostEmoji = "⭐"
+      serverBoostEmoji = await client.getEmoji(['events','boost_level'])
     }
 
     this.props.title.text = `Guild Features for ${guild.name}`

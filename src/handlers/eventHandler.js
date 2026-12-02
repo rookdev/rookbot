@@ -93,13 +93,13 @@ module.exports = (client) => {
                   [result, messages] = await eventObject(client, ...args) // Pass all arguments to the event function
                 } catch (error) {
                   // messages.push(`Args: ${JSON.stringify(args)}`)
-                  // messages.push(`${client.profile.emojis.emojis.responses.bad}${error.stack}`)
+                  // messages.push(`${await client.getEmoji(['responses','bad'])}${error.stack}`)
                 }
               } else {
                 try {
                   [result, messages] = await eventObject(client) // Pass all arguments to the event function
                 } catch (error) {
-                  messages.push(`${client.profile.emojis.emojis.responses.bad}${error.stack}`)
+                  messages.push(`${await client.getEmoji(['responses','bad'])}${error.stack}`)
                 }
               }
 
@@ -132,7 +132,7 @@ module.exports = (client) => {
                 }
                 if (showEvent && showScript && firstScript) {
                   // Print Platform
-                  console.log(` ${client.profile.emojis.emojis.platforms[client.platform]} Platform: ${client.platform.ucfirst()}`)
+                  console.log(` ${await client.getEmoji(['platforms',client.platform])} Platform: ${client.platform.ucfirst()}`)
                   // Print eventName
                   console.log(`  Event: ${eventFolder.split(path.sep).at(-1)}`)
                   showEvent = false

@@ -175,7 +175,7 @@ module.exports = class LogNameChangeEvent extends EventScript {
       color: client.profile.colors.info,
       title: {
         text: "[Log] Nickname Changed",
-        emoji: "✏️"
+        emoji: await client.getEmoji(['actions','edit'])
       },
       entities: logPlayers,
       playerTypes: { user: "user", target: "target" },

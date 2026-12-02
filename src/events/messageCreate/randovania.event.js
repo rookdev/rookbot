@@ -124,7 +124,7 @@ module.exports = class RandovaniaYamlEvent extends FileReaderEvent {
         let embedProps = {
           title: {
             text: embedTitle,
-            emoji: "📝"
+            emoji: await client.getEmoji(['types','memo'])
           },
           fields: fields
         }

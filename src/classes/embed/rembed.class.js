@@ -45,7 +45,7 @@ class RookEmbed extends EmbedBuilder {
     let undefDesc = (typeof this.props.description === "undefined")
     let nullDesc  = (!(noDesc || undefDesc)) && (! this.props?.description)
     if (noDesc || undefDesc || nullDesc) {
-      this.props.description = " "
+      this.props.description = await client.getEmoji(['types','null'])
     }
     if (typeof this.props.description == "object") {
       // @ts-ignore

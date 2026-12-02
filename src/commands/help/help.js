@@ -78,7 +78,7 @@ module.exports = class HelpCommand extends RookCommand {
       testIndependent: true
     }
     let props = {
-      title: { text: "Help", emoji: "?" }
+      title: { text: "Help" }
     }
     super(
       client,
@@ -90,13 +90,15 @@ module.exports = class HelpCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions) {
+    this.props.title.emoji = await client.getEmoji(['actions','help'])
+
     // Load Help file
     let helpJSON = require('../../res/app/manifests/help/help.json')
     let command = coptions["command-name"] ?? null  // Get Command Name
     let section = coptions["section-name"] ?? null  // Get Section Name
     let showJSON = {} // Bucket for data to show
 
-    this.props.description = " "
+    this.props.description = await client.getEmoji(['types','null'])
 
     // If we've called for a command
     if(command) {
@@ -197,7 +199,7 @@ module.exports = class HelpCommand extends RookCommand {
                   [
                     {
                       name: optionName,
-                      value: option.description ?? " "
+                      value: option.description ?? (await client.getEmoji(['types','null']))
                     }
                   ]
                 )
@@ -208,7 +210,7 @@ module.exports = class HelpCommand extends RookCommand {
           // Set title to include Section Name & Command Name
           let props = {
             title: { text: `Help - ${sectionName} - ${cmdName}` },
-            description: " ",
+            description: await client.getEmoji(['types','null']),
             fields: fields,
             playerTypes: { user: "bot", target: "bot" }
           }

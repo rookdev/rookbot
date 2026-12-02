@@ -387,7 +387,7 @@ class ModCommand extends AdminCommand {
     let pretty_name = this.name.split("_").map(x=>x.ucfirst()).join(" ")
 
     // EMOJI for the action
-    let emoji = ""
+    let emoji = await client.getEmoji(['moderation',this.name])
     // TENSE for the action
     let tenses = {
       past:     (pretty_name.endsWith("e") ? pretty_name.substring(0, pretty_name.length - 1) : pretty_name) + "ed",
@@ -399,35 +399,14 @@ class ModCommand extends AdminCommand {
       case "Unban":
         tenses.past = "Unbanned"
         tenses.active = tenses.past.replace("ed","ing")
-        emoji = await client.getEmoji(['moderation','unban'])
         break
       case "Ban":
         tenses.past = "Banned"
         tenses.active = tenses.past.replace("ed","ing")
-        emoji = await client.getEmoji(['moderation','ban'])
-        break
-      case "Kick":
-        emoji = await client.getEmoji(['moderation','kick'])
-        break
-      case "Unmute":
-        emoji = await client.getEmoji(['moderation','unmute'])
-        break
-      case "Mute":
-        emoji = await client.getEmoji(['moderation','mute'])
-        break
-      case "Role Add":
-        emoji = await client.getEmoji(['moderation','role_add'])
-        break
-      case "Role Remove":
-        emoji = await client.getEmoji(['moderation','role_remove'])
         break
       case "Timeout":
         tenses.past = "Timed Out"
         tenses.active = "Timing Out"
-        emoji = await client.getEmoji(['moderation','timeout'])
-        break
-      case "Warn":
-        emoji = await client.getEmoji(['moderation','warn'])
         break
     }
 
@@ -763,7 +742,6 @@ class ModCommand extends AdminCommand {
             emoji = "[DEV]" + emoji
           }
 
-
           let logFields = []
           let now = moment.utc()
           logFields.push(
@@ -1027,7 +1005,7 @@ class ModCommand extends AdminCommand {
         }
       } else if (globalFuncs.isFluxer(client)) {
         // hasRoles = await interaction.member.roles.cache.some(r=>APPROVED_ROLES.includes(r.name))
-        let interactionGuild = await this.getGuild(client, interaction)
+        let interactionGuild  = await this.getGuild(client, interaction)
         let interactionAuthor = await this.getProp(client, interaction, "author")
         let interactionMember = await this.getCache(client, interactionGuild, "members", interactionAuthor.id)
         if (interactionMember[0]) {

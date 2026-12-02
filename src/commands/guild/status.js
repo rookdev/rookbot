@@ -62,7 +62,7 @@ module.exports = class GuildStatusCommand extends RookCommand {
       (serverBoostEmoji == serverBoostEmojiName) ||
       (serverBoostEmoji == `[${serverBoostEmojiName}]`)
     ) {
-      serverBoostEmoji = "⭐"
+      serverBoostEmoji = await client.getEmoji(['events','boost_level'])
     }
 
     let serverLevel = guild?.premiumTier
@@ -99,8 +99,8 @@ module.exports = class GuildStatusCommand extends RookCommand {
     if (guildFeatures) {
       let perksByLevel  = {}
       let perksBySpent  = {}
-      let levelIcon     = "⭐"
-      let spentIcon     = "🌟"
+      let levelIcon     = await client.getEmoji(['events','boost_level'])
+      let spentIcon     = await client.getEmoji(['events','boost_extra'])
 
       let spent = 0
       if (serverLevel) {

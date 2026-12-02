@@ -140,7 +140,7 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
     let logProps = {}
     logProps.title = {
       text: "[Log] Roles Changed",
-      emoji: "🏷️"
+      emoji: await client.getEmoji(['moderation','role_change'])
     }
     if ((roleSets.removed.length > 0) && (roleSets.added.length > 0)) {
       roleMode = "changed"
@@ -150,14 +150,14 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
       logProps.color = client.profile.colors.good
       logProps.title = {
         text: "[Log] Roles Added",
-        emoji: "➕"
+        emoji: await client.getEmoji(['moderation','role_add'])
       }
     } else if (roleSets.removed.length > 0) {
       roleMode = "removed"
       logProps.color = client.profile.colors.bad
       logProps.title = {
         text: "[Log] Roles Removed",
-        emoji: "➖"
+        emoji: await client.getEmoji(['moderation','role_remove'])
       }
     }
     logProps.entities = {

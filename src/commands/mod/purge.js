@@ -184,7 +184,7 @@ module.exports = class PurgeCommand extends ModCommand {
         props.log = {
           title: {
             text: "[Log] Messages Purged",
-            emoji: "🧹"
+            emoji: await client.getEmoji('actions','purge')
           },
           fields: [
             [

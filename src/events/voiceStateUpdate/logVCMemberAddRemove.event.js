@@ -39,7 +39,7 @@ module.exports = class LogVCMemberAddRemoveEvent extends EventScript {
     // this.messages.push(`/${this.name}: Event Action`)
     let logProps = {}
     logProps.color = client.profile.colors.info
-    logProps.title = { text: "[Log] Member Joined/Left VC", emoji: "🔊" }
+    logProps.title = { text: "[Log] Member Joined/Left VC", emoji: await client.getEmoji(['channels','GuildVoice']) }
 
     let guild = null
     let state = null
@@ -61,7 +61,7 @@ module.exports = class LogVCMemberAddRemoveEvent extends EventScript {
         status = "connected"
         logProps.color = client.profile.colors.good
         logProps.title.text = "[Log] Member Joined VC"
-        logProps.title.emoji = "👋🔊"
+        logProps.title.emoji = ((await client.getEmoji(['actions','join'])) + (await client.getEmoji(['channels','GuildVoice'])))
       }
     }
     if (newState) {
@@ -80,7 +80,7 @@ module.exports = class LogVCMemberAddRemoveEvent extends EventScript {
         status = "disconnected"
         logProps.color = client.profile.colors.bad
         logProps.title.text = "[Log] Member Left VC"
-        logProps.title.emoji = "🚶🔊"
+        logProps.title.emoji = ((await client.getEmoji(['actions','leave'])) + (await client.getEmoji(['channels','GuildVoice'])))
       }
     }
 
@@ -156,6 +156,7 @@ module.exports = class LogVCMemberAddRemoveEvent extends EventScript {
         }
       ]
     )
+    // FIXME: Decide if I want to extrapolate these
     logProps.fields.push(
       [
         {
@@ -195,7 +196,7 @@ module.exports = class LogVCMemberAddRemoveEvent extends EventScript {
     if (status == "disconnected") {
       let memberID = state.id
       let memberMention = mentionFuncs.userMention(memberID)
-      memberMention = "❌" + memberMention
+      memberMention = (await client.getCheck(false)) + memberMention
       memberMentions.push(memberMention)
     }
     logProps.description.push(`**Members (${memberCount})**`)

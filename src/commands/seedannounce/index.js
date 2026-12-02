@@ -451,7 +451,7 @@ module.exports = class SeedAnnounceIndexCommand extends RookCommand {
         this.messages.push("Do Ping")
         this.content = roleMention(roleID)
         this.messages.push(`Role Ping: On`)
-        this.props.description.push(`🔔${roleMention(roleID)}`)
+        this.props.description.push((await client.getEmoji(['actions','ping'])) + `${roleMention(roleID)}`)
       }
 
     }
@@ -471,7 +471,7 @@ module.exports = class SeedAnnounceIndexCommand extends RookCommand {
       )
     ) {
       this.props.description.push(
-        `🔗You can download it from here: ${seedURL}`
+        (await client.getEmoji(['actions','link'])) + `You can download it from here: ${seedURL}`
       )
 
       // Get metadata fields

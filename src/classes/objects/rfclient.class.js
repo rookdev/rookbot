@@ -96,11 +96,14 @@ class RookFClient extends Client {
 
     return emoji
   }
+  async getTernary(test=false, yes=null, no=null) {
+    return (test ? yes : no)
+  }
   async getCheck(test=false, yes=null, no=null) {
     if (!yes) { yes = ["checks", "check"] }
     if (!no)  { no  = ["checks", "nocheck"] }
 
-    return await this.getEmoji(test ? yes : no)
+    return await this.getEmoji(await this.getTernary(test, yes, no))
   }
 }
 

@@ -59,7 +59,7 @@ module.exports = class ListEventsCommand extends RookCommand {
       testIndependent: true
     }
     let props = {
-      title: { text: "Events Help", emoji: "?" }
+      title: { text: "Events Help" }
     }
     super(
       client,
@@ -71,13 +71,15 @@ module.exports = class ListEventsCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions) {
+    this.props.title.emoji = await client.getEmoji(['actions','help'])
+
     // Load Help file
     let eventJSON = require('../../res/app/manifests/help/events.json')
     let event = coptions["event-name"] ?? null  // Get Event Name
     let script = coptions["script-name"] ?? null  // Get Script Name
     let showJSON = {} // Bucket for data to show
 
-    this.props.description = " "
+    this.props.description = await client.getEmoji(['types','null'])
 
     // If we've called for a script
     if(script) {
@@ -132,7 +134,7 @@ module.exports = class ListEventsCommand extends RookCommand {
               // Command Description
               {
                 name: "Description",
-                value: script?.description ?? " "
+                value: script?.description ?? (await client.getEmoji(['types','null']))
               }
             ]
           )
@@ -140,7 +142,7 @@ module.exports = class ListEventsCommand extends RookCommand {
           // Set title to include Section Name & Command Name
           let props = {
             title: { text: `Event - ${eventName} - ${scriptName}` },
-            description: " ",
+            description: await client.getEmoji(['types','null']),
             fields: fields,
             playerTypes: { user: "bot", target: "bot" }
           }

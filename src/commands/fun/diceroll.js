@@ -66,7 +66,7 @@ module.exports = class DiceRollCommand extends RookCommand {
       title: {
         text: `Roll ${count}d${sides}!`
       },
-      description: `🎲You got ${rolls.join(', ')} for a total of ${total}`
+      description: (await client.getEmoji('actions','d6')) + `You got ${rolls.join(', ')} for a total of ${total}`
     }
 
     return !this.error

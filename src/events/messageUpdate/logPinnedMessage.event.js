@@ -246,7 +246,7 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
       color: client.profile.colors.info,
       title: {
         text: '[Log] Message Pinned',
-        emoji: "📌"
+        emoji: await client.getEmoji(['actions','pin'])
       },
       entities: logPlayers,
       playerTypes: {
@@ -297,7 +297,7 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      "📌",
+      (await client.getEmoji(['actions','pin'])),
       {
         guild: guild.name,
         member: newMessage.author.tag,

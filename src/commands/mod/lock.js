@@ -64,7 +64,7 @@ module.exports = class LockCommand extends ModCommand {
       // Send public confirmation in the channel
       const embedProps = {
         color: this.profile.colors.bad,
-        title: { text: '[ModPost] Channel Locked!', emoji: '🟠' },
+        title: { text: '[ModPost] Channel Locked!', emoji: await client.getEmoji(['blocks','orange']) },
         description: (this.DEV ? "DEV: " : "") + mentionFuncs.channelMention(channel.id) + ` has been ${bold('locked')}.`,
       }
       let modPost = await new RookMessage(

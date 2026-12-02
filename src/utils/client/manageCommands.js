@@ -17,7 +17,7 @@ const manageCommands = async (
       // If Production
       if (process.env.ENV_ACTIVE.startsWith("prod")) {
         // Get Global Commands
-        console.log(`  ${emojis.prodText}${emojis.delete} Deleting Global Commands for bot: '${botName}'`)
+        console.log(`  ${emojis.environments.prodText}${emojis.actions.delete} Deleting Global Commands for bot: '${botName}'`)
         const commands = await rest.get(
           Routes.applicationCommands(clientId)
         )
@@ -25,7 +25,7 @@ const manageCommands = async (
         // Delete Global Commands individually
         const deletePromises = commands.map(
           (command) => {
-            console.log(`   ${emojis.prodText}${emojis.delete} Deleting: "${command.name}"`)
+            console.log(`   ${emojis.environments.prodText}${emojis.actions.delete} Deleting: "${command.name}"`)
             rest.delete(
               Routes.applicationCommand(
                 clientId,
@@ -43,11 +43,11 @@ const manageCommands = async (
           { body: [] }
         )
 
-        console.log(`   ${emojis.prodText}${emojis.yes} All Global Commands deleted.`)
+        console.log(`   ${emojis.environments.prodText}${emojis.responses.yes} All Global Commands deleted.`)
       } else {
         // If Development
         // Get Guild Commands
-        console.log(`  ${emojis.devText}${emojis.delete} Deleting Guild Commands for bot: '${botName}' in '${serverId}'`)
+        console.log(`  ${emojis.environments.devText}${emojis.actions.delete} Deleting Guild Commands for bot: '${botName}' in '${serverId}'`)
         const commands = await rest.get(
           Routes.applicationGuildCommands(
             clientId,
@@ -58,7 +58,7 @@ const manageCommands = async (
         // Delete Guild Commands individually
         const deletePromises = commands.map(
           (command) => {
-            console.log(`   ${emojis.devText}${emojis.delete} Deleting: "${command.name}"`)
+            console.log(`   ${emojis.environments.devText}${emojis.actions.delete} Deleting: "${command.name}"`)
             rest.delete(
               Routes.applicationGuildCommand(
                 clientId,
@@ -80,13 +80,13 @@ const manageCommands = async (
           { body: [] }
         )
 
-        console.log(`   ${emojis.devText}${emojis.yes} All Guild Commands deleted.`)
+        console.log(`   ${emojis.environments.devText}${emojis.actions.yes} All Guild Commands deleted.`)
       }
     } else {
-      console.log(`   ${emojis.skip} Command deletion skipped.`)
+      console.log(`   ${emojis.actions.skip} Command deletion skipped.`)
     }
   } catch (error) {
-    console.error(`   ${emojis.fail} Error managing commands for bot: ${botName}`, error)
+    console.error(`   ${emojis.results.fail} Error managing commands for bot: ${botName}`, error)
   }
 }
 

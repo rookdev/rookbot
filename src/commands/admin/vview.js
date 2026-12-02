@@ -328,7 +328,7 @@ module.exports = class VerboseViewCommand extends AdminCommand {
               chanPerms.byPerm[perm][chanRoleId] = permBool
             }
             Table.addRow(
-              `📝${perm}`,
+              `${await client.getEmoji(['types','memo'])}${perm}`,
               ((deny && (deny.indexOf(perm) > -1)) && (await client.getEmoji(['responses','no'])) || " "),
               " ",
               ((allow && (allow.indexOf(perm) > -1)) && (await client.getEmoji(['responses','yes'])) || " ")

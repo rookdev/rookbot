@@ -47,7 +47,7 @@ module.exports = class LogGuildUpdateEvent extends EventScript {
     logProps.color = client.profile.colors.info
     logProps.title = {
       text: "[Log] Guild Updated",
-      emoji: ""
+      emoji: (await client.getEmoji(['actions','edit'])) + (await client.getEmoji(['types','guild']))
     }
     logProps.entities = {
       guild: {
@@ -217,7 +217,7 @@ module.exports = class LogGuildUpdateEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      "",
+      logProps.title.emoji,
       {
         guild: newGuild.name,
         action: "guildUpdate"

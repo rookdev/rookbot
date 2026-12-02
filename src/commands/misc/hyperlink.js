@@ -58,6 +58,11 @@ module.exports = class HyperlinkCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions) {
+    this.props.title = {
+      text: "Hyperlink",
+      emoji: await client.getEmoji(['actions','link'])
+    }
+
     let hide_embed = coptions["hide-embed"] ?? false
     let href = coptions["link-url"] ?? null
     let text = coptions["link-text"] ?? null

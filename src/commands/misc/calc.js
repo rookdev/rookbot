@@ -55,6 +55,8 @@ module.exports = class CalcCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions) {
+    this.props.title.emoji = await client.getEmoji(['actions','calculator'])
+
     const expression = coptions.expression  // Get the math expression
 
     try {

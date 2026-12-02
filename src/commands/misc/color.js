@@ -169,7 +169,8 @@ module.exports = class ColorCommand extends RookCommand {
     this.props = {
       color: `${hexInput}`,
       title: {
-        text: "Color Information"
+        text: "Color Information",
+        emoji: await client.getEmoji(['actions','color'])
       },
       image: { image: `https://png-pixel.com/${dims}-${hexInput.toLowerCase()}ff.png` },
       fields: [

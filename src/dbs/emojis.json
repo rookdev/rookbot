@@ -5,12 +5,8 @@
       "run.js:checks",
       "./src/classes/embed/rembed.class.js:types:null",
       "./src/classes/objects/rsclient.class.js:platforms",
-      "./src/commands/app/exit.js:vcr:stop",
-      "./src/commands/app/shutdown.js:vcr:down",
       "./src/commands/app/shutdown.js:responses:bad",
-      "./src/commands/app/shutdown.js:responses:warning",
       "./src/handlers/eventHandler.js:platforms",
-      "./src/handlers/eventHandler.js:responses:bad",
       "./src/utils/client/getLocalCommands.js:environments:dev",
       "./src/utils/guild/scheduleNicknameChange.js:checks:check"
     ],
@@ -19,13 +15,20 @@
         "current", "skip", "reload", "wait", "add",
         "remove", "lock", "unlock", "new", "delete",
         "join", "leave", "edit", "message", "zap",
-        "record"
+        "record", "pull", "purge", "ping", "pin",
+
+        "pong", "uptime", "d6", "help", "calculator",
+        "color", "link"
       ],
-      "blocks":       [ "green", "red" ],
-      "channels":     [ "GuildText" ],
+      "blocks":       [ "green", "red", "orange" ],
+      "channels":     [
+        "GuildAnnouncement", "GuildNews", "GuildCategory", "GuildForum",
+        "GuildStageVoice", "GuildVoice", "GuildText", "rawposition",
+        "position", "synced"
+      ],
       "checks":       [ "check", "nocheck" ],
       "environments": [ "prod", "dev", "prodText", "devText" ],
-      "events":       [ "boosts", "deboosts" ],
+      "events":       [ "boosts", "deboosts", "boost_level", "boost_extra" ],
       "moderation": [
         "ban", "unban", "kick", "mute", "unmute",
         "role_add", "role_remove", "timeout", "warn"
@@ -58,14 +61,36 @@
       "edit":     "✏️",
       "message":  "💬",
       "zap":      "⚡",
-      "record":   "🔴"
+      "record":   "🔴",
+      "pull":     "⏫",
+      "purge":    "🧹",
+      "ping":     "🔔",
+      "pin":      "📌",
+
+      "pong":     "🏓",
+      "uptime":   "⏱️",
+      "d6":       "🎲",
+      "help":     "❓",
+      "calculator": "🧮",
+      "color":    "🎨",
+      "link":     "🔗"
     },
     "blocks": {
       "green":    "🟩",
-      "red":      "🟥"
+      "red":      "🟥",
+      "orange":   "🟧"
     },
     "channels": {
-      "GuildText": "#️⃣"
+      "GuildAnnouncement":  "📣",
+      "GuildNews":          "📣",
+      "GuildCategory":      "📁",
+      "GuildForum":         "🗪",
+      "GuildStageVoice":    "🛜",
+      "GuildVoice":         "🔊",
+      "GuildText":          "#️⃣",
+      "rawposition":        "🏁",
+      "position":           "📝",
+      "synced":             "🔄"
     },
     "checks": {
       "check":    "✅",
@@ -78,8 +103,10 @@
       "devText":  "⚙️"
     },
     "events": {
-      "boosts":   "💗",
-      "deboosts": "💔"
+      "boosts":       "💗",
+      "deboosts":     "💔",
+      "boost_level":  "⭐",
+      "boost_extra":  "🌟"
     },
     "moderation": {
       "ban":          "🔨",
@@ -89,6 +116,7 @@
       "unmute":       "🔊",
       "role_add":     "➕",
       "role_remove":  "➖",
+      "role_change":  "🏷️",
       "timeout":      "⏰",
       "warn":         "⚠️"
     },

@@ -38,6 +38,8 @@ module.exports = class TimeCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions={}) {
+    this.props.title.emoji = await client.getEmoji(['actions','uptime'])
+
     const now = Date.now()  // Get now
     // Los Angeles
     // New York

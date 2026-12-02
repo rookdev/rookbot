@@ -26,7 +26,7 @@ module.exports = class UptimeCommand extends RookCommand {
       }
     }
     let props = {
-      title: { text: "Uptime", emoji: "⏱️" }
+      title: { text: "Uptime" }
     }
     super(
       client,
@@ -38,6 +38,8 @@ module.exports = class UptimeCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions={}) {
+    this.props.title.emoji = await client.getEmoji(['actions','uptime'])
+
     // Get uptime
     let uptime = globalFuncs.isStoat(client) ? await client.readyAt : await client.uptime
     if ((uptime+"").indexOf("T") > -1) {

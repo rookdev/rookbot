@@ -37,7 +37,9 @@ module.exports = class PullCommand extends BotDevCommand {
       }
     }
     let props = {
-      title: { text: "Pull", emoji: "⏫" }
+      title: {
+        text: "Pull"
+      }
     }
     super(
       client,
@@ -49,6 +51,8 @@ module.exports = class PullCommand extends BotDevCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions={}) {
+    this.props.title.emoji = await client.getEmoji(['actions','pull'])
+
     let BRANCH = "" // Branch Name
     // Commit Data
     let COMMITS = {
@@ -168,7 +172,7 @@ module.exports = class PullCommand extends BotDevCommand {
     this.props = {
       title: {
         text: console_output[1],
-        emoji: "⏫",
+        emoji: await client.getEmoji(['actions','pull']),
         url: git_info.root
       }
     }

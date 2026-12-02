@@ -78,7 +78,7 @@ module.exports = class MMMYamlEvent extends FileReaderEvent {
         let props = {
           title: {
             text: "YAML Parser",
-            emoji: "📝"
+            emoji: await client.getEmoji(['types','memo'])
           },
           description: inlineCode(aData.name),
           fields: fields

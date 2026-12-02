@@ -22,25 +22,25 @@ const moment = require('moment')
 class RookCommand {
   constructor(client, comprops={}, props={}) {
     // Set sent Command properties
-    this.name             = setValue(comprops.name, "unknown")
-    this.description      = setValue(comprops.description, (this.name.charAt(0).toUpperCase() + this.name.slice(1)))
-    this.options          = setValue(comprops.options, [])
-    this.flags            = setValue(comprops.flags, {})
-    this.category         = setValue(comprops.category, "unknown")
-    this.aliases          = setValue(comprops.aliases, [])
-    this.subAliases       = setValue(comprops.subAliases, [])
-    this.defaultOptions   = setValue(comprops.defaultOptions, {})
-    this.testOptions      = setValue(comprops.testOptions, [])
-    this.testIndependent  = setValue(comprops.testIndependent, false)
+    this.name             = setValue(comprops.name,             "unknown")
+    this.description      = setValue(comprops.description,      (this.name.charAt(0).toUpperCase() + this.name.slice(1)))
+    this.options          = setValue(comprops.options,          [])
+    this.flags            = setValue(comprops.flags,            {})
+    this.category         = setValue(comprops.category,         "unknown")
+    this.aliases          = setValue(comprops.aliases,          [])
+    this.subAliases       = setValue(comprops.subAliases,       [])
+    this.defaultOptions   = setValue(comprops.defaultOptions,   {})
+    this.testOptions      = setValue(comprops.testOptions,      [])
+    this.testIndependent  = setValue(comprops.testIndependent,  false)
     this.channelName      = "bot-console"
-    this.access           = setValue(comprops.access, "unset")
-    this.permissions      = setValue(comprops.permissions, 0)
-    this.botPermissions   = setValue(comprops.botPermissions, this.permissions)
-    this.userPermissions  = setValue(comprops.userPermissions, this.permissions)
+    this.access           = setValue(comprops.access,           "unset")
+    this.permissions      = setValue(comprops.permissions,      0)
+    this.botPermissions   = setValue(comprops.botPermissions,   this.permissions)
+    this.userPermissions  = setValue(comprops.userPermissions,  this.permissions)
     this.messages         = []
-    this.platforms        = setValue(comprops.platforms, ["discord"])
+    this.platforms        = setValue(comprops.platforms,        ["discord"])
     this.errors           = require('../../dbs/errors.json')
-    this.playerTypes      = setValue(comprops.playerTypes, null)
+    this.playerTypes      = setValue(comprops.playerTypes,      null)
 
     // Initialize global properties
     this.profile      = client.profile  // Loaded Profile
@@ -372,6 +372,7 @@ class RookCommand {
             target: "caller"
           }
         }
+        // FIXME: Standardize Discord icons
         // Discord Entity
         page.entities.discord = {
           type:   "discord",

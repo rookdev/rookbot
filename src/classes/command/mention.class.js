@@ -457,7 +457,11 @@ class MentionCommand extends RookCommand {
             }
             if (specs.subtype == "GuildCategory") {
               this.props.description.push("Channels".boldUnderline())
-              this.props.description.push("🏁" + " " + "📝" + " " + "🔄")
+              this.props.description.push(
+                (await client.getEmoji(['channels','rawposition'])) + " " +
+                (await client.getEmoji(['channels','position'])) + " " +
+                (await client.getEmoji(['channels','synced']))
+              )
               let children = await channel?.children?.cache
               let channels = []
               for (let [cID, child] of children) {
@@ -473,29 +477,7 @@ class MentionCommand extends RookCommand {
                   child += inlineCode(thisChannel.position.toString().padStart(2)) + " "
                   child += inlineCode(thisChannel.rawPosition.toString().padStart(2)) + " "
                   child += (await client.getCheck(thisChannel.permissionsLocked))
-                  switch (ChannelType[thisChannel.type]) {
-                    // Voice
-                    case "GuildVoice":
-                      child += "🔊"
-                      break
-                    // Forum
-                    case "GuildForum":
-                      child += "🗪"
-                      break
-                    // Announcement
-                    case "GuildAnnouncement":
-                    case "GuildNews":
-                      child += "📣"
-                      break
-                    // Stage
-                    case "GuildStageVoice":
-                      child += "🛜"
-                      break
-                    // Text
-                    default:
-                      child += "#️⃣"
-                      break
-                  }
+                  child += (await client.getEmoji(['channels',ChannelType[thisChannel.type]]))
                   child += inlineCode(thisChannel.name)
                   this.props.description.push(child)
                 }
@@ -534,6 +516,7 @@ class MentionCommand extends RookCommand {
               }
             }
 
+            // FIXME: Standardize ChannelTypes icons
             // Set Target to Channel
             let avatar = ""
             switch (specs?.subtype) {
@@ -564,6 +547,7 @@ class MentionCommand extends RookCommand {
               }
             )) {
               if (specialChannelId && (specialChannelId == targetId)) {
+                // FIXME: Standardize Special ChannelType icons
                 switch(specialChannelType) {
                   case "afk":
                     avatar = "https://em-content.zobj.net/source/twitter/408/sleeping-face_1f634.png"
@@ -706,6 +690,7 @@ class MentionCommand extends RookCommand {
             } else if (role?.unicodeEmoji) {
               specs.iconRole = role
             } else {
+              // FIXME: Standardize Role icons
               avatar = "https://em-content.zobj.net/source/twitter/408/busts-in-silhouette_1f465.png"
             }
 
@@ -840,22 +825,8 @@ class MentionCommand extends RookCommand {
                     specs.online = false
                     if (targetMember?.presence?.status) {
                       specs.online = targetMember.presence.status != "offline"
-                      switch(targetMember.presence.status) {
-                        case "invisible":
-                          this.props.color = "#808080"
-                          break
-                        case "idle":
-                          this.props.color = "#ffaf00"
-                          break
-                        case "dnd":
-                          this.props.color = "#ff0000"
-                          break
-                        case "online":
-                          this.props.color = "#00ff00"
-                          break
-                        default:
-                          this.props.color = "#000000"
-                          break
+                      if (targetMember?.presence?.status) {
+                        this.props.color = client.profile.colors[targetMember.presence.status]
                       }
                     }
                     specs.seenStr = specs.online ? "🟩ONLINE🟩" : "SEEN"
@@ -935,8 +906,8 @@ class MentionCommand extends RookCommand {
           if (message?.createdTimestamp) {
             specs.creationStr = timeFormat(message?.createdTimestamp, { with: "relative" })
           }
-          specs.author = mentionFuncs.userMention(message.author.id, { showID: true })
-          specs.guild = mentionFuncs.guildMention(guild.name, guild.id, { showID: true })
+          specs.author  = mentionFuncs.userMention(message.author.id, { showID: true })
+          specs.guild   = mentionFuncs.guildMention(guild.name, guild.id, { showID: true })
           specs.channel = mentionFuncs.channelMention(message.channel.id, { showID: true })
 
           this.props.playerTypes = {
@@ -945,6 +916,7 @@ class MentionCommand extends RookCommand {
           }
 
           this.props.entities = {
+            // FIXME: Standardize ChannelType icons
             target: {
               name: specs.name,
               avatar: "https://em-content.zobj.net/source/twitter/408/keycap-number-sign_23-fe0f-20e3.png"

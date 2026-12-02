@@ -88,8 +88,8 @@ module.exports = class ServerProfileCommand extends AdminCommand {
     let accessRole = null
 
     this.messages.push(
-      `_0_${role}`,
-      ` >${category}`
+      (await client.getEmoji(['types','role'])) + `${role}`,
+      ` ${await client.getEmoji(['channels','GuildCategory'])}${category}`
     )
 
     // Make role
@@ -268,15 +268,15 @@ module.exports = class ServerProfileCommand extends AdminCommand {
       let newChanType = 0
       switch(channel.type) {
         case "text":
-          chanType = "#"
+          chanType = await client.getEmoji(['channels','GuildText'])
           newChanType = ChannelType.GuildText
           break
         case "voice":
-          chanType = ".o)"
+          chanType = await client.getEmoji(['channels','GuildVoice'])
           newChanType = ChannelType.GuildVoice
           break
         case "forum":
-          chanType = "##"
+          chanType = await client.getEmoji(['channels','GuildForum'])
           newChanType = ChannelType.GuildForum
           break
       }

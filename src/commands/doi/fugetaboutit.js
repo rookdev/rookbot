@@ -39,7 +39,7 @@ module.exports = class FugetaboutitCommand extends RookCommand {
   async execute(client, interaction, coptions={}, independent=false) {
     try {
       await interaction.deferReply()
-      let vidData = await fileFuncs.getAFile(
+      let vidPath = await fileFuncs.getAPath(
         [
           "src",
           "res",
@@ -47,20 +47,19 @@ module.exports = class FugetaboutitCommand extends RookCommand {
         ],
         "fugetaboutit.mp4"
       )
-      if (vidData) {
-        await interaction.channel.send(
-          {
-            content: "Fugetaboutit!",
-            description: "Fugetaboutit!!",
-            files: [
-              new AttachmentBuilder()
-                .setName("fugetaboutit.mp4")
-                .setFile(Buffer.from(vidData))
-            ]
-          }
-        )
-      } else {
-        console.log("Vid didn't load")
+      if (vidPath) {
+        let vid = new AttachmentBuilder(vidPath)
+        if (vid) {
+          await interaction.channel.send(
+            {
+              content: "Fugetaboutit!",
+              description: "Fugetaboutit!!",
+              files: [ vid ]
+            }
+          )
+        } else {
+          console.log("Vid didn't load")
+        }
       }
     } catch (error) {
       console.log(error.stack)

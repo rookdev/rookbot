@@ -1,17 +1,17 @@
 {
-  "adminOnly": [ "Admin-only: nice try, dingus" ],
-  "modOnly" : [ "Mod-only: nice try, bozo" ],
-  "noReason" : [ "Needs Reason: You cannot do this command for no reason" ],
-  "botDevOnly": [ "BotDev: Sorry, only bot devs can run this command. 🤖" ],
+  "adminOnly":      [ "Admin-only: nice try, dingus" ],
+  "modOnly" :       [ "Mod-only: nice try, bozo" ],
+  "noReason" :      [ "Needs Reason: You cannot do this command for no reason" ],
+  "botDevOnly":     [ "BotDev: Sorry, only bot devs can run this command. 🤖" ],
   "cantActionBot": [
     "Now who's the Bot? 🤡",
     "Select someone who isn't a bot next time, dummy!"
   ],
-  "cantActionMention": [ "You can't target a Mention!" ],
-  "cantActionOthers": [ "You can't target others!" ],
-  "cantActionSearch": [ "You can't search for a Target!" ],
-  "cantActionSelf": [ "You can't target yourself!" ],
+  "cantActionMention":  [ "You can't target a Mention!" ],
+  "cantActionOthers":   [ "You can't target others!" ],
+  "cantActionSearch":   [ "You can't search for a Target!" ],
+  "cantActionSelf":     [ "You can't target yourself!" ],
   "warns": {
-    "noWarns" : ["No warns in the database for this user"]
+    "noWarns" : [ "No warns in the database for this user" ]
   }
 }

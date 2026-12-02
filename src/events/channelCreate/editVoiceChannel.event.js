@@ -129,7 +129,7 @@ module.exports = class EditVoiceChannelEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      "✏️",
+      (await client.getEmoji(['actions','edit'])),
       {
         guild: newChannel.guild.name,
         action: "edit",
