@@ -173,5 +173,12 @@
       "stop":     "⏹️"
     }
   },
-  "good":"✅","warning":"☢️","bad":"❌","check":"✅","nocheck":"❌","fail":"❌","yes":"✅","no":"❌","delete":"🚮","reload":"♻️","wait":"⏳","skip":"⏩","prodText":"🎨","devText":"⚙️","success":"⭐","current":"=","add":"🔺","remove":"🔻","prod":"🌎","dev":"⚙️","disk":"💾","fs":"💾","db":"💿","mongo":"💿","global":"🌎","role":"👥","alert":"⚠️","up":"🔼","down":"🔽","stop":"⏹️","lock":"🔒","unlock":"🔓","bot":"🤖","user":"👤","null":" ","discord":"💾🔌","stoat":"🔋🔋","fluxer":"☣️ ☣️"
+  "bad":      "❌",
+  "check":    "✅",
+  "nocheck":  "❌",
+  "dev":      "⚙️",
+  "null":     " ",
+  "discord":  "💾🔌",
+  "stoat":    "🔋🔋",
+  "fluxer":   "☣️ ☣️"
 }
