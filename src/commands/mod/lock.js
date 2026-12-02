@@ -83,7 +83,7 @@ module.exports = class LockCommand extends ModCommand {
       if (logs && !this.DEV) {
         let props = {
           color: this.profile.colors.bad,
-          title: { text: "[Log] Channel Locked", emoji: this.profile.emojis.lock },
+          title: { text: "[Log] Channel Locked", emoji: await client.getEmoji(['actions','lock']) },
           fields: [
             [
               { name: 'Channel Locked', value: [mentionFuncs.channelMention(channel.id, { showID: true })] },

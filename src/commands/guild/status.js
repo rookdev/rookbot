@@ -336,17 +336,21 @@ module.exports = class GuildStatusCommand extends RookCommand {
         // Partnered
         {
           name: "Partnered",
-          value: guild.partnered ? this.profile.emojis.check : this.profile.emojis.nocheck
+          value: await client.getCheck(guild?.partnered)
         },
         // Verified
         {
           name: "Verified",
-          value: guild.verified ? this.profile.emojis.check : this.profile.emojis.nocheck
+          value: await client.getCheck(guild?.verified)
         },
         // AFK Channel
         {
           name: "AFK Channel",
-          value: guild.afkChannel ? `${guild.afkChannel}` : client.profile.emojis.no
+          value: await client.getTernary(
+            guild?.afkChannelId,
+            mentionFuncs.channelMention(guild?.afkChannelId),
+            await client.getCheck(false)
+          )
         }
       ]
     )
@@ -354,29 +358,49 @@ module.exports = class GuildStatusCommand extends RookCommand {
       [
         {
           name: "Public Updates Channel",
-          value: guild.publicUpdatesChannel ? `${guild.publicUpdatesChannel}` : client.profile.emojis.no
+          value: await client.getTernary(
+            guild?.publicUpdatesChannelId,
+            mentionFuncs.channelMention(guild?.publicUpdatesChannelId),
+            await client.getCheck(false)
+          )
         },
         {
           name: "Rules Channel",
-          value: guild.rulesChannel ? `${guild.rulesChannel}` : client.profile.emojis.no
+          value: await client.getTernary(
+            guild?.rulesChannelId,
+            mentionFuncs.channelMention(guild?.rulesChannelId),
+            await client.getCheck(false)
+          )
         },
         {
           name: "Safety Alerts Channel",
-          value: guild.safetyAlertsChannel ? `${guild.safetyAlertsChannel}` : client.profile.emojis.no
+          value: await client.getTernary(
+            guild?.safetyAlertsChannelId,
+            mentionFuncs.channelMention(guild?.safetyAlertsChannelId),
+            await client.getCheck(false)
+          )
         }
       ],
       [
         {
           name: "System Channel",
-          value: guild.systemChannel ? `${guild.systemChannel}` : client.profile.emojis.no
+          value: await client.getTernary(
+            guild?.systemChannelId,
+            mentionFuncs.channelMention(guild?.systemChannelId),
+            await client.getCheck(false)
+          )
         },
         {
           name: "Widget Channel",
-          value: guild.widgetChannel ? `${guild.widgetChannel}` : client.profile.emojis.no
+          value: await client.getTernary(
+            guild?.widgetChannelId,
+            mentionFuncs.channelMention(guild?.widgetChannelId),
+            await client.getCheck(false)
+          )
         },
         {
           name: "Widget Enabled?",
-          value: (guild?.widgetEnabled && (guild.widgetEnabled != "null")) ? this.profile.emojis.nocheck : this.profile.emojis.check
+          value: await client.getCheck(guild?.widgetEnabled && guild.widgetEnabled != "null")
         }
       ]
     )

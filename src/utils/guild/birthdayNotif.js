@@ -53,13 +53,13 @@ async function birthdayNotif(client, guild) {
     success = true
     // messages.push(
     //   // `🟩${italic(guildData.name)}: ` +
-    //   `${client.profile.emojis.check} ${clientMember} changed target nickname to ${italic(newNickname)}.`
+    //   `${await client.getCheck(true)} ${clientMember} changed target nickname to ${italic(newNickname)}.`
     // )
   } catch(error) {
     success = false
     // messages.push(
     //   // `🟥${italic(guildData.name)}: ` +
-    //   `${client.profile.emojis.fail} ${clientMember} failed to change target nickname. Error: ${italic(error.message)}`
+    //   `${await client.getEmoji(['responses','fail'])} ${clientMember} failed to change target nickname. Error: ${italic(error.message)}`
     // )
     // messages.push(
     //   {

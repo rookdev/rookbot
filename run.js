@@ -50,9 +50,9 @@ let profile = options.profile // Profile to load
 const Table = new AsciiTable("Selected Options", {})
 Table.setBorder('|','-','•','•')
 Table.addRow("Selected Profile", profile)
-Table.addRow("Long Load", long ? emojis.check : emojis.nocheck)
-Table.addRow("Delete Commands?", del ? emojis.check : emojis.nocheck)
-Table.addRow("Purge Commands?", purge ? emojis.check : emojis.nocheck)
+Table.addRow("Long Load", long ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
+Table.addRow("Delete Commands?", del ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
+Table.addRow("Purge Commands?", purge ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
 console.log(Table.toString())
 
 // If Long Mode

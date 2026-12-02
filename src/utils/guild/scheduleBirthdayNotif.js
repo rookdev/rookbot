@@ -35,7 +35,7 @@ function scheduleBirthdayNotif(client, guild) {
       }
       messages = messages.concat(bdayResult.message)
     } catch (err) {
-      // messages.push(`${client.profile.emojis.fail} Error with birthday notifs:`, err)
+      // messages.push(`${await client.getEmoji(['results','fail'])} Error with birthday notifs:`, err)
     }
   })
 

@@ -50,6 +50,62 @@ class RookClient extends Client {
     // Set the Guild
     this.guild = await getters.getCachedGuild(this, this.guildID)
   }
+
+  async getProfileData(section=null, subsection=null) {
+    let ret = null
+
+    if (!section) { return ret }
+
+    let profileSection = this.profile[section]
+    if (!profileSection) { return ret }
+
+    ret = profileSection
+
+    if (!subsection) { return ret }
+    let profileSubsection = profileSection[subsection]
+
+    if (!profileSubsection) { return ret }
+    ret = profileSubsection
+
+    return ret
+  }
+  async getEmoji(sector=null, name=null) {
+    let emoji = null
+
+    if (!sector)  { return emoji }
+    if (!name)    {
+      if (Object.keys(sector).length == 2) {
+        name    = sector[1]
+        sector  = sector[0]
+      }
+      if (!sector) {
+        return emoji
+      }
+      if (!name) {
+        return emoji
+      }
+    }
+
+    let emojis = await this.getProfileData("emojis", null)
+    // FIXME: Promote when moving emojis within db file
+    emojis = emojis.emojis
+
+    let emojiSet = emojis[sector]
+
+    if (!emojiSet) { return emoji }
+    emoji = emojiSet[name]
+
+    return emoji
+  }
+  async getTernary(test=false, yes=null, no=null) {
+    return (test ? yes : no)
+  }
+  async getCheck(test=false, yes=null, no=null) {
+    if (!yes) { yes = ["checks", "check"] }
+    if (!no)  { no  = ["checks", "nocheck"] }
+
+    return await this.getEmoji(await this.getTernary(test, yes, no))
+  }
 }
 
 exports.RookClient = RookClient

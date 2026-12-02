@@ -47,32 +47,8 @@ module.exports = async (client, message) => {
           message.reply(`[/]${cmdName}`)
         }
       } catch (error) {
-        messages.push(`${client.profile.emojis.fail} There was an error running this command: ${error.stack}`)
+        messages.push(`${await client.getEmoji(['results','fail'])} There was an error running this command: ${error.stack}`)
         return [result, messages]
-      }
-    }
-  }
-
-  if (globalFuncs.isDiscord(client)) {
-    let messageGuild = await getters.getGuild(client, message)
-
-    if ([
-      "1450159772622913628" // ZDoI Randomizer Community
-    ].contains(messageGuild.id)) {
-      let reppingGuild = false
-      if (message?.author) {
-        let member = await getters.getCachedMember(client, messageGuild, message.author.id)
-        if (message?.author?.primaryGuild?.identityGuildId) {
-          reppingGuild = message.author.primaryGuild.identityGuildId == messageGuild.id
-        }
-        if (member) {
-          let repRole = "1570271647909552229"
-          if (reppingGuild) {
-            await member.roles.add(repRole)
-          } else {
-            await member.roles.remove(repRole)
-          }
-        }
       }
     }
   }

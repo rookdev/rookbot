@@ -72,7 +72,7 @@ class SalutationCommand extends RookCommand {
       this.props.caption = { text: "Hello World" }
       this.props.title = {
         text: this.props["caption"].text,
-        emoji: client.profile.emojis.up
+        emoji: await client.getEmoji(['vcr','up'])
       }
 
       onlineness = "Online"
@@ -82,7 +82,7 @@ class SalutationCommand extends RookCommand {
       this.props.caption = { text: "Later, man!" },
       this.props.title = {
         text: this.props["caption"].text,
-        emoji: client.profile.emojis.down
+        emoji: await client.getEmoji(['vcr','down'])
       }
       this.props.color = this.profile.colors.bad
       mode_tag = "vvv"
@@ -203,15 +203,15 @@ class SalutationCommand extends RookCommand {
       console_output[2]
         .replace(   // Development Mode
           /!!!/g,
-          client.profile.emojis.dev
+          await client.getEmoji(['environments','dev'])
         )
         .replace(   // Production Mode
           /\*\*\*/g,
-          client.profile.emojis.prod
+          await client.getEmoji(['environments','prod'])
         )
         .replace(   // Exiting
           /vvv/g,
-          client.profile.emojis.bad
+          await client.getEmoji(['responses','bad'])
         )
 
     // When did we launch?

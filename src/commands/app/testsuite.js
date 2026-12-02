@@ -72,7 +72,7 @@ module.exports = class TestSuiteCommand extends BotDevCommand {
           if (!interaction?.member?.permissions.has(permission)) {
             this.messages.push(`/${commandName} attempted without proper user perms`)
             let intOptions = {
-              content: `${this.profile.emojis.user} User is missing permissions.`,
+              content: `${await client.getEmoji(['types','user'])} User is missing permissions.`,
               flags: MessageFlags.Ephemeral
             }
             await interaction?.reply(intOptions)
@@ -91,7 +91,7 @@ module.exports = class TestSuiteCommand extends BotDevCommand {
             if (!bot.permissions.has(permission)) {
               this.messages.push(`/${commandName} attempted without proper bot perms`)
               let intOptions = {
-                content: `${this.profile.emojis.bot} Bot is missing permissions.`,
+                content: `${await client.getEmoji(['types','bot'])} Bot is missing permissions.`,
                 flags: MessageFlags.Ephemeral
               }
               await interaction?.reply(intOptions)

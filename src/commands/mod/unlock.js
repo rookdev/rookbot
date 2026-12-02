@@ -73,7 +73,7 @@ module.exports = class UnlockCommand extends ModCommand {
       // Send public confirmation in the channel
       const embedProps = {
         color: this.profile.colors.success,
-        title: { text: '[ModPost] Channel Unlocked!', emoji: this.profile.emojis.success },
+        title: { text: '[ModPost] Channel Unlocked!', emoji: await client.getEmoji(['responses','good']) },
         description: (this.DEV ? "DEV: " : "") + mentionFuncs.channelMention(channel.id) + ` has been ${bold('unlocked')}.`,
       }
       let modPost = await new RookMessage(
@@ -92,7 +92,7 @@ module.exports = class UnlockCommand extends ModCommand {
       if (logs && !this.DEV) {
         let props = {
           color: this.profile.colors.success,
-          title: { text: "[Log] Channel Unlocked", emoji: this.profile.emojis.unlock },
+          title: { text: "[Log] Channel Unlocked", emoji: await client.getEmoji(['actions','unlock']) },
           fields: [
             [
               { name: 'Channel Unlocked', value: [mentionFuncs.channelMention(channel.id, { showID: true })] },

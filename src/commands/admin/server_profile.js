@@ -15,6 +15,7 @@ module.exports = class ServerProfileCommand extends AdminCommand {
       category: "admin",
       description: "Server Profile",
       flags: {
+        test: "basic",
         domain: [
           "guild"
         ]
@@ -36,10 +37,7 @@ module.exports = class ServerProfileCommand extends AdminCommand {
           description: "Arguments",
           type: ApplicationCommandOptionType.String
         }
-      ],
-      flags: {
-        test: "basic"
-      }
+      ]
     }
     let props = {}
     super(

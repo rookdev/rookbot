@@ -197,9 +197,7 @@ module.exports = class ZapperEvent extends EventScript {
       [
         {
           name: "Member Role?",
-          value: await guildMember.roles.cache.map(r=>r.name).includes("Member")
-            ? client.profile.emojis.check
-            : client.profile.emojis.nocheck
+          value: await client.getCheck(await guildMember.roles.cache.map(r=>r.name).includes("Member"))
         }
       ]
     ]
@@ -207,7 +205,7 @@ module.exports = class ZapperEvent extends EventScript {
       color: client.profile.colors.bad,
       title: {
         text: "[Log] Bot Trap",
-        emoji: "⚡"
+        emoji: await client.getEmoji(['actions','zap'])
       },
       entities: {
         user: {
@@ -248,7 +246,7 @@ module.exports = class ZapperEvent extends EventScript {
     await banCmd.printMessages()
 
     this.messages.push(
-      "⚡ " +
+      (await client.getEmoji(['actions','zap'])) +
       JSON.stringify(
         {
           guild: message.guild.name,

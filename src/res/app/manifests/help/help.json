@@ -150,7 +150,10 @@
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "ServerProfileCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "setperms": {
       "name": "setperms",
@@ -173,7 +176,10 @@
       "access": "Admin",
       "segment": "local",
       "instanceClassName": "SetPermsCommand",
-      "parentClassName": "AdminCommand"
+      "parentClassName": "AdminCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "vview": {
       "name": "vview",
@@ -870,7 +876,10 @@
       "access": "Mod",
       "segment": "local",
       "instanceClassName": "GuildInviteCommand",
-      "parentClassName": "ModCommand"
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
     },
     "kick": {
       "name": "kick",

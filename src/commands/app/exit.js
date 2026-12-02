@@ -34,7 +34,7 @@ module.exports = class ExitCommand extends BotDevCommand {
     }
     let props = {
       title: {
-        emoji:  client.profile.emojis.stop,
+        emoji:  client.profile.emojis.emojis.vcr.stop,
         text:   "Exit"
       },
       color: client.profile.colors.bad

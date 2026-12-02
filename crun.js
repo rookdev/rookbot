@@ -191,9 +191,9 @@ Table.addRow("Server Token", server)
 Table.addRow("Dev Client ID", client)
 Table.addRow("Development/Production", env)
 Table.addRow("Selected Profile", profile)
-Table.addRow("Long Load", long ? emojis.check : emojis.nocheck)
-Table.addRow("Delete Commands?", del ? emojis.check : emojis.nocheck)
-Table.addRow("Purge Commands?", del ? emojis.check : emojis.nocheck)
+Table.addRow("Long Load", long ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
+Table.addRow("Delete Commands?", del ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
+Table.addRow("Purge Commands?", del ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
 console.log(Table.toString())
 
 // Use dotenvx with env vars to use node to run run.js with CLI args

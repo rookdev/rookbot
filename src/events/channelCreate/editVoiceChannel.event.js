@@ -89,7 +89,7 @@ module.exports = class EditVoiceChannelEvent extends EventScript {
       }
 
       if ((oldName == newName) || (newName.length > 32)) {
-        this.messages.push(`${client.profile.emojis.warning} Attempted to change '${member.user.tag}' in '${member.guild.name}' to: '${newNickname}' [${newNickname.length}]`)
+        this.messages.push(`${await client.getEmoji(['responses','warning'])} Attempted to change '${member.user.tag}' in '${member.guild.name}' to: '${newNickname}' [${newNickname.length}]`)
         let newMessages = []
         newName, newMessages = await selectName(newChannel)
         this.messages.push(newMessages)
@@ -109,10 +109,10 @@ module.exports = class EditVoiceChannelEvent extends EventScript {
     // this.messages.push(`/${this.name}: Event Action`)
 
     if (!newChannel) {
-      this.messages.push(`${client.profile.emojis.warning} No new channel in ${mentionFuncs.guildMention(newChannel.guild.name, newChannel.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+      this.messages.push(`${await client.getEmoji(['responses','warning'])} No new channel in ${mentionFuncs.guildMention(newChannel.guild.name, newChannel.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
     }
     if (!newChannel.isVoiceBased()) {
-      // this.messages.push(`${client.profile.emojis.warning} ${mentionFuncs.channelMention(newChannel.id, { showID: true, oneLine: true, textOnly: true })} of ${mentionFuncs.guildMention(newChannel.guild.name, newChannel.guild.id, { showID: true, oneLine: true, textOnly: true })} is not a Voice-based channel`)
+      // this.messages.push(`${await client.getEmoji(['responses','warning'])} ${mentionFuncs.channelMention(newChannel.id, { showID: true, oneLine: true, textOnly: true })} of ${mentionFuncs.guildMention(newChannel.guild.name, newChannel.guild.id, { showID: true, oneLine: true, textOnly: true })} is not a Voice-based channel`)
       return false
     }
 

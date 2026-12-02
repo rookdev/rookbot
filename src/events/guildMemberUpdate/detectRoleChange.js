@@ -211,13 +211,13 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
                 roleMode = "verified"
                 logProps.title = {
                   text: "[Log] Member Verified",
-                  emoji: client.profile.emojis.success
+                  emoji: await client.getEmoji(['results','success'])
                 }
               } else if (roleSet == "removed") {
                 roleMode = "denied"
                 logProps.title = {
                   text: "[Log] Member Denied",
-                  emoji: client.profile.emojis.bad
+                  emoji: await client.getEmoji(['responses','bad'])
                 }
               }
             }
@@ -275,9 +275,18 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
     if (editor && editor?.id) {
       field = {
         name: "Editor",
-        value: ((editor?.user?.bot || editor?.bot) ? client.profile.emojis.bot : client.profile.emojis.user) + mentionFuncs.userMention(
-          editor?.id,
-          { showID: true }
+        value: (
+          (
+            await client.getCheck(
+              editor?.user?.bot || editor?.bot,
+              ['types','bot'],
+              ['types','user']
+            )
+          ) +
+          mentionFuncs.userMention(
+            editor?.id,
+            { showID: true }
+          )
         )
       }
       fieldRow.push(field)

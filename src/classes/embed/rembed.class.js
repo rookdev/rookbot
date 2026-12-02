@@ -342,8 +342,8 @@ class RookEmbed extends EmbedBuilder {
                 // Fill with null characters
                 fields.push(
                   {
-                    name:   client.profile.emojis.null,
-                    value:  client.profile.emojis.null,
+                    name:   client.profile.emojis.emojis.types.null,
+                    value:  client.profile.emojis.emojis.types.null,
                     inline: true
                   }
                 )
@@ -401,7 +401,7 @@ class RookEmbed extends EmbedBuilder {
       let hasIcon = this.props.footer?.image && !footerNone
 
       if (!hasText) {
-        this.props.footer.text = client.profile?.emojis.null
+        this.props.footer.text = client.profile?.emojis.emojis.types.null
       }
 
       if (hasText || hasIcon) {

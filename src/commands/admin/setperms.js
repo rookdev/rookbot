@@ -21,6 +21,7 @@ module.exports = class SetPermsCommand extends AdminCommand {
       category: "admin",
       description: "Manage Channel/Role Permissions",
       flags: {
+        test: "basic",
         domain: [
           "guild"
         ]
@@ -41,10 +42,7 @@ module.exports = class SetPermsCommand extends AdminCommand {
           description: "Profile to set",
           type: ApplicationCommandOptionType.String
         }
-      ],
-      flags: {
-        test: "basic"
-      }
+      ]
     }
     let props = {}
 
@@ -58,6 +56,7 @@ module.exports = class SetPermsCommand extends AdminCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async apply_profile(
+    client,
     rGroup,
     profileToApply,
     permsByRoleID,
@@ -79,7 +78,7 @@ module.exports = class SetPermsCommand extends AdminCommand {
     }
 
     let applyMsg = ""
-    applyMsg += `${this.profile.emojis.yes}To apply '${inlineCode(rGroup)}' `
+    applyMsg += `${await client.getEmoji(['responses','yes'])}To apply '${inlineCode(rGroup)}' `
     if (profileToApply.indexOf("override") > -1) {
       applyMsg += "OVERRIDE "
     }
@@ -150,6 +149,7 @@ module.exports = class SetPermsCommand extends AdminCommand {
 
     this.props.description = []
 
+    // FIXME: Standardize ChannelType icons
     this.props.entities = {
       GuildCategory: {
         avatar: "https://em-content.zobj.net/source/twitter/408/file-folder_1f4c1.png"
@@ -270,17 +270,7 @@ module.exports = class SetPermsCommand extends AdminCommand {
         } else {
           for (let [pName, pVal] of Object.entries(perms.byName)) {
             let msg = inlineCode(pName + ':')
-            switch(pVal) {
-              case "allow":
-                msg += this.profile.emojis.good
-                break
-              case "neutral":
-                msg += this.profile.emojis.current
-                break
-              case "deny":
-                msg += this.profile.emojis.bad
-                break
-            }
+            msg += (await client.getEmoji(['statuses',pVal]))
             if (printPerms || isEveryone) {
               this.props.description.push(msg)
             }
@@ -289,11 +279,9 @@ module.exports = class SetPermsCommand extends AdminCommand {
         permsByRoleID[oID] = perms
       }
       this.props.description.push("---")
-      if (foundPermsForRole || isEveryone) {
-        this.props.description.push(`${this.profile.emojis.check}Found Perms for ${role || '@everyone'}!`)
-      } else {
-        this.props.description.push(`${this.profile.emojis.nocheck}No Perms for ${role || '@everyone'}!`)
-      }
+      this.props.description.push(
+        await client.getCheck(foundPermsForRole || isEveryone)
+      )
     }
 
     if (setMode == "role") {
@@ -310,15 +298,15 @@ module.exports = class SetPermsCommand extends AdminCommand {
       let perms = role.permissions.toArray()
       for (let perm of perms) {
         this.props.description.push(
-          `${inlineCode(perm)}: ${this.profile.emojis.check}`
+          `${inlineCode(perm)}: ${await client.getCheck(true)}`
         )
       }
       this.props.description.push("---")
-      if (perms.length > 0) {
-        this.props.description.push(`${this.profile.emojis.check}Found Perms for ${role || '@everyone'}!`)
-      } else {
-        this.props.description.push(`${this.profile.emojis.nocheck}No Perms for ${role || '@everyone'}!`)
-      }
+      this.props.description.push(
+        await client.getCheck(perms.length > 0) + " " +
+        ((perms.length > 0) ? "Found": "No") + " " +
+        `Perms for ${role || '@everyone'}!`
+      )
     }
 
     if (profileToApply) {
@@ -333,13 +321,14 @@ module.exports = class SetPermsCommand extends AdminCommand {
       this.messages.push(...dbRes[1])
       // /DB
 
-      this.props.description.push(`${this.profile.emojis.dev}Loading Role Profile: '${inlineCode(profileToApply)}'`)
+      this.props.description.push(`${await client.getEmoji(['environments','dev'])}Loading Role Profile: '${inlineCode(profileToApply)}'`)
       // If it's an override profile
       if (profileToApply.indexOf("override") > -1) {
         let rGroup = profileToApply
         let perms = {}
         if (Object.keys(permsByRoleID["permsProfile"]).includes(rGroup)) {
           await this.apply_profile(
+            client,
             rGroup,
             profileToApply,
             permsByRoleID,
@@ -353,6 +342,7 @@ module.exports = class SetPermsCommand extends AdminCommand {
         let rGroup = "@everyone"
         if (Object.keys(permsByRoleID["permsProfile"]).includes(rGroup)) {
           await this.apply_profile(
+            client,
             rGroup,
             profileToApply,
             permsByRoleID,
@@ -366,10 +356,11 @@ module.exports = class SetPermsCommand extends AdminCommand {
         for (let [rGroup, rList] of Object.entries(guildRoles)) {
           if (Object.keys(permsByRoleID["permsProfile"]).includes(rGroup)) {
             for (let applyRole of rList) {
-              this.props.description.push(`${this.profile.emojis.success}Role Profile '${inlineCode(rGroup)}' exists for '${inlineCode('@' + applyRole)}'`)
+              this.props.description.push(`${await client.getEmoji(['results','success'])}Role Profile '${inlineCode(rGroup)}' exists for '${inlineCode('@' + applyRole)}'`)
               if (profileToApply.indexOf("stack") > -1) {
                 let thisRole = await this.getCache(client, interaction.guild, "roles", applyRole)
                 await this.apply_profile(
+                  client,
                   rGroup,
                   profileToApply,
                   permsByRoleID,

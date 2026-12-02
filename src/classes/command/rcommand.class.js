@@ -103,7 +103,7 @@ class RookCommand {
           user: "bot",
           target: "bot"
         }
-        msg = `${this.profile.emojis.fail} No member given.`
+        msg = `${await client.getEmoji(['results','fail'])} No member given.`
         this.props.description = msg
         this.messages.push(msg)
       }
@@ -118,7 +118,7 @@ class RookCommand {
           user: "bot",
           target: "target"
         }
-        msg = `${this.profile.emojis.fail} No guild found for ${member}.`
+        msg = `${await client.getEmoji(['results','fail'])} No guild found for ${member}.`
         this.props.description = msg
         this.messages.push(msg)
       }
@@ -137,8 +137,8 @@ class RookCommand {
           target: "target"
         }
         msg = [
-          `${this.profile.emojis.fail} Bot can't manage user.`,
-          `${this.profile.emojis.fail} ${member} is Owner of ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}.`
+          `${await client.getEmoji(['results','fail'])} Bot can't manage user.`,
+          `${await client.getEmoji(['results','fail'])} ${member} is Owner of ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}.`
         ]
         this.props.description = msg
       }
@@ -153,7 +153,7 @@ class RookCommand {
           user: "bot",
           target: "bot"
         }
-        msg = `${this.profile.emojis.fail} Bot not found in ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}.`
+        msg = `${await client.getEmoji(['results','fail'])} Bot not found in ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}.`
         this.props.description = msg
       }
       return false
@@ -169,8 +169,8 @@ class RookCommand {
           target: "target"
         }
         msg = [
-          `${this.profile.emojis.fail} Bot can't manage user.`,
-          `${this.profile.emojis.fail} ${member}'s highest role is greater than or equal to ${clientMember}.`
+          `${await client.getEmoji(['results','fail'])} Bot can't manage user.`,
+          `${await client.getEmoji(['results','fail'])} ${member}'s highest role is greater than or equal to ${clientMember}.`
         ]
         this.props.description = msg
       }
@@ -185,7 +185,7 @@ class RookCommand {
     if (!member) {
       if (!silent) {
         this.error = true
-        msg = `${this.profile.emojis.fail} No member given.`
+        msg = `${await client.getEmoji(['results','fail'])} No member given.`
         this.props.description = msg
       }
       return false
@@ -201,7 +201,7 @@ class RookCommand {
     if (!member) {
       if (!silent) {
         this.error = true
-        msg = `${this.profile.emojis.fail} No member given.`
+        msg = `${await client.getEmoji(['results','fail'])} No member given.`
         this.props.description = msg
       }
       return false
@@ -587,7 +587,7 @@ class RookCommand {
       // Platform it was on
       .addRow(
         "Platform",
-        client.platform.ucfirst() + " " + client.profile.emojis[client.platform]
+        client.platform.ucfirst() + " " + (await client.getEmoji(['platforms',client.platform]))
       )
       // Platforms it's implemented for
       .addRow(
@@ -656,14 +656,14 @@ class RookCommand {
     Table
       .addRow(
         "Interaction",
-        interaction?.id ? this.profile.emojis.check : this.profile.emojis.nocheck,
+        await client.getCheck(interaction?.id),
         interaction?.id
       )
       // Whodunnit?
       .addRow(
         "User",
-        interaction?.user?.username,
-        interaction?.user?.id
+        interaction?.user?.username ?? client.user.username,
+        interaction?.user?.id ?? client.user.id
       )
 
     if (globalFuncs.isStoat(client)) {

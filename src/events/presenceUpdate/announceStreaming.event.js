@@ -104,18 +104,18 @@ module.exports = class AnnounceStreamingEvent extends EventScript {
     ) {
       const guild = await newPresence.guild
       if (!guild) {
-        this.messages.push(`${client.profile.emojis.fail} No Guild`)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} No Guild`)
         return false
       }
 
       if (!member) {
-        this.messages.push(`${client.profile.emojis.fail} No Member`)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} No Member`)
         return false
       }
 
       let props = {
         title: {
-          text: "🔴Go Live!🔴"
+          text: ((await client.getEmoji(['actions','record'])) + "Go Live!" + (await client.getEmoji(['actions','record'])))
         },
         playerTypes: {
           user: "guild",
@@ -152,7 +152,7 @@ module.exports = class AnnounceStreamingEvent extends EventScript {
       // /DB
 
       if (!guildChannels) {
-        this.messages.push(`${client.profile.emojis.fail} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
         return false
       }
 
@@ -163,7 +163,7 @@ module.exports = class AnnounceStreamingEvent extends EventScript {
       let destChannelID = guildChannels[destChannelType]
 
       if (!destChannelID) {
-        this.messages.push(`${client.profile.emojis.fail} Stream Alerts channel not found for ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} Stream Alerts channel not found for ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
         return false
       }
 
@@ -186,7 +186,7 @@ module.exports = class AnnounceStreamingEvent extends EventScript {
     if (foundActivity?.url) {
       // appended messages for debugging
       await this.logMessages(
-        "🔴",
+        (await client.getEmoji(['actions','record'])),
         {
           guild: member.guild.name,
           member: member.user.tag,

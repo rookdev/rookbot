@@ -116,8 +116,8 @@ let profile = options.profile     // Profile to load
 const Table = new AsciiTable("Selected Options", {})
 Table.setBorder('|','-','•','•')
 Table.addRow("Selected Profile", profile)
-Table.addRow("Delete Commands?", deleteCommands ? emojis.check : emojis.nocheck)
-Table.addRow("Purge Commands?", purgeCommands ? emojis.check : emojis.nocheck)
+Table.addRow("Delete Commands?", deleteCommands ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
+Table.addRow("Purge Commands?", purgeCommands ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
 console.log(Table.toString())
 
 const clientIntents = [
@@ -188,7 +188,7 @@ if (DO_FLUXER) {
             DEV: !process.env.ENV_ACTIVE.startsWith("prod")
           }
         )
-        console.log(`${fclient.profile.emojis[fclient.platform]} ${fclient.platform.toUpperCase()}`)
+        console.log(`${fclient.profile.emojis.emojis.platforms[fclient.platform]} ${fclient.platform.toUpperCase()}`)
 
         await fclient.login(FLUXER_TOKEN);
 
@@ -224,7 +224,7 @@ if (DO_DISCORD || process.env.GITHUB_WORKFLOW) {
         }
       )
 
-      console.log(`${client.profile.emojis[client.platform]} ${client.platform.toUpperCase()}`)
+      console.log(`${await client.getEmoji('platforms',client.platform)} ${client.platform.toUpperCase()}`)
 
       // Log in Client Object
       await client.login(DISCORD_TOKEN)
@@ -287,7 +287,7 @@ if (DO_STOAT) {
         }
       )
 
-      console.log(`${sclient.profile.emojis[sclient.platform]} ${sclient.platform.toUpperCase()}`)
+      console.log(`${sclient.profile.emojis.emojis.platforms[sclient.platform]} ${sclient.platform.toUpperCase()}`)
 
       // Log in Client Object
       await sclient.login(STOAT_TOKEN)

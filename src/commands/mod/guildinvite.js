@@ -15,6 +15,7 @@ module.exports = class GuildInviteCommand extends ModCommand {
       category: "mod",
       description: "Guild Invite",
       flags: {
+        test: "basic",
         domain: [
           "guild"
         ]
@@ -25,10 +26,7 @@ module.exports = class GuildInviteCommand extends ModCommand {
           description: "Channel (Channel)",
           type: ApplicationCommandOptionType.Channel
         }
-      ],
-      flags: {
-        test: "basic"
-      }
+      ]
     }
     let props = {
       title: {
@@ -73,7 +71,7 @@ module.exports = class GuildInviteCommand extends ModCommand {
         for (let [chanRoleId, chanRolePerms] of channelRoles) {
           if (chanRoleId == await interactionGuild.roles.everyone.id) {
             if (chanRolePerms.deny) {
-              everyonPrivsStr = "@everyone: " + client.profile.emojis.no + inlineCode(chanRolePerms.deny.toArray().join(","))
+              everyonPrivsStr = "@everyone: " + (await client.getEmoji(['responses','no'])) + inlineCode(chanRolePerms.deny.toArray().join(","))
             }
           }
         }
@@ -103,7 +101,7 @@ module.exports = class GuildInviteCommand extends ModCommand {
           for (let [chanRoleId, chanRolePerms] of channelRoles) {
             if (chanRoleId == await interactionGuild.roles.everyone.id) {
               if (chanRolePerms.deny) {
-                everyonDenyStr = "@everyone: " + client.profile.emojis.no + inlineCode(chanRolePerms.deny.toArray().join(","))
+                everyonDenyStr = "@everyone: " + (await client.getEmoji(['responses','no'])) + inlineCode(chanRolePerms.deny.toArray().join(","))
               }
             }
           }
@@ -125,7 +123,7 @@ module.exports = class GuildInviteCommand extends ModCommand {
             }
           } else {
             this.props.description.push(
-              client.profile.emojis.no + " " +
+              (await client.getEmoji(['responses','no'])) + " " +
               mentionFuncs.channelMention(targetId) + " " +
               "doesn't have `ViewChannel` for `@everyone`!"
             )
@@ -176,7 +174,7 @@ module.exports = class GuildInviteCommand extends ModCommand {
             for (let [chanRoleId, chanRolePerms] of channelRoles) {
               if (chanRoleId == await interactionGuild.roles.everyone.id) {
                 if (chanRolePerms.deny) {
-                  everyonDenyStr = "@everyone: " + client.profile.emojis.no + inlineCode(chanRolePerms.deny.toArray().join(","))
+                  everyonDenyStr = "@everyone: " + (await client.getEmoji(['responses','no'])) + inlineCode(chanRolePerms.deny.toArray().join(","))
                 }
               }
             }

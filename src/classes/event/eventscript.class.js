@@ -55,7 +55,7 @@ class EventScript {
     let channel = null
 
     if (!guildChannels) {
-      this.messages.push(`${client.profile.emojis.fail} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
+      this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
     }
 
     if (guildChannels) {
@@ -102,7 +102,7 @@ class EventScript {
     let channel = await this.getChannel(client, guild, [ `logging-${logType}`, "logging" ])
 
     if (!channel) {
-      this.messages.push(`${client.profile.emojis.fail} Log channel not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
+      this.messages.push(`${await client.getEmoji(['results','fail'])} Log channel not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
     }
 
     if (channel) {
@@ -165,7 +165,7 @@ class EventScript {
     let preamble = [
       // `/${this.name}: Event Print Messages`,
       dateStamp,
-      ` ${client.profile.emojis[client.platform]} Platform: ${client.platform.ucfirst()} [${this.platforms.map(p => p.ucfirst()).join(", ")}]`,
+      ` ${await client.getEmoji(['platforms',client.platform])} Platform: ${client.platform.ucfirst()} [${this.platforms.map(p => p.ucfirst()).join(", ")}]`,
       `  Event: ${this.event}`,
       `   Script: ${this.name}`
     ]
@@ -186,7 +186,7 @@ class EventScript {
 
   async execute(client, ...args) {
     if (!globalFuncs.isPlatforms(client, this.platforms)) {
-      // this.messages.push(`${this.name}: NYI for ${client.platform.ucfirst()} ${client.profile.emojis[client.platform]}`)
+      // this.messages.push(`${this.name}: NYI for ${client.platform.ucfirst()} ${await client.getEmoji(['platforms',client.platform])}`)
       // this.printMessages(client)
       return 
     }

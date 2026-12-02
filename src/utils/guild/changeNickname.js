@@ -186,7 +186,7 @@ async function changeNickname(client, member) {
   const clientPos = await clientMember.roles.highest.position
   if ((clientMember.id !== member.id) && (memberPos >= clientPos)) {
     success = false
-    messages.push(`${client.profile.emojis.fail} Can't adjust nickname. Role position of ${member} is greater than or equal to ${clientMember} in ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true })}.`)
+    messages.push(`${await client.getEmoji(['results','fail'])} Can't adjust nickname. Role position of ${member} is greater than or equal to ${clientMember} in ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true })}.`)
 
     return {
       success: success,
@@ -194,7 +194,7 @@ async function changeNickname(client, member) {
     }
   }
 
-  messages.push(`${client.profile.emojis.check} ${clientMember} changing nickname of '${member.user.tag}' in ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true })}.`)
+  messages.push(`${await client.getCheck(true)} ${clientMember} changing nickname of '${member.user.tag}' in ${mentionFuncs.guildMention(member.guild.name, member.guild.id, { showID: true, oneLine: true })}.`)
 
   let oldNickname = member.displayName
   let [newNickname, newMessages] = await selectMember(member)
@@ -204,7 +204,7 @@ async function changeNickname(client, member) {
 
   if (newNickname == "") {
     success = false
-    messages.push(`${client.profile.emojis.fail} Failed to adjust nickname. No nickname choices for '${member.user.tag}'.`)
+    messages.push(`${await client.getEmoji(['results','fail'])} Failed to adjust nickname. No nickname choices for '${member.user.tag}'.`)
 
     return {
       success: success,
@@ -214,7 +214,7 @@ async function changeNickname(client, member) {
 
   if (oldNickname == newNickname) {
     success = false
-    messages.push(`${client.profile.emojis.fail} Failed to adjust nickname. No new nickname generated for '${member.user.tag}'.`)
+    messages.push(`${await client.getEmoji(['results','fail'])} Failed to adjust nickname. No new nickname generated for '${member.user.tag}'.`)
 
     return {
       success: success,
@@ -231,13 +231,13 @@ async function changeNickname(client, member) {
     success = true
     messages.push(
       // `🟩${italic(guildData.name)}: ` +
-      `${client.profile.emojis.check} ${clientMember} changed target nickname to ${italic(newNickname)}.`
+      `${await client.getCheck(true)} ${clientMember} changed target nickname to ${italic(newNickname)}.`
     )
   } catch(error) {
     success = false
     messages.push(
       // `🟥${italic(guildData.name)}: ` +
-      `${client.profile.emojis.fail} ${clientMember} failed to change target nickname. Error: ${italic(error.message)}`
+      `${await client.getEmoji(['results','fail'])} ${clientMember} failed to change target nickname. Error: ${italic(error.message)}`
     )
     // messages.push(
     //   {

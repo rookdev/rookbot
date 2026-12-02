@@ -75,7 +75,7 @@ class AdminCommand extends RookCommand {
           // Bail if we don't have intended Approved Roles data
           if (!APPROVED_ROLES) {
             this.error = true
-            this.props.description = `${this.profile.emojis.fail} Failed to get Approved Roles for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}`
+            this.props.description = `${await client.getEmoji(['results','fail'])} Failed to get Approved Roles for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}`
             return false
           }
   

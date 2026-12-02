@@ -100,7 +100,7 @@ module.exports = class GuildFeaturesCommand extends RookCommand {
         if (featureDesc != "") {
           this.props.description.push(inlineCode(feature))
           this.props.description.push(
-            client.profile.emojis.null.repeat(2) +
+            ((await client.getEmoji(['types','null'])).repeat(2)) +
             featureDesc
           )
         }

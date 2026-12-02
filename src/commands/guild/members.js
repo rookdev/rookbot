@@ -78,8 +78,8 @@ module.exports = class GuildMembersCommand extends RookCommand {
     this.props.description.push("")
 
     this.props.description.push(
-      inlineCode((counts.people+"").padStart(4)  + ":") + client.profile.emojis.user,
-      inlineCode((counts.bots+"").padStart(4)    + ":") + client.profile.emojis.bot
+      inlineCode((counts.people+"").padStart(4)  + ":") + (await client.getEmoji(['types','user'])),
+      inlineCode((counts.bots+"").padStart(4)    + ":") + (await client.getEmoji(['types','bot']))
     )
 
     for (let roleType of [
@@ -156,13 +156,13 @@ module.exports = class GuildMembersCommand extends RookCommand {
         if (["total","people","bots"].includes(roleType)) { continue }
         let role = await this.getCache(client, interactionGuild, "roles", guildRoles[roleType][0])
         for (let [mType, mCount] of Object.entries(rData)) {
-          let mIcon = client.profile.emojis.user
+          let mIcon = await client.getEmoji(['types','user'])
           switch(mType) {
             case "bots":
-              mIcon = client.profile.emojis.bot
+              mIcon = await client.getEmoji(['types','bot'])
               break
             case "members":
-              mIcon = client.profile.emojis.global
+              mIcon = await client.getEmoji(['types','member'])
               break
           }
           this.props.description.push(
@@ -177,7 +177,7 @@ module.exports = class GuildMembersCommand extends RookCommand {
       }
     }
     this.props.description.push(
-      inlineCode((counts.total+"").padStart(4)   + ":") + client.profile.emojis.global
+      inlineCode((counts.total+"").padStart(4)   + ":") + (await client.getEmoji(['sources','global']))
     )
 
     this.messages.push(

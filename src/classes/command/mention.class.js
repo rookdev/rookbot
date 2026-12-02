@@ -262,9 +262,7 @@ class MentionCommand extends RookCommand {
             show = false
           }
           if (show) {
-            fieldValue = specs[fieldId] ?
-              this.profile.emojis.check :
-              this.profile.emojis.nocheck
+            fieldValue = await client.getCheck(specs[fieldId])
           }
         } else if (fieldId == "message") {
           fieldValue = mentionFuncs.messageMention(targetMention, { showID: true })
@@ -273,11 +271,23 @@ class MentionCommand extends RookCommand {
         } else if (fieldId == "joinedTime") {
           fieldValue = specs?.joinedStr
         } else if (fieldId == "botUser") {
-          fieldValue = targetMember.user.bot ? client.profile.emojis.bot : "🟥"
+          fieldValue = await client.getCheck(
+            targetMember?.user?.bot,
+            ['types','bot'],
+            ['blocks','red']
+          )
         } else if (fieldId == "botEdit") {
-          fieldValue = await this.botCanEdit(client, targetMember, true) ? "🛠" : "🟥"
+          fieldValue = await client.getCheck(
+            await this.botCanEdit(client, targetMember, true),
+            ['types','admin'],
+            ['blocks','red']
+          )
         } else if (fieldId == "botMod") {
-          fieldValue = await this.botCanMod(client, targetMember, true) ? "🔨" : "🟥"
+          fieldValue = await client.getCheck(
+            await this.botCanMod(client, targetMember, true),
+            ['types','mod'],
+            ['blocks','red']
+          )
         } else if (fieldId == "mention") {
           fieldValue = targetMention
         } else if (fieldId == "code") {
@@ -462,7 +472,7 @@ class MentionCommand extends RookCommand {
                   let child = ""
                   child += inlineCode(thisChannel.position.toString().padStart(2)) + " "
                   child += inlineCode(thisChannel.rawPosition.toString().padStart(2)) + " "
-                  child += thisChannel.permissionsLocked ? this.profile.emojis.check : this.profile.emojis.nocheck
+                  child += (await client.getCheck(thisChannel.permissionsLocked))
                   switch (ChannelType[thisChannel.type]) {
                     // Voice
                     case "GuildVoice":
@@ -619,13 +629,7 @@ class MentionCommand extends RookCommand {
             specs = {
               name: emoji?.name,
               url: await emoji?.imageURL({ size: 128 }),
-              animated: emoji?.animated ?
-                (
-                  emoji.animated ?
-                  this.profile.emojis.check :
-                  this.profile.emojis.nocheck
-                )
-                : this.profile.emojis.nocheck
+              animated: await client.getCheck(emoji?.animated && emoji.animated)
             }
             targetMention = mentionFuncs.emojiMention(specs.name, targetId)
             if (emoji?.createdTimestamp) {
@@ -663,13 +667,7 @@ class MentionCommand extends RookCommand {
             specs = {
               name: role?.name,
               url: await role?.iconURL({ size: 128 }),
-              hoisted: role?.hoist ?
-                (
-                  role.hoist ?
-                  this.profile.emojis.check :
-                  this.profile.emojis.nocheck
-                ) :
-                this.profile.emojis.nocheck,
+              hoisted: await client.getCheck(role?.hoist && role.hoist),
               position: role?.position,
               rank: numRoles - role?.position,
               memberCount: roleCounts.get(role.id)
@@ -882,8 +880,6 @@ class MentionCommand extends RookCommand {
               }
             }
           }
-
-          console.log("PASSED SEENER")
 
           // Set Target to Member
           this.props.playerTypes = {

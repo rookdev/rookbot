@@ -215,8 +215,8 @@ module.exports = async (client, exceptions = []) => {
                             .setName(subAlias.name)
                             let subAliasDesc = subAlias.description
                             if (isDevelopment) {
-                              if (!subAliasDesc.endsWith(` (${client.profile.emojis.dev})`)) {
-                                subAliasDesc += ` (${client.profile.emojis.dev})`
+                              if (!subAliasDesc.endsWith(` (${client.profile.emojis.emojis.environments.dev})`)) {
+                                subAliasDesc += ` (${client.profile.emojis.emojis.environments.dev})`
                               }
                             }
                             subcommand.setDescription(subAliasDesc)
@@ -262,8 +262,8 @@ module.exports = async (client, exceptions = []) => {
                       if (subCmdObject?.description) {
                         let subDesc = subCmdObject.description
                         if (isDevelopment) {
-                          if (!subDesc.endsWith(` (${client.profile.emojis.dev})`)) {
-                            subDesc += ` (${client.profile.emojis.dev})`
+                          if (!subDesc.endsWith(` (${client.profile.emojis.emojis.environments.dev})`)) {
+                            subDesc += ` (${client.profile.emojis.emojis.environments.dev})`
                           }
                         }
                         subcommand.setDescription(subDesc)

@@ -51,7 +51,7 @@ module.exports = class ReactionRolesCommand extends ModCommand {
     // /DB
 
     if (!rrs) {
-      messages.push(`${this.profile.emojis.warning} Reaction Roles not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}`)
+      messages.push(`${await client.getEmoji(['responses','warning'])} Reaction Roles not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}`)
       this.error = true
       this.props.description = messages
       return false

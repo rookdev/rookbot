@@ -150,8 +150,8 @@ module.exports = class BotGuildsCommand extends RookCommand {
           bold(`Owner:`)    + ` ${inlineCode(guildData.owner.username)} [${inlineCode(guildData.owner.id)}, ${mentionFuncs.userMention(guildData.owner.id)}]`,
           bold(`Added:`)    + ` ${guildData.addedHammertime}`,
           bold(`Members:`)  + ` ${guildData.guild.memberCount}`,
-          bold(`Tier:`)     + ` ${tier + client.profile.emojis.success.repeat(tier)}`,
-          bold(`Boosts:`)   + ` ${boosts + "💗".repeat(boosts)}`,
+          bold(`Tier:`)     + ` ${tier + (await client.getEmoji(['results','success'])).repeat(tier)}`,
+          bold(`Boosts:`)   + ` ${boosts + (await client.getEmoji(['events','boosts'])).repeat(boosts)}`,
           ""
         )
         i++

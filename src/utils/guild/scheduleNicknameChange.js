@@ -30,17 +30,17 @@ function scheduleNicknameChange(client, member) {
 
       // Check the result and log accordingly
       if (nickResult.success) {
-        // messages.push(`${client.profile.emojis.check} Changed nickname of '${member.user.tag}' in '${member.guild.name}': ${result.message}`)
+        // messages.push(`${await client.getCheck(true)} Changed nickname of '${member.user.tag}' in '${member.guild.name}': ${result.message}`)
       } else {
-        // messages.push(`${client.profile.emojis.fail} Error changing nickname for '${member.user.tag}' in '${member.guild.name}': ${result.message}`)
+        // messages.push(`${await client.getEmoji(['results','fail'])} Error changing nickname for '${member.user.tag}' in '${member.guild.name}': ${result.message}`)
       }
       messages = messages.concat(nickResult.message)
     } catch (err) {
-      // messages.push(`${client.profile.emojis.fail} Error changing nickname:`, err)
+      // messages.push(`${await client.getEmoji(['results','fail'])} Error changing nickname:`, err)
     }
   })
 
-  messages.push(`${client.profile.emojis.check}v Yes scheduled nickname changes for '${member.user.tag}' in ${mentionFuncs.guildMention(member.guild.name)}.`)
+  messages.push(`${client.profile.emojis.emojis.checks.check}v Yes scheduled nickname changes for '${member.user.tag}' in ${mentionFuncs.guildMention(member.guild.name)}.`)
 
   return [result, messages]
 }

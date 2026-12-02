@@ -158,7 +158,7 @@ module.exports = class PurgeCommand extends ModCommand {
       props.public = {
         color: this.profile.colors.success,
         title: {
-          emoji: this.profile.emojis.good,
+          emoji: await client.getEmoji(['responses','good']),
           text: "[ModPost] Success!"
         },
         description: [

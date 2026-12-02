@@ -49,18 +49,18 @@ module.exports = class LogEditedMessageEvent extends EventScript {
 
     // Check for invalid or undefined data
     if (!newMessage) {
-      this.messages.push(`${client.profile.emojis.fail} MessageUpdate event received invalid data:`, { oldMessage, newMessage })
+      this.messages.push(`${await client.getEmoji(['results','fail'])} MessageUpdate event received invalid data:`, { oldMessage, newMessage })
       return false
     }
 
     let guild = await this.getProp(client, newMessage, "guild")
     // Ensure the message is in a guild and not from a bot
     if (!guild) {
-      this.messages.push(`${client.profile.emojis.fail} MessageUpdate occurred outside of a guild:`, newMessage)
+      this.messages.push(`${await client.getEmoji(['results','fail'])} MessageUpdate occurred outside of a guild:`, newMessage)
       return false
     }
     if (newMessage.author?.bot) {
-      // messages.push(`${client.profile.emojis.warning} Message update from bot:`, newMessage)
+      // messages.push(`${await client.getEmoji(['responses','warning'])} Message update from bot:`, newMessage)
       // If it's SahaBot
       if (newMessage.author.id === "572269659290861578") {
         // Get HashID
@@ -86,7 +86,7 @@ module.exports = class LogEditedMessageEvent extends EventScript {
       try {
         oldMessage = await oldMessage.fetch()
       } catch (err) {
-        this.messages.push(`${client.profile.emojis.fail} Failed to fetch old message:`, err)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to fetch old message:`, err)
         return false
       }
     }
@@ -95,7 +95,7 @@ module.exports = class LogEditedMessageEvent extends EventScript {
       try {
         newMessage = await newMessage.fetch()
       } catch (err) {
-        this.messages.push(`${client.profile.emojis.fail} Failed to fetch new message:`, err)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to fetch new message:`, err)
         return false
       }
     }
@@ -139,7 +139,7 @@ module.exports = class LogEditedMessageEvent extends EventScript {
       color: client.profile.colors.info,
       title: {
         text: "[Log] Message Edited",
-        emoji: "✏️"
+        emoji: await client.getEmoji(['actions','edit'])
       },
       entities: {
         user: player,
@@ -242,7 +242,7 @@ module.exports = class LogEditedMessageEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      "✏️",
+      (await client.getEmoji(['actions','edit'])),
       {
         guild: guild.name,
         member: editor.tag,

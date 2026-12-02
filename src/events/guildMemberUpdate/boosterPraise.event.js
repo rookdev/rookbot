@@ -83,7 +83,7 @@ module.exports = class BoosterPraiseEvent extends EventScript {
     }
 
     if (globalFuncs.empty(boostRoleIDs)) {
-      this.messages.push(`${client.profile.emojis.fail} Failed to get Boost Role ID for ${mentionFuncs.guildMention(newMember.guild.name, newMember.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+      this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to get Boost Role ID for ${mentionFuncs.guildMention(newMember.guild.name, newMember.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
       return false
     }
 
@@ -168,11 +168,11 @@ module.exports = class BoosterPraiseEvent extends EventScript {
         [
           {
             name: "Had Boost",
-            value: hadBoost ? client.profile.emojis.yes : client.profile.emojis.no
+            value: await client.getCheck(hadBoost)
           },
           {
             name: "Has Boost",
-            value: hasBoost ? client.profile.emojis.yes : client.profile.emojis.no
+            value: await client.getCheck(hasBoost)
           }
         ],
         [
@@ -191,13 +191,13 @@ module.exports = class BoosterPraiseEvent extends EventScript {
         logProps.color = boostColor,
         logProps.title = {
           text: "[Log] Server Boosted",
-          emoji: "💗"
+          emoji: await client.getEmoji(['events','boosts'])
         }
       } else if (lostBoost) {
         logProps.color = client.profile.colors.bad,
         logProps.title = {
           text: "[Log] Boost Lost",
-          emoji: "💔"
+          emoji: await client.getEmoji(['events','deboosts'])
         }
       }
 

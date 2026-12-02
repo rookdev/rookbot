@@ -102,14 +102,14 @@ class ModCommand extends AdminCommand {
     // Bail if we don't have a GuildMember object
     if (!member) {
       this.error = true
-      this.props.description = `${this.profile.emojis.fail} No member loaded.`
+      this.props.description = `${await guild.client.getEmoji(['results','fail'])} No member loaded.`
       return
     }
 
     // Bail if we don't have any roles to set
     if (!roles) {
       this.error = true
-      this.props.description = `${this.profile.emojis.fail} No roles provided.`
+      this.props.description = `${await guild.client.getEmoji(['results','fail'])} No roles provided.`
       return
     }
 
@@ -213,7 +213,7 @@ class ModCommand extends AdminCommand {
     // Bail, if after all that, we failed to find a proper Role
     if (addRole == 0 && remRole == 0) {
       this.error = true
-      this.props.description = `${this.profile.emojis.fail} No roles found.`
+      this.props.description = `${await guild.client.getEmoji(['results','fail'])} No roles found.`
       return false
     }
 
@@ -273,6 +273,8 @@ class ModCommand extends AdminCommand {
     // Muted Role ID
     let MUTED_ID    = interaction.options.getString("muted-role-id")  ?? null
 
+    let interactionGuild = await this.getGuild(client, interaction)
+
     if ((!this.DEV) || true) {
       let mainRole = MEMBER_ROLE  ?? MEMBER_ID  // Member Role
       let muteRole = MUTED_ROLE   ?? MUTED_ID   // Muted Role
@@ -280,13 +282,13 @@ class ModCommand extends AdminCommand {
       // Bail if no Member Role
       if (!mainRole) {
         this.error = true
-        this.props.description = `${this.profile.emojis.fail} ${MEMBER_ROLE} Member Role not found in server.`
+        this.props.description = `${await interactionGuild.client.getEmoji(['results','fail'])} ${MEMBER_ROLE} Member Role not found in server.`
         return false
       }
       // Bail if no Muted Role
       if (!muteRole) {
         this.error = true
-        this.props.description = `${this.profile.emojis.fail} ${MUTED_ROLE} Muted Role not found in server.`
+        this.props.description = `${await interactionGuild.client.getEmoji(['results','fail'])} ${MUTED_ROLE} Muted Role not found in server.`
         return false
       }
 
@@ -317,10 +319,10 @@ class ModCommand extends AdminCommand {
         roles,
         reason
       ) || false
-      this.props.description = `${this.profile.emojis.prod} ${mentionFuncs.userMention(user.id)} has been ${voice}d`
+      this.props.description = `${await interactionGuild.client.getEmoji(['environments','prod'])} ${mentionFuncs.userMention(user.id)} has been ${voice}d`
     } else {
       success = true
-      this.props.description = `${this.profile.emojis.dev} ${mentionFuncs.userMention(user.id)} ${italic('would be')} ${bold(voice + 'd')} if this wasn't in DEV Mode`
+      this.props.description = `${await interactionGuild.client.getEmoji(['environments','dev'])} ${mentionFuncs.userMention(user.id)} ${italic('would be')} ${bold(voice + 'd')} if this wasn't in DEV Mode`
     }
 
     return success
@@ -355,7 +357,7 @@ class ModCommand extends AdminCommand {
     // Get User Input
     const targetUserInput = coptions["target-id"]
     // Get Reason
-    const reason = coptions["reason"] ?? `${this.profile.emojis.fail} No reason provided`
+    const reason = coptions["reason"] ?? `${await client.getEmoji(['results','fail'])} No reason provided`
     // Get Role
     const role = coptions["role"]?.replace(/[<@&>]/g, "") ?? ""
     // Get Timeout Duration
@@ -397,35 +399,35 @@ class ModCommand extends AdminCommand {
       case "Unban":
         tenses.past = "Unbanned"
         tenses.active = tenses.past.replace("ed","ing")
-        emoji = "🪃"
+        emoji = await client.getEmoji(['moderation','unban'])
         break
       case "Ban":
         tenses.past = "Banned"
         tenses.active = tenses.past.replace("ed","ing")
-        emoji = "🔨"
+        emoji = await client.getEmoji(['moderation','ban'])
         break
       case "Kick":
-        emoji = "👟💥🏃"
+        emoji = await client.getEmoji(['moderation','kick'])
         break
       case "Unmute":
-        emoji = "🔊"
+        emoji = await client.getEmoji(['moderation','unmute'])
         break
       case "Mute":
-        emoji = "🔈"
+        emoji = await client.getEmoji(['moderation','mute'])
         break
       case "Role Add":
-        emoji = "➕"
+        emoji = await client.getEmoji(['moderation','role_add'])
         break
       case "Role Remove":
-        emoji = "➖"
+        emoji = await client.getEmoji(['moderation','role_remove'])
         break
       case "Timeout":
         tenses.past = "Timed Out"
         tenses.active = "Timing Out"
-        emoji = "⏰"
+        emoji = await client.getEmoji(['moderation','timeout'])
         break
       case "Warn":
-        emoji = "⚠️"
+        emoji = await client.getEmoji(['moderation','warn'])
         break
     }
 
@@ -448,7 +450,7 @@ class ModCommand extends AdminCommand {
         props.mod.error = true
         props.mod.ephemeral = true
         props.mod.description = [
-          `${this.profile.emojis.fail} Can't ${bold(this.name)} a mention! Must use user ID!`,
+          `${await client.getEmoji(['results','fail'])} Can't ${bold(this.name)} a mention! Must use user ID!`,
           inlineCode(`ID: ${targetUserId}`)
         ]
         this.props = props.mod
@@ -462,7 +464,7 @@ class ModCommand extends AdminCommand {
       targetUser = await client.users.fetch(targetUserId)
     } catch (error) {
       props.mod.error = true
-      props.mod.description = `${this.profile.emojis.fail} User not found.`
+      props.mod.description = `${await client.getEmoji(['results','fail'])} User not found.`
       this.props = props.mod
       return false
     }
@@ -607,7 +609,7 @@ class ModCommand extends AdminCommand {
         // Public ModPost for ACTION
         props.public.color = this.profile.colors.success
         props.public.title = {
-          emoji: this.profile.emojis.good,
+          emoji: await client.getEmoji(['responses','good']),
           text: "[ModPost] Success!"
         }
         props.public.playerTypes = {
@@ -659,7 +661,7 @@ class ModCommand extends AdminCommand {
           }
           props.dm.color = this.profile.colors.warning
           props.dm.title = {
-              emoji: this.profile.emojis.warn,
+              emoji: await client.getEmoji('responses','warning'),
               text: (this.DEV ? "[DM] " : "") + pretty_name
           }
           props.dm.playerTypes = {
@@ -689,7 +691,7 @@ class ModCommand extends AdminCommand {
           this.ephemeral = true
           props.mod.color = this.profile.colors.success
           props.mod.title = {
-            emoji: this.profile.emojis.good,
+            emoji: await client.getEmoji(['responses','good']),
             text: "[YouPost] Success!"
           }
           props.mod.playerTypes = {
@@ -705,7 +707,7 @@ class ModCommand extends AdminCommand {
           props.mod.ephemeral = true
           // Do link user
           props.mod.description = [
-            `${this.profile.emojis.check} User ${mentionFuncs.userMention(targetUserId)} successfully ${bold(tenses.past)} via DMs!`,
+            `${await client.getCheck(true)} User ${mentionFuncs.userMention(targetUserId)} successfully ${bold(tenses.past)} via DMs!`,
           ]
           props.mod.description.push(
             "",
@@ -723,11 +725,11 @@ class ModCommand extends AdminCommand {
         } catch (dmError) {
           // Reply to Mod about failed DM for ACTION
           this.ephemeral = true
-          this.messages.push(`${this.profile.emojis.fail} Failed to DM user: ${dmError.message}`)
+          this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to DM user: ${dmError.message}`)
           props.mod.color = this.profile.colors.error
           props.mod.title = { text: "[YouPost] Error" }
           props.mod.description = [
-            `${this.profile.emojis.fail} I couldn't send the DM to the user [${targetUserId}].`,
+            `${await client.getEmoji(['results','fail'])} I couldn't send the DM to the user [${targetUserId}].`,
             `They might have DMs disabled.`
           ]
           props.mod.ephemeral = true
@@ -892,7 +894,7 @@ class ModCommand extends AdminCommand {
           await logPost.execute()
           this.messages.push(`/${this.name}: LogPost`)
         } else {
-          this.messages.push(`${this.profile.emojis.fail} Logs channel not found.`)
+          this.messages.push(`${await client.getEmoji(['results','fail'])} Logs channel not found.`)
         }
 
         // LogFile for ACTION
@@ -939,7 +941,7 @@ class ModCommand extends AdminCommand {
     if (!success) {
       // Reply to Mod if error for ACTION
       this.ephemeral = true
-      let msg = `${this.profile.emojis.fail} There was an error when ${tenses.active}`
+      let msg = `${await client.getEmoji(['results','fail'])} There was an error when ${tenses.active}`
       if (lastingError) {
         msg += `: ${lastingError.stack}`
       }
@@ -947,7 +949,7 @@ class ModCommand extends AdminCommand {
       props.mod.title = { text: "[YouPost]" }
       props.mod.error = true
       props.mod.ephemeral = true
-      props.mod.description = `${this.profile.emojis.fail} I couldn't ${tenses.present} ${mentionFuncs.userMention(targetUser.id, { showID: true })}.`
+      props.mod.description = `${await client.getEmoji(['results','fail'])} I couldn't ${tenses.present} ${mentionFuncs.userMention(targetUser.id, { showID: true })}.`
 
       let modPost = await new RookMessage(
         client,
@@ -1008,7 +1010,7 @@ class ModCommand extends AdminCommand {
       // Bail if we don't have intended Approved Roles data
       if (!APPROVED_ROLES) {
         this.error = true
-        this.props.description = `${this.profile.emojis.fail} Failed to get Approved Roles for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}`
+        this.props.description = `${await client.getEmoji(['results','fail'])} Failed to get Approved Roles for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true })}`
         return false
       }
 

@@ -19,7 +19,7 @@ async function registerCommand(
   let messages = []
 
   client.commands[cmdParts.name] = command
-  messages.push(` ${client.profile.emojis.yes} Registering new: "${cmdParts.name}"`)
+  messages.push(` ${await client.getEmoji(['actions','new'])} Registering new: "${cmdParts.name}"`)
 
   return [result, messages]
 }
@@ -35,13 +35,13 @@ module.exports = async (client) => {
   if (isDevelopment) {
     // const testGuild = await getters.getCachedGuild(client, testGuildID)
     // if (!testGuild) {
-    //   messages.push(`${client.profile.emojis.fail} Test guild not found: ${testGuildID}`)
+    //   messages.push(`${await client.getEmoji(['results','fail'])} Test guild not found: ${testGuildID}`)
     //   return [result, messages]
     // }
-    // messages.push(`${client.profile.emojis.devText} Running in development mode. Registering Guild Commands to: ${mentionFuncs.guildMention(testGuild.name, testGuildID, { showID: true, textOnly: true, oneLine: true })}`)
-    messages.push(`${client.profile.emojis.devText} Running in development mode. Registering Guild Commands.`)
+    // messages.push(`${await client.getEmoji(['environments','devText'])} Running in development mode. Registering Guild Commands to: ${mentionFuncs.guildMention(testGuild.name, testGuildID, { showID: true, textOnly: true, oneLine: true })}`)
+    messages.push(`${await client.getEmoji(['environments','devText'])} Running in development mode. Registering Guild Commands.`)
   } else {
-    messages.push(`${client.profile.emojis.prodText} Running in production mode. Registering Global Commands.`)
+    messages.push(`${await client.getEmoji(['environments','prodText'])} Running in production mode. Registering Global Commands.`)
   }
 
   client.commands = {}

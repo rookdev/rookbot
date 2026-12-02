@@ -130,6 +130,7 @@ module.exports = class VerboseViewCommand extends AdminCommand {
 
       let channelRoles = null
 
+      // FIXME: Standardize ChannelType icons
       // Channel
       if (channel) {
         let avatar = ""
@@ -163,7 +164,7 @@ module.exports = class VerboseViewCommand extends AdminCommand {
           let category = await this.getChannel(client, interaction, channel.parentId)
           channel = category
           this.props.description.push(bold("Parent Mention"))
-          this.props.description.push(`Synced with 📁${mentionFuncs.channelMention(category.id, { showID: true })}`)
+          this.props.description.push(`Synced with ${await client.getEmoji(['types','folder'])}${mentionFuncs.channelMention(category.id, { showID: true })}`)
           this.props.description.push("")
         }
 
@@ -196,10 +197,10 @@ module.exports = class VerboseViewCommand extends AdminCommand {
           // Role in Server (not Member)
           this.props.description.push(bold("Role Mention"))
           this.props.description.push(mentionFuncs.roleMention(role.id, { showID: true }))
-          this.props.description.push(this.profile.emojis.yes)
+          this.props.description.push(await client.getEmoji(['responses','yes']))
           this.props.description.push(codeBlock(role.permissions.toArray().join("\n")))
           let Table = new AsciiTable(
-            `${client.profile.emojis.role}${role.name} of ⚔️ ${guild.name}`,
+            `${await client.getEmoji(['types','role'])}${role.name} of ${await client.getEmoji(['types','guild'])} ${guild.name}`,
             {}
           )
             .setBorder('|','-','•','•')
@@ -213,10 +214,10 @@ module.exports = class VerboseViewCommand extends AdminCommand {
           perms.sort()
           for (let perm of perms) {
             Table.addRow(
-              `📝${perm}`,
+              `${await client.getEmoji(['types','memo'])}${perm}`,
               "",
               "",
-              this.profile.emojis.yes
+              await client.getEmoji(['responses','yes'])
             )
           }
           this.messages.push(Table.toString())
@@ -265,14 +266,14 @@ module.exports = class VerboseViewCommand extends AdminCommand {
           if (allow && allow != "") {
             chanPerms.byEntity[chanRoleId]["allow"] = allow
             this.props.description.push(
-              this.profile.emojis.yes + ": " +
+              (await client.getEmoji(['responses','yes'])) + ": " +
               inlineCode(JSON.parse(JSON.stringify(allow)).join(", "))
             )
           }
           if (deny && deny != "") {
             chanPerms.byEntity[chanRoleId]["deny"] = deny
             this.props.description.push(
-              this.profile.emojis.no + ": " +
+              (await client.getEmoji(['responses','no'])) + ": " +
               inlineCode(JSON.parse(JSON.stringify(deny)).join(", "))
             )
           }
@@ -287,17 +288,17 @@ module.exports = class VerboseViewCommand extends AdminCommand {
           if (chanOverwrite) {
             switch(chanRolePerms.type) {
               case 0:
-                chanRoleName = client.profile.emojis.role + chanOverwrite.name
+                chanRoleName = (await client.getEmoji(['types','role'])) + chanOverwrite.name
                 break
               case 1:
-                chanRoleName = client.profile.emojis.user + chanOverwrite.user.username
+                chanRoleName = (await client.getEmoji(['types','user'])) + chanOverwrite.user.username
                 break
             }
           }
           chanPerms.byEntity[chanRoleId]["name"] = chanRoleName
 
           let Table = new AsciiTable(
-            `${chanRoleName} [#] of ⚔️ ${guild.name} in #️⃣ ${channel.name}`.replace(
+            `${chanRoleName} [#] of ${await client.getEmoji(['types','guild'])} ${guild.name} in ${await client.getEmoji(['channels','GuildText'])} ${channel.name}`.replace(
               " [#]",
               chanPerms.byEntity[chanRoleId]?.ranking
               ? ` [#${chanPerms.byEntity[chanRoleId].ranking}]`
@@ -328,9 +329,9 @@ module.exports = class VerboseViewCommand extends AdminCommand {
             }
             Table.addRow(
               `📝${perm}`,
-              ((deny && (deny.indexOf(perm) > -1)) && (this.profile.emojis.no) || " "),
+              ((deny && (deny.indexOf(perm) > -1)) && (await client.getEmoji(['responses','no'])) || " "),
               " ",
-              ((allow && (allow.indexOf(perm) > -1)) && (this.profile.emojis.yes) || " ")
+              ((allow && (allow.indexOf(perm) > -1)) && (await client.getEmoji(['responses','yes'])) || " ")
             )
           }
 
@@ -341,7 +342,7 @@ module.exports = class VerboseViewCommand extends AdminCommand {
         for (let perm of perms) {
           let entities = chanPerms.byPerm[perm]
           let Table = new AsciiTable(
-            `📝${perm} for #️⃣ ${channel.name} of ⚔️ ${guild.name}`,
+            `${await client.getEmoji(['types','memo'])}${perm} for ${await client.getEmoji(['channels','GuildText'])} ${channel.name} of ${await client.getEmoji(['types','guild'])} ${guild.name}`,
             {}
           )
             .setBorder('|','-','•','•')
@@ -361,9 +362,9 @@ module.exports = class VerboseViewCommand extends AdminCommand {
               chanPerms.byEntity[entityId].name,
               chanPerms.byEntity[entityId].ranking,
               chanPerms.byEntity[entityId].id,
-              (val == false) && (this.profile.emojis.no) || " ",
+              (val == false) && (await client.getEmoji(['responses','no'])) || " ",
               " ",
-              (val == true) && (this.profile.emojis.yes) || " "
+              (val == true) && (await client.getEmoji(['responses','yes'])) || " "
             )
           }
           if (Object.keys(chanPerms.byEntity).length > 1) {

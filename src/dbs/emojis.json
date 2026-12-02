@@ -1,42 +1,149 @@
 {
-  "good":     "✅",
-  "warning":  "☢️",
-  "bad":      "❌",
-  "check":    "✅",
-  "nocheck":  "❌",
-  "fail":     "❌",
-  "yes":      "✅",
-  "no":       "❌",
-  "delete":   "🚮",
-  "reload":   "♻️",
-  "wait":     "⏳",
-  "skip":     "⏩",
-  "prodText": "🎨",
-  "devText":  "⚙️",
-  "success":  "⭐",
-  "current":  "=",
-  "add":      "🔺",
-  "remove":   "🔻",
-
-  "prod":     "🌎",
-  "dev":      "⚙️",
-  "disk":     "💾",
-  "fs":       "💾",
-  "db":       "💿",
-  "mongo":    "💿",
-  "global":   "🌎",
-  "role":     "👥",
-  "alert":    "⚠️",
-  "up":       "🔼",
-  "down":     "🔽",
-  "stop":     "⏹️",
-  "lock":     "🔒",
-  "unlock":   "🔓",
-  "bot":      "🤖",
-  "user":     "👤",
-  "null":     " ",
-
-  "discord":  "💾🔌",
-  "stoat":    "🔋🔋",
-  "fluxer":   "☣️ ☣️"
+  "emojis": {
+    "sync": [
+      "crun.js:checks",
+      "run.js:checks",
+      "./src/classes/embed/rembed.class.js:types:null",
+      "./src/classes/objects/rsclient.class.js:platforms",
+      "./src/commands/app/exit.js:vcr:stop",
+      "./src/commands/app/shutdown.js:vcr:down",
+      "./src/commands/app/shutdown.js:responses:bad",
+      "./src/commands/app/shutdown.js:responses:warning",
+      "./src/handlers/eventHandler.js:platforms",
+      "./src/handlers/eventHandler.js:responses:bad",
+      "./src/utils/client/getLocalCommands.js:environments:dev",
+      "./src/utils/guild/scheduleNicknameChange.js:checks:check"
+    ],
+    "indexes": {
+      "actions": [
+        "current", "skip", "reload", "wait", "add",
+        "remove", "lock", "unlock", "new", "delete",
+        "join", "leave", "edit", "message", "zap",
+        "record"
+      ],
+      "blocks":       [ "green", "red" ],
+      "channels":     [ "GuildText" ],
+      "checks":       [ "check", "nocheck" ],
+      "environments": [ "prod", "dev", "prodText", "devText" ],
+      "events":       [ "boosts", "deboosts" ],
+      "moderation": [
+        "ban", "unban", "kick", "mute", "unmute",
+        "role_add", "role_remove", "timeout", "warn"
+      ],
+      "platforms":    [ "discord", "stoat", "fluxer" ],
+      "responses":    [ "good", "alert", "warning", "bad", "yes", "no" ],
+      "results":      [ "success", "fail" ],
+      "sources":      [ "disk", "fs", "db", "mongo", "test", "global" ],
+      "statuses":     [ "allow", "neutral", "deny" ],
+      "types": [
+        "user", "bot", "bots", "role", "member",
+        "members", "people", "guild", "global", "admin",
+        "mod", "folder", "memo", "invite", "null"
+      ],
+      "vcr":          [ "up", "down", "stop" ]
+    },
+    "actions": {
+      "current":  "=",
+      "skip":     "⏩",
+      "reload":   "♻️",
+      "wait":     "⏳",
+      "add":      "🔺",
+      "remove":   "🔻",
+      "lock":     "🔒",
+      "unlock":   "🔓",
+      "new":      "✅",
+      "delete":   "🚮",
+      "join":     "👋",
+      "leave":    "🚶🚪",
+      "edit":     "✏️",
+      "message":  "💬",
+      "zap":      "⚡",
+      "record":   "🔴"
+    },
+    "blocks": {
+      "green":    "🟩",
+      "red":      "🟥"
+    },
+    "channels": {
+      "GuildText": "#️⃣"
+    },
+    "checks": {
+      "check":    "✅",
+      "nocheck":  "❌"
+    },
+    "environments": {
+      "prod":     "🌎",
+      "dev":      "⚙️",
+      "prodText": "🎨",
+      "devText":  "⚙️"
+    },
+    "events": {
+      "boosts":   "💗",
+      "deboosts": "💔"
+    },
+    "moderation": {
+      "ban":          "🔨",
+      "unban":        "🪃",
+      "kick":         "👟💥🏃",
+      "mute":         "🔈",
+      "unmute":       "🔊",
+      "role_add":     "➕",
+      "role_remove":  "➖",
+      "timeout":      "⏰",
+      "warn":         "⚠️"
+    },
+    "platforms": {
+      "discord":  "💾🔌",
+      "stoat":    "🔋🔋",
+      "fluxer":   "☣️ ☣️"
+    },
+    "responses": {
+      "good":     "✅",
+      "alert":    "⚠️",
+      "warning":  "☢️",
+      "bad":      "❌",
+      "yes":      "✅",
+      "no":       "❌"
+    },
+    "results": {
+      "success":  "⭐",
+      "fail":     "❌"
+    },
+    "sources": {
+      "disk":     "💾",
+      "fs":       "💾",
+      "db":       "💿",
+      "mongo":    "💿",
+      "test":     "⚙️",
+      "global":   "🌎"
+    },
+    "statuses": {
+      "allow":    "✅",
+      "neutral":  "=",
+      "deny":     "❌"
+    },
+    "types": {
+      "user":     "👤",
+      "bot":      "🤖",
+      "bots":     "🤖",
+      "role":     "👥",
+      "member":   "👥",
+      "members":  "👥",
+      "people":   "👤",
+      "guild":    "⚔️",
+      "global":   "🌎",
+      "admin":    "🛠",
+      "mod":      "🔨",
+      "folder":   "📁",
+      "memo":     "📝",
+      "invite":   "✉️",
+      "null":     " "
+    },
+    "vcr": {
+      "up":       "🔼",
+      "down":     "🔽",
+      "stop":     "⏹️"
+    }
+  },
+  "good":"✅","warning":"☢️","bad":"❌","check":"✅","nocheck":"❌","fail":"❌","yes":"✅","no":"❌","delete":"🚮","reload":"♻️","wait":"⏳","skip":"⏩","prodText":"🎨","devText":"⚙️","success":"⭐","current":"=","add":"🔺","remove":"🔻","prod":"🌎","dev":"⚙️","disk":"💾","fs":"💾","db":"💿","mongo":"💿","global":"🌎","role":"👥","alert":"⚠️","up":"🔼","down":"🔽","stop":"⏹️","lock":"🔒","unlock":"🔓","bot":"🤖","user":"👤","null":" ","discord":"💾🔌","stoat":"🔋🔋","fluxer":"☣️ ☣️"
 }

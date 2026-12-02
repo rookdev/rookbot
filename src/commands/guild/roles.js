@@ -134,13 +134,7 @@ module.exports = class GuildRolesCommand extends RookCommand {
 
         this.props.description.push(
           inlineCode((role.id + "").padStart(20)) + ' [' + (memberNames.length) + '/' + (await role.members.size) + ']: ' +
-          (
-            {
-              "people":   client.profile.emojis.user,
-              "bots":     client.profile.emojis.bot,
-              "members":  client.profile.emojis.global
-            }[memberType]
-          ) +
+          (await client.getEmoji(['types',memberType])) +
           (logicMode == "not" ? "Not " : "") +
           mentionFuncs.roleMention(role.id)
         )

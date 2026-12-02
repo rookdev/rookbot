@@ -61,7 +61,7 @@ module.exports = class RoleProfileCommand extends ModCommand {
           (interaction.user.username != "matrethewey")
         ) {
           this.error = true
-          this.props.description = `${this.profile.emojis.fail} /${this.name} not ready for Live Server yet.`
+          this.props.description = `${await client.getEmoji(['results','fail'])} /${this.name} not ready for Live Server yet.`
           return false
         }
       }
@@ -82,7 +82,7 @@ module.exports = class RoleProfileCommand extends ModCommand {
     // Extract user ID from mention (if it's a mention)
     const targetUserId = targetUserInput.replace(/[<@!>]/g, '')  // Remove <@>, <@!>, and >
     // Get Reason
-    const reason = coptions["reason"] ?? `${this.profile.emojis.fail} No reason provided`
+    const reason = coptions["reason"] ?? `${await client.getEmoji(['results','fail'])} No reason provided`
     // Get Role Profile
     const profileName = coptions["profile"] ?? ""
 

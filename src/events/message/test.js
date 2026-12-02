@@ -44,7 +44,7 @@ module.exports = async (client, message) => {
         message.reply(`[/]${cmdName}`)
       }
     } catch (error) {
-      messages.push(`${client.profile.emojis.fail} There was an error running this command: ${error.stack}`)
+      messages.push(`${await client.getEmoji(['results','fail'])} There was an error running this command: ${error.stack}`)
       return [result, messages]
     }
   }

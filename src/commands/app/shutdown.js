@@ -37,7 +37,7 @@ module.exports = class ShutdownCommand extends BotDevCommand {
       }
     }
     let props = {
-      title: { text: "Bot Shutdown", emoji: client.profile.emojis.down },
+      title: { text: "Bot Shutdown", emoji: client.profile.emojis.emojis.vcr.down },
       color: client.profile.colors.bad
     }
     super(
@@ -72,7 +72,7 @@ module.exports = class ShutdownCommand extends BotDevCommand {
       // Connect to pm2
       pm2.connect(function(err) {
         if (err) {
-          this.messages.push(`${this.profile.emojis.bad}PM2: Error Connecting!`)
+          this.messages.push(`${client.profile.emojis.emojis.responses.bad}PM2: Error Connecting!`)
           this.messages.push(err)
           console.log(this.messages.join("\n"))
           process.exit(2)
@@ -81,7 +81,7 @@ module.exports = class ShutdownCommand extends BotDevCommand {
         // List pm2 daemons
         pm2.list(async (err, list) => {
           if (err) {
-            console.log(`${this.profile.emojis.bad}PM2: Error Listing Processes!`)
+            console.log(`${client.profile.emojis.emojis.responses.bad}PM2: Error Listing Processes!`)
           }
 
           // Cycle through daemons
@@ -103,12 +103,12 @@ module.exports = class ShutdownCommand extends BotDevCommand {
       })
     } catch (err) {
       // pm2 not found
-      this.messages.push(`${this.profile.emojis.warning}PM2: No PM2!`)
+      this.messages.push(`${client.profile.emojis.emojis.responses.warning}PM2: No PM2!`)
     }
 
     // pm2 didn't work
     if (!processed_pm2) {
-      this.messages.push(`${this.profile.emojis.warning}/${this.name}: Skipping PM2!`)
+      this.messages.push(`${client.profile.emojis.emojis.responses.warning}/${this.name}: Skipping PM2!`)
       this.props.playerTypes = {
         user: "bot",
         target: "guild"

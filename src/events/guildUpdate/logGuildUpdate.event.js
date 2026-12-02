@@ -150,11 +150,11 @@ module.exports = class LogGuildUpdateEvent extends EventScript {
         [
           {
             name: "Old Boost Bar",
-            value: oldGuild.premiumProgressBarEnabled ? client.profile.emojis.yes : client.profile.emojis.no
+            value: await client.getCheck(oldGuild?.premiumProgressBarEnabled)
           },
           {
             name: "New Boost Bar",
-            value: newGuild.premiumProgressBarEnabled ? client.profile.emojis.yes : client.profile.emojis.no
+            value: await client.getCheck(newGuild?.premiumProgressBarEnabled)
           }
         ]
       )
@@ -166,19 +166,25 @@ module.exports = class LogGuildUpdateEvent extends EventScript {
         [
           {
             name: "Old Vanity URL",
-            value: oldGuild?.vanityURLCode ? hyperlink(
-              inlineCode(oldGuild.vanityURLCode),
-              `http://discord.gg/${oldGuild.vanityURLCode}`
-            ) :
-            client.profile.emojis.no
+            value: await client.getTernary(
+              oldGuild?.vanityURLCode,
+              hyperlink(
+                inlineCode(oldGuild.vanityURLCode),
+                `http://discord.gg/${oldGuild.vanityURLCode}`
+              ),
+              await client.getCheck(false)
+            )
           },
           {
             name: "New Vanity URL",
-            value: newGuild?.vanityURLCode ? hyperlink(
-              inlineCode(newGuild.vanityURLCode),
-              `http://discord.gg/${newGuild.vanityURLCode}`
-            ) :
-            client.profile.emojis.no
+            value: await client.getTernary(
+              newGuild?.vanityURLCode,
+              hyperlink(
+                inlineCode(newGuild.vanityURLCode),
+                `http://discord.gg/${newGuild.vanityURLCode}`
+              ),
+              await client.getCheck(false)
+            )
           }
         ]
       )

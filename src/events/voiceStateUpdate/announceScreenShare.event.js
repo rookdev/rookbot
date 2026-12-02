@@ -61,13 +61,13 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
 
     const channelID = await newState.channelId
     // if (!channelID) {
-    //   messages.push(`${client.profile.emojis.fail} No Channel ID`)
+    //   messages.push(`${await client.getEmoji(['results','fail'])} No Channel ID`)
     //   return [result, messages]
     // }
 
     const channels = await newState.guild.channels
     if (!channels) {
-      this.messages.push(`${client.profile.emojis.fail} No Channels`)
+      this.messages.push(`${await client.getEmoji(['results','fail'])} No Channels`)
       return false
     }
 
@@ -76,7 +76,7 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
     if (channelID) {
       channel = await getters.getCachedChannel(client, guild, channelID)
       // if (!channel) {
-      //   this.messages.push(`${client.profile.emojis.fail} No Channel`)
+      //   this.messages.push(`${await client.getEmoji(['results','fail'])} No Channel`)
       //   return false
       // }
     }
@@ -93,7 +93,7 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
     ) {
       let props = {
         title: {
-          text: "🔴Screen Share!🔴"
+          text: ((await client.getEmoji(['actions','record'])) + "Screen Share!" + (await client.getEmoji(['actions','record'])))
         },
         description: [
           `${member} has started sharing their screen!`,
@@ -124,7 +124,7 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
       this.messages.push(...dbRes[1])
 
       if (!guildChannels) {
-        this.messages.push(`${client.profile.emojis.fail} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(fetchedMember.guild.name, fetchedMember.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(fetchedMember.guild.name, fetchedMember.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
         return false
       }
 
@@ -134,7 +134,7 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
       ]
 
       if (globalFuncs.empty(destChannelID)) {
-        this.messages.push(`${client.profile.emojis.fail} Stream Alerts channel not found for ${mentionFuncs.guildMention(fetchedMember.guild.name, fetchedMember.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} Stream Alerts channel not found for ${mentionFuncs.guildMention(fetchedMember.guild.name, fetchedMember.guild.id, { showID: true, oneLine: true, textOnly: true })}`)
         return false
       }
 
@@ -164,7 +164,7 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
     delete logMessage.old
     delete logMessage.new
     await this.logMessages(
-      "🔴",
+      (await client.getEmoji(['actions','record'])),
       logMessage
     )
   }

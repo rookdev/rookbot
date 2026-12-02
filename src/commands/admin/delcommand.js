@@ -68,13 +68,13 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
       const testGuild         = await getters.getCachedGuild(client, testGuildID)
       if (!testGuild) {
         this.error = true
-        this.messages.push(`${client.profile.emojis.fail} Test guild not found: ${testGuildID}`)
+        this.messages.push(`${await client.getEmoji(['results','fail'])} Test guild not found: ${testGuildID}`)
         return !this.error
       }
-      this.messages.push(`${client.profile.emojis.devText} Managing development mode. Loading Guild Commands of: ${mentionFuncs.guildMention(testGuild.name, testGuildID, { showID: true, textOnly: true, oneLine: true })}`)
+      this.messages.push(`${await client.getEmoji(['environments','devText'])} Managing development mode. Loading Guild Commands of: ${mentionFuncs.guildMention(testGuild.name, testGuildID, { showID: true, textOnly: true, oneLine: true })}`)
       commandsManager = testGuild.commands
     } else {
-      this.messages.push(`${client.profile.emojis.prodText} Managing production mode. Loading Global Commands.`)
+      this.messages.push(`${await client.getEmoji(['environments','prodText'])} Managing production mode. Loading Global Commands.`)
       commandsManager = client.application.commands
     }
 
@@ -92,15 +92,15 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
       )
   
       if (existingCommand) {
-        this.messages.push(`${client.profile.emojis.delete} Deleting: "${existingCommand.name}"`)
+        this.messages.push(`${await client.getEmoji(['actions','delete'])} Deleting: "${existingCommand.name}"`)
         try {
           await commandsManager.delete(existingCommand.id)
         } catch (error) {
           this.error = true
-          this.messages.push(`${client.profile.emojis.fail} Failed to delete: "${existingCommand.name}":`, error.message)
+          this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to delete: "${existingCommand.name}":`, error.message)
         }
       } else {
-        this.messages.push(`${client.profile.emojis.no} Command not found: "${cmdName}"`)
+        this.messages.push(`${await client.getEmoji(['responses','no'])} Command not found: "${cmdName}"`)
       }
       console.log(this.messages.join("\n"))
       this.messages = []

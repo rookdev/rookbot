@@ -155,7 +155,7 @@ module.exports = class RoleEditCommand extends AdminCommand {
             newColors = tempColors.join(", ")
           }
           this.messages.push(
-            client.profile.emojis.role +
+            (await client.getEmoji(['types','role'])) +
             JSON.stringify(
               {
                 guild: interactionGuild.name,

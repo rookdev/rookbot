@@ -94,7 +94,7 @@ module.exports = class GuildRosterCommand extends RookCommand {
     const guild = await this.getCache(client, client, "guilds", guildID)
     if (!guild) {
       this.error = true
-      this.props.description = `${this.profile.emojis.fail} Couldn't load Guild ID ${inlineCode(guildID)}`
+      this.props.description = `${await client.getEmoji(['results','fail'])} Couldn't load Guild ID ${inlineCode(guildID)}`
       return false
     }
 

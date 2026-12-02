@@ -246,7 +246,7 @@ module.exports = class PullCommand extends BotDevCommand {
           // We updated
           {
             name: "Updated?",
-            value: this.profile.emojis.check
+            value: await client.getCheck(true)
           }
         ]
       )
@@ -257,7 +257,7 @@ module.exports = class PullCommand extends BotDevCommand {
           // We didn't update
           {
             name: "Updated?",
-            value: this.profile.emojis.nocheck
+            value: await client.getCheck(false)
           }
         ]
       )

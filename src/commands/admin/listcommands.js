@@ -204,9 +204,9 @@ module.exports = class ListCommandsCommand extends AdminCommand {
         cmdParts?.name,
         cmdParts?.category,
         cmdParts?.parentClassName,
-        Object.keys(commands.test).includes(cmdParts?.name)   ? client.profile.emojis.dev   : "",
-        Object.keys(commands.local).includes(cmdParts?.name)  ? client.profile.emojis.disk  : "",
-        Object.keys(commands.global).includes(cmdParts?.name) ? client.profile.emojis.prod  : "",
+        Object.keys(commands.test).includes(cmdParts?.name)   ? (await client.getEmoji(['sources','test']))   : "",
+        Object.keys(commands.local).includes(cmdParts?.name)  ? (await client.getEmoji(['sources','disk']))   : "",
+        Object.keys(commands.global).includes(cmdParts?.name) ? (await client.getEmoji(['sources','global'])) : "",
         cmdParts?.domain,
         cmdParts?.description
       )

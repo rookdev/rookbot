@@ -146,7 +146,7 @@ module.exports = class BotEditDBsCommand extends BotDevCommand {
               "zapper"                // Bot Zapper
             ]
             for (let k of channels) {
-              let v = client.profile.emojis.no
+              let v = await client.getEmoji(['responses','no'])
               if ((k in thisDB) && (thisDB[k] != "")) {
                 v = thisDB[k]
                 v = mentionFuncs.channelMention(v)
@@ -216,7 +216,7 @@ module.exports = class BotEditDBsCommand extends BotDevCommand {
                 }
               }
               if (globalFuncs.empty(roles)) {
-                roles.push(client.profile.emojis.no)
+                roles.push(await client.getEmoji(['responses','no']))
               }
               this.props.description.push(inlineCode(rGroup.padEnd("streaming-member".length)) + ": " + roles.join(", "))
             }
@@ -335,11 +335,16 @@ module.exports = class BotEditDBsCommand extends BotDevCommand {
 
       for (let dbType of Object.keys(dbs).sort()) {
         let dbSources = dbs[dbType]
-        this.props.description.push(
-          (dbSources.contains("fs")     ? client.profile.emojis.fs    : client.profile.emojis.no) +
-          (dbSources.contains("mongo")  ? client.profile.emojis.mongo : client.profile.emojis.no) +
-          inlineCode(dbType)
-        )
+        let msg = ""
+        for (let source of ["fs","mongo"]) {
+          msg += (await client.getCheck(
+            dbSources.contains(source),
+            ['sources',source],
+            ['responses','no']
+          ))
+        }
+        msg += inlineCode(dbType)
+        this.props.description.push(msg)
       }
     }
 

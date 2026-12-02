@@ -11,7 +11,7 @@ module.exports = async (client) => {
 
   // messages.push(JSON.stringify(emojis))
 
-  messages.push(`${client.profile.emojis.bot}Information Society: It is useless to resist us.`)
+  messages.push(`${await client.getEmoji(['types','bot'])}Information Society: It is useless to resist us.`)
 
   // Optional: Delete commands if enabled in the profile
   if (GLOBALS.deleteCommands) {
@@ -26,7 +26,7 @@ module.exports = async (client) => {
       process.env.TOKEN
     )
   } else {
-    messages.push(`${client.profile.emojis.good} Command deletion is disabled.`)
+    messages.push(`${await client.getEmoji(['responses','good'])} Command deletion is disabled.`)
     return [result, messages]
   }
 
