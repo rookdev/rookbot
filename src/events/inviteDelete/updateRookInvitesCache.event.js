@@ -4,6 +4,7 @@ const { GuildMember, InviteType, hyperlink, Invite, codeBlock } = require('disco
 const { EventScript } = require('../../classes/event/eventscript.class')
 const { RookClient } = require('../../classes/objects/rclient.class')
 const mentionFuncs = require('../../utils/formatters/mentions')
+const inviteFuncs = require('../../utils/guild/invites')
 const timeFormat = require('../../utils/formatters/timeFormat')
 const moment = require('moment')
 
@@ -35,43 +36,10 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
   async action(client, oldInvite) {
     // this.messages.push(`/${this.name}: Event Action`)
     let guild = await this.getProp(client, oldInvite, "guild")
-
+    
     if (guild) {
-      // Normal Invites
-      let newInvites = await guild
-        .invites
-        .fetch()
-      newInvites = newInvites
-        .valueOf()
-        .map(i => {
-          return {
-            guildName: guild.name,
-            code: i.code,
-            channelName: i.channel.name,
-            inviter: i.inviter,
-            maxUses: i.maxUses,
-            uses: i.uses
-          }
-        }
-      )
-      // this.messages.push(`New Invites: ${JSON.stringify(newInvites)}`)
-
-      if (newInvites) {
-        let newInvitesHash = {}
-        for (let newInvite of newInvites) {
-          // this.messages.push(`New Invite: ${JSON.stringify(newInvite)}`)
-          newInvitesHash[newInvite.code] = {
-            guildName: guild.name,
-            code: newInvite.code,
-            channelName: await newInvite?.channel?.name,
-            inviter: newInvite.inviter,
-            maxUses: newInvite.maxUses,
-            uses: newInvite.uses
-          }
-        }
-        // this.messages.push(`New Invites Hash: ${JSON.stringify(newInvitesHash)}`)
-        client.invites.normal.set(guild.id, newInvitesHash)
-      }
+      let deleteInviteRes = await inviteFuncs.deleteInvite(client, guild.id, oldInvite)
+      this.messages.push(...deleteInviteRes[1])
     }
 
     let createdDateTime = null
@@ -80,7 +48,7 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
     logProps.color = client.profile.colors.bad
     logProps.title = {
       text: "[Log] Invite Deleted",
-      emoji: client.profile.emojis.delete + "✉️"
+      emoji: (await client.getEmoji(['actions','delete'])) + (await client.getEmoji(['types','invite']))
     }
     logProps.entities = {
       target: {
@@ -234,18 +202,7 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
         },
         {
           name: "Temp Membership",
-          value: oldInvite.temporary
-            ? client.profile.emojis[
-              (
-                (
-                  oldInvite.temporary
-                    ? ""
-                    : "no"
-                )
-                + "check"
-              )
-            ]
-            : ""
+          value: await client.getCheck(oldInvite?.temporary)
         }
       ]
     )
@@ -286,7 +243,7 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      client.profile.emojis.delete + "✉️",
+      ((await client.getEmoji(['actions','delete'])) + (await client.getEmoji(['types','invite']))),
       {
         guild: guild.name,
         member: oldInvite?.inviter?.tag,

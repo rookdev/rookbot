@@ -4,6 +4,7 @@ const { GuildMember, InviteType, hyperlink, Invite, codeBlock } = require('disco
 const { EventScript } = require('../../classes/event/eventscript.class')
 const { RookClient } = require('../../classes/objects/rclient.class')
 const mentionFuncs = require('../../utils/formatters/mentions')
+const inviteFuncs = require('../../utils/guild/invites')
 const timeFormat = require('../../utils/formatters/timeFormat')
 const moment = require('moment')
 
@@ -36,43 +37,8 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
     // this.messages.push(`/${this.name}: Event Action`)
     let guild = await this.getProp(client, newInvite, "guild")
 
-    if (guild) {
-      // Normal Invites
-      let newInvites = await guild
-        .invites
-        .fetch()
-      newInvites = newInvites
-        .valueOf()
-        .map(i => {
-          return {
-            guildName: guild.name,
-            code: i.code,
-            channelName: i.channel.name,
-            inviter: i.inviter,
-            maxUses: i.maxUses,
-            uses: i.uses
-          }
-        }
-      )
-      // this.messages.push(`New Invites: ${JSON.stringify(newInvites)}`)
-
-      if (newInvites) {
-        let newInvitesHash = {}
-        for (let newInvite of newInvites) {
-          // this.messages.push(`New Invite: ${JSON.stringify(newInvite)}`)
-          newInvitesHash[newInvite.code] = {
-            guildName: guild.name,
-            code: newInvite.code,
-            channelName: await newInvite?.channel?.name,
-            inviter: newInvite.inviter,
-            maxUses: newInvite.maxUses,
-            uses: newInvite.uses
-          }
-        }
-        // this.messages.push(`New Invites Hash: ${JSON.stringify(newInvitesHash)}`)
-        client.invites.normal.set(guild.id, newInvitesHash)
-      }
-    }
+    let addInviteRes = await inviteFuncs.addInvite(client, guild.id, newInvite)
+    this.messages.push(...addInviteRes[1])
 
     let createdDateTime = moment.utc(newInvite.createdTimestamp)
     let expiresDateTime = newInvite.expiresTimestamp ? moment.utc(newInvite.expiresTimestamp) : null
@@ -80,7 +46,7 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
     logProps.color = client.profile.colors.info
     logProps.title = {
       text: "[Log] Invite Created",
-      emoji: "✉️"
+      emoji: await client.getEmoji(['types','invite'])
     }
     logProps.entities = {
       target: {
@@ -234,18 +200,7 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
         },
         {
           name: "Temp Membership",
-          value: newInvite.temporary
-            ? client.profile.emojis[
-              (
-                (
-                  newInvite.temporary
-                    ? ""
-                    : "no"
-                )
-                + "check"
-              )
-            ]
-            : ""
+          value: await client.getCheck(newInvite?.temporary)
         }
       ]
     )
@@ -286,7 +241,7 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      "✉️",
+      (await client.getEmoji(['types','invite'])),
       {
         guild: guild.name,
         member: newInvite?.inviter?.tag,
