@@ -50,7 +50,7 @@ jobs:
       - name: 💿Install Node
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: "24.22.2"
+          node-version: "26.14.0"
       # disable funding message
       - name: 💲Disable funding message
         run: npm config set fund false

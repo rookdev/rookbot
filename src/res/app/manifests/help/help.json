@@ -485,6 +485,7 @@
       "instanceClassName": "TestCommand",
       "parentClassName": "RookCommand",
       "domain": [
+        "bot",
         "guild"
       ]
     },
