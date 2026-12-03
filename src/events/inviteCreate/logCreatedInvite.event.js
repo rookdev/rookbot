@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-const { GuildMember, InviteType, hyperlink, Invite, codeBlock } = require('discord.js')
+const { GuildMember, InviteType, hyperlink, Invite, codeBlock, inlineCode } = require('discord.js')
 const { EventScript } = require('../../classes/event/eventscript.class')
 const { RookClient } = require('../../classes/objects/rclient.class')
 const mentionFuncs = require('../../utils/formatters/mentions')
@@ -42,11 +42,25 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
 
     let createdDateTime = moment.utc(newInvite.createdTimestamp)
     let expiresDateTime = newInvite.expiresTimestamp ? moment.utc(newInvite.expiresTimestamp) : null
+
+    let durationStr = null
+    if (createdDateTime && expiresDateTime) {
+      durationStr = timeConversion(
+        moment.duration(
+          Math.abs(
+            createdDateTime.diff(
+              expiresDateTime
+            )
+          )
+        )
+      )
+    }
+
     let logProps = {}
     logProps.color = client.profile.colors.info
     logProps.title = {
       text: "[Log] Invite Created",
-      emoji: await client.getEmoji(['types','invite'])
+      emoji: await client.getEmoji("types.invite")
     }
     logProps.entities = {
       target: {
@@ -77,7 +91,7 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
                 expiresDateTime.format("x"),
                 { with: "relative" }
               )
-            : 'Unknown'
+            : 'The End of the World As We Know It'
         }
       ]
     )
@@ -173,7 +187,10 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
       [
         {
           name: "Max Age",
-          value: newInvite.maxAge
+          value: [
+            (durationStr ?? ""),
+            (newInvite.maxAge ? inlineCode(`[${newInvite.maxAge}]`) : "")
+          ]
         },
         {
           name: "Max Uses",
@@ -241,7 +258,7 @@ module.exports = class LogCreatedInviteEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      (await client.getEmoji(['types','invite'])),
+      logProps.title.emoji,
       {
         guild: guild.name,
         member: newInvite?.inviter?.tag,
