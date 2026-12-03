@@ -345,6 +345,10 @@ async function findUsedInvite(client, newMember) {
 async function addInvite(client, guildId, invite) {
   // Add an invite when one's created
   let messages = []
+  if (!client?.invites?.normal) {
+    messages.push(`Normal Invites Cache not saved yet for '${guildId}'!`)
+    return [false, messages]
+  }
   let currentInvites = client.invites.normal.get(guildId)
   let newInvite = {
     code:         invite.code,
@@ -361,6 +365,10 @@ async function addInvite(client, guildId, invite) {
 async function deleteInvite(client, guildId, invite) {
   // Delete an invite when one's deleted
   let messages = []
+  if (!client?.invites?.normal) {
+    messages.push(`Normal Invites Cache not saved yet for '${guildId}'!`)
+    return [false, messages]
+  }
   let currentInvites = client.invites.normal.get(guildId)
   if (invite.code in currentInvites) {
     delete currentInvites[invite.code]

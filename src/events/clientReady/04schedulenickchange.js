@@ -62,13 +62,13 @@ module.exports = async (client) => {
         // Get the guild member
         const member = await getters.getCachedMember(client, guild, userID)
         if (!member) {
-          // messages.push(`${await client.getEmoji(['results','fail'])} Member ${userID} not found in ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true, textOnly: true })}!`)
+          // messages.push(`${await client.getEmoji("results.fail")} Member ${userID} not found in ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true, textOnly: true })}!`)
           continue
         }
         // If guild owner, bail
         let memberGuild = await getters.getProp(client, member, "guild")
         if (guild?.ownerId === member.id) {
-          messages.push(`${await client.getEmoji(['results','fail'])}* No  scheduled nickname changes for '${member.user.tag}' in ${mentionFuncs.guildMention(guild.name)}. '${member.user.tag}' is server owner.`)
+          messages.push(`${await client.getEmoji("results.fail")}* No  scheduled nickname changes for '${member.user.tag}' in ${mentionFuncs.guildMention(guild.name)}. '${member.user.tag}' is server owner.`)
           continue
         }
 
@@ -89,7 +89,7 @@ module.exports = async (client) => {
               // If member is at the bot, bail
               relation = "="
             }
-            let msg = `${await client.getEmoji(['results','fail'])}${relation} No`
+            let msg = `${await client.getEmoji("results.fail")}${relation} No`
             if (relation == "^") {
               relation = "greater than"
             } else if (relation == "=") {

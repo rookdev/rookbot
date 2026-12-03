@@ -461,11 +461,12 @@ class ModCommand extends AdminCommand {
         armed = true
       }
       if (interaction?.user) {
-        // If it's a defined okay user
+        // OVERRIDE: Users
+        // Allow specific users in DEV mode
         if ([
-          "263968998645956608",   // Minnie
-          "1022300007136776252",  // Yuki
-          "1111517386588307536",  // castle
+          "263968998645956608",   // Minnie : Magistrix
+          "1022300007136776252",  // Yuki   : ECHOES, TDNT
+          "1111517386588307536",  // castle : ZDoI Rando Community
         ].indexOf(interaction.user.id) > -1) {
           armed = true
         }

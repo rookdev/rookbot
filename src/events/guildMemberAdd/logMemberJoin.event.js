@@ -51,7 +51,7 @@ module.exports = class LogMemberJoinEvent extends EventScript {
       color: client.profile.colors.good,
       title: {
         text: "[Log] Member Joined",
-        emoji: await client.getEmoji(['actions','join'])
+        emoji: await client.getEmoji("actions.join")
       },
       entities: {
         guild: {
@@ -177,7 +177,7 @@ module.exports = class LogMemberJoinEvent extends EventScript {
     }
     // appended messages for debugging
     await this.logMessages(
-      (await client.getEmoji(['actions','join'])),
+      logProps.title.emoji,
       {
         guild: guild.name,
         member: newMember.user.tag,

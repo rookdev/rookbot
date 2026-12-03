@@ -48,7 +48,7 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
     logProps.color = client.profile.colors.bad
     logProps.title = {
       text: "[Log] Invite Deleted",
-      emoji: (await client.getEmoji(['actions','delete'])) + (await client.getEmoji(['types','invite']))
+      emoji: await client.getEmojis(["actions.delete", "types.invite"])
     }
     logProps.entities = {
       target: {
@@ -174,10 +174,6 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
     logProps.fields.push(
       [
         {
-          name: "Max Age",
-          value: oldInvite.maxAge
-        },
-        {
           name: "Max Uses",
           value: oldInvite.maxUses
         },
@@ -229,7 +225,6 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
     logLines.push(`Channel:  ${oldInvite.channel.name} (ID: ${oldInvite.channel.id})`)
     logLines.push(`Expires:  ${expiresDateTime}`)
     logLines.push(`Code:     ${oldInvite.code}`)
-    logLines.push(`Max Age:  ${oldInvite.maxAge}`)
     logLines.push(`Max Uses: ${oldInvite.maxUses}`)
     logLines.push(`Type:     ${InviteType[oldInvite.type]}`)
     // client
@@ -243,7 +238,7 @@ module.exports = class LogDeletedInviteEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      ((await client.getEmoji(['actions','delete'])) + (await client.getEmoji(['types','invite']))),
+      logProps.title.emoji,
       {
         guild: guild.name,
         member: oldInvite?.inviter?.tag,

@@ -37,6 +37,8 @@ module.exports = class LogNameChangeEvent extends EventScript {
   async action(client, oldMember, newMember) {
     // this.messages.push(`/${this.name}: Event Action`)
 
+    // OVERRIDE: Bots
+    // Skip renames for specific accounts
     if ([
       "272937604339466240" // Craig: http://craig.chat
     ].includes(oldMember.id)) {
@@ -44,14 +46,14 @@ module.exports = class LogNameChangeEvent extends EventScript {
     }
 
     if (oldMember.nickname === newMember.nickname) {
-      // this.messages.push(`${await client.getEmoji(['responses','warning'])} No nickname change detected for ${mentionFuncs.userMention(newMember.user.id, { showID: true, oneLine: true, textOnly: true })}`)
+      // this.messages.push(`${await client.getEmoji(["responses.warning"])} No nickname change detected for ${mentionFuncs.userMention(newMember.user.id, { showID: true, oneLine: true, textOnly: true })}`)
       return
     }
 
     let guild = await this.getProp(client, oldMember, "guild")
 
     if (!guild) {
-      this.messages.push(`${await client.getEmoji(['results','fail'])} GuildMemberUpdate occurred outside of a guild for ${mentionFuncs.userMention(newMember.user.id, { showID: true, oneLine: true, textOnly: true })}`)
+      this.messages.push(`${await client.getEmoji("results.fail")} GuildMemberUpdate occurred outside of a guild for ${mentionFuncs.userMention(newMember.user.id, { showID: true, oneLine: true, textOnly: true })}`)
       return
     }
 
@@ -175,7 +177,7 @@ module.exports = class LogNameChangeEvent extends EventScript {
       color: client.profile.colors.info,
       title: {
         text: "[Log] Nickname Changed",
-        emoji: await client.getEmoji(['actions','edit'])
+        emoji: await client.getEmoji("actions.edit")
       },
       entities: logPlayers,
       playerTypes: { user: "user", target: "target" },
@@ -208,7 +210,7 @@ module.exports = class LogNameChangeEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      (await client.getEmoji(['actions','edit'])),
+      logProps.title.emoji,
       {
         guild: guild.name,
         member: newMember.user.tag,

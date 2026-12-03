@@ -1,6 +1,7 @@
 // @ts-nocheck
 
 const { Client, Collection, Events } = require('discord.js')             // Get Discord Client
+const stringFuncs = require('../../utils/primitives/stringFuncs')
 const getProfile = require('../../utils/client/getProfile')  // Get loaded Profile
 const fileFuncs = require('../../utils/fs/fileFuncs')
 const getters = require('../../utils/guild/getters')
@@ -69,12 +70,28 @@ class RookClient extends Client {
 
     return ret
   }
+  async getEmojis(emojis) {
+    let ret = []
+
+    for (let emoji of emojis) {
+      ret.push(await this.getEmoji(emoji))
+    }
+
+    return ret.join(" ")
+  }
   async getEmoji(sector=null, name=null) {
     let emoji = null
 
     if (!sector)  { return emoji }
     if (!name)    {
-      if (Object.keys(sector).length == 2) {
+      if ((typeof sector == "string") && sector.contains('.')) {
+        name    = sector.split('.')[1]
+        sector  = sector.split('.')[0]
+      }
+      if (
+        (typeof sector == "object") &&
+        (Object.keys(sector).length == 2)
+      ) {
         name    = sector[1]
         sector  = sector[0]
       }
@@ -101,8 +118,8 @@ class RookClient extends Client {
     return (test ? yes : no)
   }
   async getCheck(test=false, yes=null, no=null) {
-    if (!yes) { yes = ["checks", "check"] }
-    if (!no)  { no  = ["checks", "nocheck"] }
+    if (!yes) { yes = "checks.check" }
+    if (!no)  { no  = "checks.nocheck" }
 
     return await this.getEmoji(await this.getTernary(test, yes, no))
   }

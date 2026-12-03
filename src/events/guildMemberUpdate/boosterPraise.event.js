@@ -191,13 +191,13 @@ module.exports = class BoosterPraiseEvent extends EventScript {
         logProps.color = boostColor,
         logProps.title = {
           text: "[Log] Server Boosted",
-          emoji: await client.getEmoji(['events','boosts'])
+          emoji: await client.getEmoji("events.boosts")
         }
       } else if (lostBoost) {
         logProps.color = client.profile.colors.bad,
         logProps.title = {
           text: "[Log] Boost Lost",
-          emoji: await client.getEmoji(['events','deboosts'])
+          emoji: await client.getEmoji("events.deboosts")
         }
       }
 

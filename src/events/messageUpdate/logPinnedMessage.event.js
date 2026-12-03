@@ -67,15 +67,28 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
       return false
     }
 
-    if (!newMessage.pinned) {
+    let hadPin    = oldMessage?.pinned && oldMessage.pinned
+    let hasPin    = newMessage?.pinned && newMessage.pinned
+    let gotPin    = (!hadPin && hasPin)
+    let unPinned  = (hadPin && !hasPin)
+    let pinChange = (gotPin || unPinned)
+
+    if (!pinChange) {
       return false
+    }
+
+    let action    = "Pin"
+    let auditType = AuditLogEvent.MessagePin
+    if (unPinned) {
+      action    = "Unpin"
+      auditType = AuditLogEvent.MessageUnpin
     }
 
     let guild = await this.getProp(client, newMessage, "guild")
     const fetchedLogs = await guild?.fetchAuditLogs(
       {
         limit: 6,
-        type: AuditLogEvent.MessagePin
+        type: auditType
       }
     ).catch(console.error)
     const auditEntry = await fetchedLogs?.entries.find(
@@ -130,7 +143,7 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
         [
           // Pinned DateTime
           {
-            name: 'Pinned At',
+            name: `${action}ned At`,
             value: auditDateTime
               ? timeFormat(auditDateTime.format("x"), { with: "relative" })
               : 'Unknown'
@@ -154,6 +167,8 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
       ]
     )
     if (pinner && pinner?.id) {
+      // OVERRIDE: Bots
+      // Skip logging message pins from specific pinners
       if ([
         "1218450020118822912"  // Trident Esports Carl-bot
       ].includes(pinner.id)) {
@@ -167,7 +182,7 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
         // pinned by someone we can capture
         [
           {
-            name: 'Pinner',
+            name: `${action}ner`,
             value: mentionFuncs.userMention(
               pinner.id,
               {
@@ -190,7 +205,7 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
         // Usually either self or a bot
         [
           {
-            name: 'Pinner',
+            name: `${action}ner`,
             value: `Probably self or a bot`
           }
         ]
@@ -243,10 +258,8 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
     )
 
     let logProps = {
-      color: client.profile.colors.info,
       title: {
-        text: '[Log] Message Pinned',
-        emoji: await client.getEmoji(['actions','pin'])
+        text: `[Log] Message ${action}ned`
       },
       entities: logPlayers,
       playerTypes: {
@@ -254,6 +267,14 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
         target: "user"
       },
       fields: logFields
+    }
+    if (unPinned) {
+      logProps.color        = client.profile.colors.bad
+      logProps.title.emoji  = await client.getEmojis(["types.no","actions.pin"])
+    }
+    if (gotPin) {
+      logProps.color        = client.profile.colors.info
+      logProps.title.emoji  = await client.getEmoji("actions.pin")
     }
 
     // client
@@ -268,7 +289,8 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
     )
 
     let logLines = [
-      `Author:     ${newMessage.author.tag} (ID: ${newMessage.author.id})`
+      `Author:     ${newMessage.author.tag} (ID: ${newMessage.author.id})`,
+      `Action:     ${action}`
     ]
     if (pinner) {
       logLines.push(
@@ -297,11 +319,11 @@ module.exports = class LogPinnedMessageEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      (await client.getEmoji(['actions','pin'])),
+      logProps.title.emoji,
       {
         guild: guild.name,
         member: newMessage.author.tag,
-        action: "pin",
+        action: action.toLowerCase(),
         channel: newMessage.channel.name,
         message: newMessage.id
       }

@@ -103,7 +103,7 @@ module.exports = class ZapperEvent extends EventScript {
       "roles"
     )
     ROLES = dbRes[0]
-    this.messages.push(...dbRes[1])
+    // this.messages.push(...dbRes[1])
     
     // If it's an admin or mod
     if (
@@ -205,7 +205,7 @@ module.exports = class ZapperEvent extends EventScript {
       color: client.profile.colors.bad,
       title: {
         text: "[Log] Bot Trap",
-        emoji: await client.getEmoji(['actions','zap'])
+        emoji: await client.getEmoji("actions.zap")
       },
       entities: {
         user: {
@@ -245,21 +245,22 @@ module.exports = class ZapperEvent extends EventScript {
     )
     await banCmd.printMessages()
 
-    this.messages.push(
-      (await client.getEmoji(['actions','zap'])) +
-      JSON.stringify(
+    let deleted = await message.delete()
+
+    if (banResult || deleted) {
+      await this.logMessages(
+        logProps.title.emoji,
         {
           guild: message.guild.name,
           member: message.author.tag,
           action: "zap",
           banned: JSON.stringify(banResult),
+          deleted: (!(!(deleted))),
           channel: message.channel.name,
           message: message.id
         }
       )
-    )
-
-    await message.delete()
+    }
 
     return true
   }

@@ -55,7 +55,7 @@ class EventScript {
     let channel = null
 
     if (!guildChannels) {
-      this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
+      this.messages.push(`${await client.getEmoji("results.fail")} Failed to fetch Guild Channels for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
     }
 
     if (guildChannels) {
@@ -99,10 +99,20 @@ class EventScript {
   }
 
   async logPost(client, guild, logType, props) {
-    let channel = await this.getChannel(client, guild, [ `logging-${logType}`, "logging" ])
+    if (!guild) { return }
+    let channelNames = []
+    if (typeof logType == "string") {
+      logType = [logType]
+    }
+    for (let lType of logType) {
+      channelNames.push(`logging-${lType}`)
+    }
+    logType = logType[0]
+    channelNames.push("logging")
+    let channel = await this.getChannel(client, guild, channelNames)
 
     if (!channel) {
-      this.messages.push(`${await client.getEmoji(['results','fail'])} Log channel not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
+      this.messages.push(`${await client.getEmoji("results.fail")} Log channel not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, textOnly: true, oneLine: true })}`)
     }
 
     if (channel) {

@@ -71,7 +71,18 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
           (roleA, roleB) => roleB.position - roleA.position
         )
         .filter(r => r.name != "@everyone")
-      roleSets[roleSet] = Object.fromEntries(roleSets[roleSet])
+
+      if (
+        JSON.stringify(roleSets[roleSet]) === JSON.stringify(Object.values(roleSets[roleSet]))
+      ) {
+        let newRoles = {}
+        for (let roleID of roleSets[roleSet]) {
+          newRoles[roleID] = await this.getCache(client, newMember.guild, "roles", roleID)
+        }
+        roleSets[roleSet] = newRoles
+      } else {
+        roleSets[roleSet] = Object.fromEntries(roleSets[roleSet])
+      }
       let newRoleSet = []
       for (let [roleID, role] of Object.entries(roleSets[roleSet])) {
         newRoleSet.push(roleID)
@@ -140,7 +151,7 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
     let logProps = {}
     logProps.title = {
       text: "[Log] Roles Changed",
-      emoji: await client.getEmoji(['moderation','role_change'])
+      emoji: await client.getEmoji("moderation.role_change")
     }
     if ((roleSets.removed.length > 0) && (roleSets.added.length > 0)) {
       roleMode = "changed"
@@ -150,14 +161,14 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
       logProps.color = client.profile.colors.good
       logProps.title = {
         text: "[Log] Roles Added",
-        emoji: await client.getEmoji(['moderation','role_add'])
+        emoji: await client.getEmoji("moderation.role_add")
       }
     } else if (roleSets.removed.length > 0) {
       roleMode = "removed"
       logProps.color = client.profile.colors.bad
       logProps.title = {
         text: "[Log] Roles Removed",
-        emoji: await client.getEmoji(['moderation','role_remove'])
+        emoji: await client.getEmoji("moderation.role_remove")
       }
     }
     logProps.entities = {
@@ -187,7 +198,7 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
     let field = {}
     let fieldRow = []
 
-    let logType = "roles"
+    let logType = ["roles"]
     // [Elapsed Time]
     let guildRolesRes = await dbFuncs.getDB(
       guild.id,
@@ -211,20 +222,20 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
                 roleMode = "verified"
                 logProps.title = {
                   text: "[Log] Member Verified",
-                  emoji: await client.getEmoji(['results','success'])
+                  emoji: await client.getEmoji("results.success")
                 }
               } else if (roleSet == "removed") {
                 roleMode = "denied"
                 logProps.title = {
                   text: "[Log] Member Denied",
-                  emoji: await client.getEmoji(['responses','bad'])
+                  emoji: await client.getEmoji("responses.bad")
                 }
               }
             }
           }
         }
         if (verifiedRole) {
-          logType = "members"
+          logType = ["verified","members"]
           let verifiedDateTime = moment.utc()
           let joinedDateTime = moment.utc(newMember.joinedTimestamp)
           let durationStr = timeConversion(
@@ -279,8 +290,8 @@ module.exports = class DetectRoleChangeEvent extends EventScript {
           (
             await client.getCheck(
               editor?.user?.bot || editor?.bot,
-              ['types','bot'],
-              ['types','user']
+              "types.bot",
+              "types.user"
             )
           ) +
           mentionFuncs.userMention(

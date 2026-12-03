@@ -62,6 +62,7 @@ module.exports = class LogDeletedMessageEvent extends EventScript {
       return false
     }
 
+    // OVERRIDE: Bots
     // Skip logging message deletions of specific authors
     if (deletedMessage.author && [
       "1218450020118822912" // Trident Esports Bot
@@ -229,7 +230,7 @@ module.exports = class LogDeletedMessageEvent extends EventScript {
       color: client.profile.colors.bad,
       title: {
         text: '[Log] Message Deleted',
-        emoji: await client.getEmoji(['actions','delete'])
+        emoji: await client.getEmoji("actions.delete")
       },
       entities: logPlayers,
       playerTypes: { user: "user", target: "target" },
@@ -277,7 +278,7 @@ module.exports = class LogDeletedMessageEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      (await client.getEmoji(['actions','delete'])),
+      logProps.title.emoji,
       {
         guild: guild.name,
         member: deletedMessage.author.tag,

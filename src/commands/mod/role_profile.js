@@ -49,16 +49,15 @@ module.exports = class RoleProfileCommand extends ModCommand {
   }
 
   async action(client, interaction, coptions) {
+    // OVERRIDE
     // FIXME: Temporary hack to not allow on Live Server
     //  Except Minnie because she knows what she's doing
     if (interaction) {
       if (interaction?.guild.id) {
         if (
-          ([
-            "1282788953052676177", // DoI Main
-            // "365162015280594944", // Trident Esports Main
-          ].includes(interaction.guild.id)) &&
-          (interaction.user.username != "matrethewey")
+          [
+            "263968998645956608", // Minnie : Magistrix
+          ].includes(interaction.user.id)
         ) {
           this.error = true
           this.props.description = `${await client.getEmoji(['results','fail'])} /${this.name} not ready for Live Server yet.`

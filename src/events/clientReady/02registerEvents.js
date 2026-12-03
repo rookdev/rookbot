@@ -13,7 +13,7 @@ module.exports = async (client) => {
   let result = false
   let messages = []
 
-  console.log(`${await client.getEmoji(['platforms',client.platform])} ${client.platform.ucfirst()} Register Events Help`)
+  messages.push((await client.getEmoji(`platforms.${client.platform}`)) + client.platform.ucfirst() + " Register Events Help")
   // Get all folders in ./events
   const eventFolders = fileFuncs.getAllFiles(
     [

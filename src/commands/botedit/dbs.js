@@ -128,6 +128,7 @@ module.exports = class BotEditDBsCommand extends BotDevCommand {
               "logging",              // Catch-all Logging
               "logging-ban",          // Bans
               "logging-boosts",       // Server Boosts
+              "logging-clans",        // User Clans
               "logging-guild",        // Guild Changes
               "logging-invites",      // Guild Invites
               "logging-kick",         // Kicks
@@ -140,6 +141,7 @@ module.exports = class BotEditDBsCommand extends BotDevCommand {
               "logging-unban",        // Unbans
               "logging-warn",         // Warns
               "logging-vclogs",       // VC Join/Leave
+              "logging-verified",     // Members Verified
               "bot-salutations",      // Bot Hello/Goodbye
               "bot-console",          // Bot Console
               "bot-testing",          // Bot Testing

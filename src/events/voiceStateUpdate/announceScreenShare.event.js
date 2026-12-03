@@ -67,7 +67,7 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
 
     const channels = await newState.guild.channels
     if (!channels) {
-      this.messages.push(`${await client.getEmoji(['results','fail'])} No Channels`)
+      this.messages.push(`${await client.getEmoji("results.fail")} No Channels`)
       return false
     }
 
@@ -76,7 +76,7 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
     if (channelID) {
       channel = await getters.getCachedChannel(client, guild, channelID)
       // if (!channel) {
-      //   this.messages.push(`${await client.getEmoji(['results','fail'])} No Channel`)
+      //   this.messages.push(`${await client.getEmoji("results.fail")} No Channel`)
       //   return false
       // }
     }
@@ -93,7 +93,11 @@ module.exports = class AnnounceScreenShareEvent extends EventScript {
     ) {
       let props = {
         title: {
-          text: ((await client.getEmoji(['actions','record'])) + "Screen Share!" + (await client.getEmoji(['actions','record'])))
+          text: (
+            (await client.getEmoji("actions.record")) +
+            "Screen Share!" +
+            (await client.getEmoji("actions.record"))
+          )
         },
         description: [
           `${member} has started sharing their screen!`,

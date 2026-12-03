@@ -41,7 +41,7 @@
       "types": [
         "user", "bot", "bots", "role", "member",
         "members", "people", "guild", "global", "admin",
-        "mod", "folder", "memo", "invite", "null"
+        "mod", "folder", "memo", "invite", "null", "no"
       ],
       "vcr":          [ "up", "down", "stop" ]
     },
@@ -165,7 +165,8 @@
       "folder":   "📁",
       "memo":     "📝",
       "invite":   "✉️",
-      "null":     " "
+      "null":     " ",
+      "no":       "🚫"
     },
     "vcr": {
       "up":       "🔼",

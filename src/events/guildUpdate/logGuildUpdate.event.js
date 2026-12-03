@@ -36,9 +36,13 @@ module.exports = class LogGuildUpdateEvent extends EventScript {
    */
   async action(client, oldGuild, newGuild) {
     // this.messages.push(`/${this.name}: Event Action`)
+
+    // OVERRIDE: Guilds
+    // Only ship in these guilds
     if (![
       "1303864272832565268",  // Rookbot Development
-      "1300236759606497310"   // Yuki TV
+      "1461755413270626560",  // Rookbot Sandbox
+      "1300236759606497310"   // ECHOES
     ].includes(newGuild.id)) {
       return false
     }
@@ -47,7 +51,7 @@ module.exports = class LogGuildUpdateEvent extends EventScript {
     logProps.color = client.profile.colors.info
     logProps.title = {
       text: "[Log] Guild Updated",
-      emoji: (await client.getEmoji(['actions','edit'])) + (await client.getEmoji(['types','guild']))
+      emoji: (await client.getEmojis(["actions.edit","types.guild"]))
     }
     logProps.entities = {
       guild: {

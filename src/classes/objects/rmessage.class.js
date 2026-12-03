@@ -411,7 +411,12 @@ class RookMessage {
         msg += '/'
         msg += ((this.pages.length)+"").padStart(2,'0')
         msg += "..."
-        let title = page?.caption?.emoji ?? page?.title?.emoji ?? ""
+        let title = ""
+        if (page?.caption?.emoji) {
+          title += page.caption.emoji + " "
+        } else if (page?.title?.emoji) {
+          title += page.title.emoji + " "
+        }
         title += page?.caption?.text ?? page?.title?.text ?? ""
         msg += `[${title}]`
         if (page?.fields) {

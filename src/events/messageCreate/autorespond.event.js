@@ -172,13 +172,15 @@ module.exports = class AutoRespondEvent extends EventScript {
         if (webhookIds.includes(message.author.id)) { return }
       }
     }
+    // OVERRIDE: Guilds
+    // FIXME: Extrapolate to mongo
     let scrubbed = {
       "1450159772622913628": [  // ZDoI Rando Community
         "1450373860460462161",  // vc-text
         "1450163849394258013",  // multiplayer-vc-text
         ""
       ],
-      "1300236759606497310": [  // YukiTV
+      "1300236759606497310": [  // ECHOES
         "1571373545680801893",  // Adult Rules
         ""
       ],
@@ -403,16 +405,14 @@ module.exports = class AutoRespondEvent extends EventScript {
     }
 
     if (!globalFuncs.empty(responded)) {
-      this.messages.push(
-        ((await client.getEmoji(['types','bot'])) + (await client.getEmoji(['actions','message']))) +
-        JSON.stringify(
-          {
-            guild: guild.name,
-            member: message.author.tag,
-            channel: message.channel.name,
-            responded: responded
-          }
-        )
+      await this.logMessages(
+        await client.getEmojis(["types.bot","actions.message"]),
+        {
+          guild: guild.name,
+          member: message.author.tag,
+          channel: message.channel.name,
+          responded: responded
+        }
       )
     }
 

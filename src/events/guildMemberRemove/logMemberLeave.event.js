@@ -56,7 +56,7 @@ module.exports = class LogMemberLeaveEvent extends EventScript {
       color: client.profile.colors.bad,
       title: {
         text: "[Log] Member Left",
-        emoji: await client.getEmoji(['actions','leave'])
+        emoji: await client.getEmoji("actions.leave")
       },
       entities: {
         guild: {
@@ -171,7 +171,7 @@ module.exports = class LogMemberLeaveEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      (await client.getEmoji(['actions','leave'])),
+      logProps.title.emoji,
       {
         guild: guild.name,
         member: oldMember.user.tag,

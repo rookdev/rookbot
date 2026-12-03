@@ -39,23 +39,23 @@ const manageRoles = async (client, reaction, user, mode="add", logging=false) =>
   // /DB
 
   if (!rrs) {
-    // messages.push(`${await client.getEmoji(['results','fail'])} Reaction Roles not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+    // messages.push(`${await client.getEmoji("results.fail")} Reaction Roles not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true, textOnly: true })}`)
     return [result, messages]
   }
 
   if (!rrs[message.id]) {
     // messages.push(
-    //   (await client.getEmoji(['responses','warning']))   + ": " +
-    //   "Message" + (await client.getEmoji(['responses','no']))  + ": " +
+    //   (await client.getEmoji("responses.warning"))   + ": " +
+    //   "Message" + (await client.getEmoji("responses.no"))  + ": " +
     //   `${message.guild.name}/${message.channel.name}/${user.username}/${reaction.emoji.name}`
     // )
     return [result, messages]
   }
   if (!rrs[message.id][reaction.emoji.name]) {
     // messages.push(
-    //   (await client.getEmoji(['responses','warning']))   + ": " +
-    //   "Message" + (await client.getEmoji(['responses','yes']))  + " " +
-    //   "Emoji"   + (await client.getEmoji(['responses','no']))  + ": " +
+    //   (await client.getEmoji("responses.warning"))   + ": " +
+    //   "Message" + (await client.getEmoji(["responses.yes"]))  + " " +
+    //   "Emoji"   + (await client.getEmoji(["responses.no"]))  + ": " +
     //   `${message.guild.name}/${message.channel.name}/${user.username}/${reaction.emoji.name}`
     // )
     return [result, messages]
@@ -108,10 +108,10 @@ const manageRoles = async (client, reaction, user, mode="add", logging=false) =>
   }
 
   messages.push(
-    (await client.getEmoji(['actions',mode.toLowerCase()]))   + ": " +
-    "Message" + (await client.getEmoji(['responses','yes']))  + " " +
-    "Emoji"   + (await client.getEmoji(['responses','yes']))  + ": " +
-    `${message.guild.name}/${message.channel.name}/${user.username}/${reaction.emoji.name}/@${role.name}`
+    (await client.getEmoji(`actions.${mode.toLocaleLowerCase()}`)) + ": " +
+    "Message" + (await client.getEmoji("responses.yes"))  + " " +
+    "Emoji"   + (await client.getEmoji("responses.yes"))  + ": " +
+    `${message.guild.name}/${message.channel.name}/${user.username}/${reaction.emoji.name} /@${role.name}`
   )
 
   let guildMember = await getters.getCachedMember(client, guild, user.id)

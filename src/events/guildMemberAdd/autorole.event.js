@@ -51,7 +51,7 @@ module.exports = class AutoRoleEvent extends EventScript {
 
     // appended messages for debugging
     await this.logMessages(
-      (await client.getEmoji(['types','roles'])),
+      (await client.getEmoji("types.roles")),
       {
         guild: guild.name,
         member: newMember.user.tag,

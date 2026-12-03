@@ -127,7 +127,7 @@ module.exports = class EmitCommand extends AdminCommand {
       //  logMemberLeave
       // guildMemberUpdate
       //  announceGoLive
-      //  boostePraise
+      //  boosterPraise
       //  logNameChange
       let oldMember = await guild.members.me
       if (!(oldMember?.presence)) {

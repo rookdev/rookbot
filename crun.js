@@ -196,6 +196,15 @@ Table.addRow("Delete Commands?", del ? emojis.emojis.checks.check : emojis.emoji
 Table.addRow("Purge Commands?", del ? emojis.emojis.checks.check : emojis.emojis.checks.nocheck)
 console.log(Table.toString())
 
+// Use npm to run-script ver
+let ver = []
+ver.push("npm")
+ver.push("run-script")
+ver.push("ver")
+// Print & run shell command
+// console.log("CLI Command:", ver.join(" "))
+// shell.exec(ver.join(" "))
+
 // Use dotenvx with env vars to use node to run run.js with CLI args
 let command = []
 command.push(bin.trim())

@@ -84,10 +84,12 @@ module.exports = class LogVCMemberAddRemoveEvent extends EventScript {
       }
     }
 
-    if (!guild) { return false } // No guild
-    if (!state) { return false } // No state
+    if (!guild)   { return false } // No guild
+    if (!state)   { return false } // No state
+    if (!channel) { return false } // No channel
 
-    // Ignore these accounts
+    // OVERRIDE: Bots
+    // Skip logging join/leaves from specific accounts
     if (
       [
         "1470151477610938509",  // Green-bot Classic

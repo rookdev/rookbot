@@ -66,7 +66,7 @@ module.exports = async (client, interaction) => {
         }
       }
       if (!commandObject) {
-        messages.push(`${await client.getEmoji(['results','fail'])} No command object found`)
+        messages.push(`${await client.getEmoji("results.fail")} No command object found`)
         interaction.reply(
           {
             content: `${inlineCode('/' + interaction.commandName)} not found!`,
@@ -86,7 +86,7 @@ module.exports = async (client, interaction) => {
         }
       }
       if (!roleUserIDs.includes(interaction.member.id)) {
-        let content = `${await client.getEmoji(['results','fail'])} Only BotDevs are allowed to run this command.`
+        let content = `${await client.getEmoji("results.fail")} Only BotDevs are allowed to run this command.`
         let intOptions = {
           content: content,
           flags: MessageFlags.Ephemeral
@@ -105,7 +105,7 @@ module.exports = async (client, interaction) => {
         }
       }
       if (!(testGuilds.includes(interaction?.guild?.id))) {
-        let content = `${await client.getEmoji(['results','fail'])} This command cannot be ran here.`
+        let content = `${await client.getEmoji("results.fail")} This command cannot be ran here.`
         let intOptions = {
           content: content,
           flags: MessageFlags.Ephemeral
@@ -152,7 +152,7 @@ module.exports = async (client, interaction) => {
       if (commandObject.userPermissions?.length) {
         for (const permission of commandObject.userPermissions) {
           if (!interaction.member?.permissions.has(permission)) {
-            let content = `${await client.getEmoji(['types','user'])} User is missing permissions.`
+            let content = `${await client.getEmoji("types.user")} User is missing permissions.`
             let intOptions = {
               content: content,
               flags: MessageFlags.Ephemeral
@@ -168,7 +168,7 @@ module.exports = async (client, interaction) => {
         for (const permission of commandObject.botPermissions) {
           const bot = interaction?.guild?.members.me
           if (!bot.permissions.has(permission)) {
-            let content = `${await client.getEmoji(['types','bot'])} Bot is missing permissions.`
+            let content = `${await client.getEmoji("types.bot")} Bot is missing permissions.`
             let intOptions = {
               content: content,
               flags: MessageFlags.Ephemeral
@@ -205,7 +205,7 @@ module.exports = async (client, interaction) => {
       coptions
     )
   } catch (error) {
-    messages.push(`${await client.getEmoji(['results','fail'])} There was an error running /${interaction.commandName}: ${error.stack}`)
+    messages.push(`${await client.getEmoji("results.fail")} There was an error running /${interaction.commandName}: ${error.stack}`)
     return [result, messages]
   }
 

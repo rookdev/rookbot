@@ -119,28 +119,28 @@ async function registerCommand(
     // If we're deleting it
     //  Delete it and return
     if (cmdParts.deleted) {
-      messages.push(`${await client.getEmoji(['actions','delete'])} Deleting: "${cmdParts.name}"`)
+      messages.push(`${await client.getEmoji("actions.delete")} Deleting: "${cmdParts.name}"`)
       try {
         await commandsManager.delete(existingCommand.id)
         statuses.delete.push(cmdParts.name)
         delete client.commands[cmdParts.name]
         delete helpDoc[cmdParts.category][cmdParts.name]
       } catch (error) {
-        messages.push(`${await client.getEmoji(['results','fail'])} Failed to delete: "${cmdParts.name}":`, error.message)
+        messages.push(`${await client.getEmoji("results.fail")} Failed to delete: "${cmdParts.name}":`, error.message)
       }
       return [result, messages]
     }
 
     if (isDevelopment) {
       if (!existingCommand.description.endsWith(")")) {
-        // cmdParts.description +=  ` (${await client.getEmoji(['environments','devText'])})`
+        // cmdParts.description +=  ` (${await client.getEmoji(["environments.devText"])})`
       }
     }
 
     // If they're different
     if (areCommandsDifferent(existingCommand, cmdParts)) {
       cmdCount++
-      messages.push(`${cmdCount.toString().padStart(3)} ${await client.getEmoji(['actions','reload'])} Updating: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}"`)
+      messages.push(`${cmdCount.toString().padStart(3)} ${await client.getEmoji("acitons.reload")} Updating: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}"`)
       try {
         // Edit it
         await commandsManager.edit(
@@ -154,7 +154,7 @@ async function registerCommand(
         // Else
         if (error.code === 429) {
           // Rate Limit, try again soon
-          messages.push(`${await client.getEmoji(['actions','wait'])} Rate limit hit. Retrying for "${cmdParts.name}" after ${error.retry_after ?? 1000}ms.`)
+          messages.push(`${await client.getEmoji("actions.wait")} Rate limit hit. Retrying for "${cmdParts.name}" after ${error.retry_after ?? 1000}ms.`)
           // Wait
           await wait(error.retry_after ?? 1000)
           // Try to edit again
@@ -172,7 +172,7 @@ async function registerCommand(
           helpDoc[cmdParts.category][cmdParts.name] = buildCommandHelp(cmdParts, "edited")
         } else {
           // Failed to edit
-          messages.push(`${await client.getEmoji(['results','fail'])} Failed to edit: "${cmdParts.name}":`, error.message, JSON.stringify(cmdParts))
+          messages.push(`${await client.getEmoji("results.fail")} Failed to edit: "${cmdParts.name}":`, error.message, JSON.stringify(cmdParts))
         }
       }
     } else {
@@ -185,7 +185,7 @@ async function registerCommand(
   } else {
     // Doesn't exist yet or we deleted it
     if (cmdParts.deleted) {
-      messages.push(`${await client.getEmoji(['actions','skip'])} Skipping deleted: "${cmdParts.name}"`)
+      messages.push(`${await client.getEmoji("actions.skip")} Skipping deleted: "${cmdParts.name}"`)
       statuses.skip.push(cmdParts.name)
       return [result, messages]
     }
@@ -198,7 +198,7 @@ async function registerCommand(
 
     // Register New Command
     cmdCount++
-    messages.push(`${cmdCount.toString().padStart(3)} ${await client.getEmoji(['actions','new'])} Registering new: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}"`)
+    messages.push(`${cmdCount.toString().padStart(3)} ${await client.getEmoji("actions.new")} Registering new: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}"`)
     try {
       // Create New
       let newCommand = await commandsManager.create(cmdParts)
@@ -214,7 +214,7 @@ async function registerCommand(
       // If error
       if (error.code === 429) {
         // Rate Limit, try again soon
-        messages.push(`${await client.getEmoji(['actions','wait'])} Rate limit hit. Retrying for "${cmdParts.name}" after ${error.retry_after ?? 1000}ms.`)
+        messages.push(`${await client.getEmoji("actions.wait")} Rate limit hit. Retrying for "${cmdParts.name}" after ${error.retry_after ?? 1000}ms.`)
         // Wait
         await wait(error.retry_after ?? 1000)
         // Try to create again
@@ -224,7 +224,7 @@ async function registerCommand(
       } else {
         // Failed to register
         cmdCount -= 1
-        messages.push(`${await client.getEmoji(['results','fail'])} Failed to register: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}":`, error.message)
+        messages.push(`${await client.getEmoji("results.fail")} Failed to register: [${cmdParts.category.padEnd("diagnostic".length)}] "${cmdParts.name}":`, error.message)
       }
     }
   }
@@ -253,13 +253,13 @@ module.exports = async (client) => {
     if (isDevelopment) {
       const testGuild = await getters.getCache(client, client, "guilds", testGuildID)
       if (!testGuild) {
-        messages.push(`${await client.getEmoji(['results','fail'])} Test guild not found: ${testGuildID}`)
+        messages.push(`${await client.getEmoji("results.fail")} Test guild not found: ${testGuildID}`)
         return [result, messages]
       }
-      messages.push(`${await client.getEmoji(['environments','devText'])} Running in development mode. Registering Guild Commands to: ${mentionFuncs.guildMention(testGuild.name, testGuildID, { showID: true, textOnly: true, oneLine: true })}`)
+      messages.push(`${await client.getEmoji("environments.devText")} Running in development mode. Registering Guild Commands to: ${mentionFuncs.guildMention(testGuild.name, testGuildID, { showID: true, textOnly: true, oneLine: true })}`)
       commandsManager = testGuild.commands
     } else {
-      messages.push(`${await client.getEmoji(['environments','prodText'])} Running in production mode. Registering Global Commands.`)
+      messages.push(`${await client.getEmoji("environments.prodText")} Running in production mode. Registering Global Commands.`)
       commandsManager = client.application.commands
     }
 
@@ -346,9 +346,9 @@ module.exports = async (client) => {
       }
     }
 
-    messages.push(`${await client.getEmoji(['results','success'])} Registration completed of ${cmdCount} commands`)
+    messages.push(`${await client.getEmoji("results.success")} Registration completed of ${cmdCount} commands`)
     for (let [statusType, commands] of Object.entries(statuses)) {
-      messages.push(await client.getEmoji(['actions',statusType]) + " " + statusType.ucfirst())
+      messages.push(await client.getEmoji(`actions.${statusType}`) + " " + statusType.ucfirst())
       if (commands.length > 0) {
         let cmdLen = 8
         let ptr = 0
@@ -387,7 +387,7 @@ module.exports = async (client) => {
     )
     result = true
   } catch (error) {
-    messages.push(`${await client.getEmoji(['results','fail'])} Registration error: ${error.stack}`)
+    messages.push(`${await client.getEmoji("results.fail")} Registration error: ${error.stack}`)
     result = true
   }
 

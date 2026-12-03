@@ -191,7 +191,7 @@ class RookEmbed extends EmbedBuilder {
 
       if (hasText || hasURL) {
         if (hasEmoji) {
-          text = `${this.props.title.emoji}${text}`
+          text = `${this.props.title.emoji} ${text}`
         }
         if (hasURL && !hasText) {
           text = "URL"
@@ -309,20 +309,23 @@ class RookEmbed extends EmbedBuilder {
                   typeof field_value === "object" &&
                   field_value?.length > 0
                 ) {
+                  field_value = field_value.filter(e => e !== "")
                   field_value = field_value.join("\n")
                 }
                 field_value += "" // Stringify the value
-                // Set the field name & value, set it inline if it's not a singleton
-                fields.push(
-                  {
-                    name:   field.name.trim(),
-                    value:  field_value,
-                    // @ts-ignore
-                    inline: fieldRow.length > 1
-                  }
-                )
-                fieldCount++
-                i++
+                if (field_value != "") {
+                  // Set the field name & value, set it inline if it's not a singleton
+                  fields.push(
+                    {
+                      name:   field.name.trim(),
+                      value:  field_value,
+                      // @ts-ignore
+                      inline: fieldRow.length > 1
+                    }
+                  )
+                  fieldCount++
+                  i++
+                }
               }
             }
           }
