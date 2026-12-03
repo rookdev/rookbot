@@ -3,6 +3,7 @@
 const { GuildMember, InviteType, hyperlink, Invite, codeBlock, inlineCode } = require('discord.js')
 const { EventScript } = require('../../classes/event/eventscript.class')
 const { RookClient } = require('../../classes/objects/rclient.class')
+const timeConversion = require('../../utils/formatters/timeConversion')
 const mentionFuncs = require('../../utils/formatters/mentions')
 const inviteFuncs = require('../../utils/guild/invites')
 const timeFormat = require('../../utils/formatters/timeFormat')

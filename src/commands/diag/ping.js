@@ -31,6 +31,7 @@ module.exports = class PingCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions={}) {
+    // this.messages.push(`/${this.name}: Ping Action`)
     this.props.title.emoji = await client.getEmoji(['actions','pong'])
 
     // Set EmbedPlayerTypes to Discord|Caller
@@ -42,8 +43,6 @@ module.exports = class PingCommand extends RookCommand {
     this.props.image = {
       image: "https://c.tenor.com/LqNPvLVdzHoAAAAd/tenor.gif"
     }
-
-    this.messages.push(`/${this.name}: Ping Action`)
 
     // Get Reply object
     const reply = await interaction?.fetchReply()

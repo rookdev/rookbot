@@ -981,6 +981,28 @@
         "guild"
       ]
     },
+    "pin": {
+      "name": "pin",
+      "category": "mod",
+      "description": "Un/Pin a Message.",
+      "options": [
+        {
+          "name": "mode",
+          "description": "Mode"
+        },
+        {
+          "name": "message-url",
+          "description": "Message URL"
+        }
+      ],
+      "access": "Mod",
+      "segment": "local",
+      "instanceClassName": "PinCommand",
+      "parentClassName": "ModCommand",
+      "domain": [
+        "guild"
+      ]
+    },
     "purge": {
       "name": "purge",
       "category": "mod",
