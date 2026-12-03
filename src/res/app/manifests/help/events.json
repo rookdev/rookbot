@@ -152,6 +152,15 @@
       ]
     }
   },
+  "userUpdate": {
+    "userClanChange": {
+      "label": "User Changes Clan",
+      "description": "Log to a channel when a member updates their clan to one we know",
+      "platforms": [
+        "discord"
+      ]
+    }
+  },
   "voiceStateUpdate": {
     "announceScreenShare": {
       "label": "Member Sharing Screen",
