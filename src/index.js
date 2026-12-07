@@ -33,8 +33,9 @@ async function callCommands(client, commandNames) {
   }
 
   // Get local commands
-  const getLocalCommands = require('./utils/client/getLocalCommands')
-  const localCommands = await getLocalCommands(client)
+  // const getLocalCommands = require('./utils/client/getLocalCommands')
+  // const localCommands = await getLocalCommands(client)
+  const localCommands = client.commands
 
   for(let commandName of commandNames) {
     const commandObject = localCommands.find(

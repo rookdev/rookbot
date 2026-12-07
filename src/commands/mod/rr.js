@@ -7,6 +7,7 @@ const { RookMessage } = require('../../classes/objects/rmessage.class')
 const { ModCommand } = require('../../classes/command/modcommand.class')
 // Rook-branded Embed
 const { RookEmbed } = require('../../classes/embed/rembed.class')
+const mentionFuncs = require('../../utils/formatters/mentions')
 const globalFuncs = require('../../utils/primitives/globalFuncs')
 const memberFuncs = require('../../utils/formatters/mentions')
 const stringFuncs = require('../../utils/primitives/stringFuncs')

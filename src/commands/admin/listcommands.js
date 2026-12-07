@@ -163,9 +163,13 @@ module.exports = class ListCommandsCommand extends AdminCommand {
     }
     if (["local","universal"].includes(domain)) {
       // Get Local Commands
-      localCommands = await getLocalCommands(client)
+      // localCommands = await getLocalCommands(client)
+      localCommands = client.commands
       if (localCommands) {
         baseDomain = "local"
+        if (!Array.isArray(localCommands)) {
+          localCommands = Object.values(localCommands)
+        }
         for (let command of localCommands) {
           if (command) {
             let cmdParts = await this.extractCommand(command)

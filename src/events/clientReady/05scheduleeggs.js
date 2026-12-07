@@ -1,6 +1,6 @@
 // @ts-nocheck
 const { FakeInteraction } = require('../../classes/objects/finteraction.class')
-const SayCommand = require('../../commands/botdo/say')
+const SayCommand = require('../../commands/bot/do/say')
 const schedule = require('node-schedule')
 
 

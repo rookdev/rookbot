@@ -1,0 +1,150 @@
+DELETE
+======
+chan_edit
+role_edit
+server_profile
+setperms
+vview
+bdaynotif
+nickchange
+say
+botedit
+ban
+batchmod
+guildboosts
+guildinvite
+kick
+lock
+lockdown
+mute
+pin
+purge
+role_add
+role_profile
+role_remove
+rr
+search
+shoutout
+timeout
+unban
+unlock
+unmute
+uptime
+warn
+seedannounce
+
+bot
+bot do
+bot edit
+guild
+guild edit
+info
+mod
+
+NEW STACK
+=========
+admin [folder] (3)
+ delcommand
+ emit
+ listcommands
+app [folder] (9)
+ exit
+ goodbye
+ hello
+ install
+ logs
+ pull
+ shutdown
+ testsuite
+ update
+bot [subgroup] (1,6,11)
+ do [subgroup]
+  bdaynotif
+  say
+ edit [subgroup]
+  activity
+  avatar
+  dbs
+  mongodb
+  nickname
+ guilds
+ invite
+ src
+ uptime
+diag [folder] (2)
+ ping
+ test
+doi [folder] (2)
+ fugetaboutit
+ moth
+fun [folder] (4+)
+ coinflip
+ diceroll
+ nickchange [with aliases]
+ slap [with aliases]
+guild [subgroup] (1,11,20)
+ edit [subgroup]
+  channel
+  profile
+  role
+  setperms
+  vview
+ info [subgroup]
+  channel
+  emoji
+  mention
+  message
+  role
+  user
+ boosts
+ categories
+ features
+ invite
+ members
+ roles
+ roster
+ status
+ webhooks
+help [folder] (2)
+ help
+ listevents
+misc [folder] (6)
+ calc
+ color
+ embed
+ hyperlink
+ nl
+ time
+mod [subgroup] (1,18)
+ ban
+ batchmod
+ kick
+ lock
+ lockdown
+ mute
+ pin
+ role_add
+ role_profile
+ role_remove
+ rr
+ search
+ shoutout
+ timeout
+ unban
+ unlock
+ unmute
+ warn
+rando [folder] (4)
+ holyimage
+ mmminfo
+ seedmeta
+ wiki
+seedannounce [subgroup w/ subaliases] (1,6)
+ basic
+ alttpr
+ mxfr
+ quad
+ smmr
+ smz3
+upkeep [folder] (1+)
+ purge [with aliases]

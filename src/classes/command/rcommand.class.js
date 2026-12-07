@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-const { MessageFlags, ChannelType, codeBlock, italic } = require('discord.js')            // Message Flags
+const { MessageFlags, ChannelType, codeBlock, italic, DiscordjsTypeError } = require('discord.js')            // Message Flags
 const { RookMessage } = require('../objects/rmessage.class')
 const { Pagination } = require('pagination.djs')          // Pagination
 const { RookEmbed } = require('../embed/rembed.class')    // Rook Embed
@@ -275,7 +275,7 @@ class RookCommand {
   }
 
   async action(client, interaction, coptions) {
-    this.messages.push(`/${this.name}: Rook Action`)
+    this.messages.push(`/${this.totalCmdName}: Rook Action`)
 
     if (! this.DEV) {
       // Do the thing
@@ -287,7 +287,7 @@ class RookCommand {
   }
 
   async build(client, interaction, coptions={}) {
-    let buildMsg = `/${this.name}: Rook Build`
+    let buildMsg = `/${this.totalCmdName}: Rook Build`
     if (this.testPageNum > 0) {
       buildMsg += `: Page ${this.testPageNum}`
     }
@@ -317,7 +317,7 @@ class RookCommand {
     // If we've got options sent, print them
     if (coptions && Object.keys(coptions).length > 0) {
       let Table = new AsciiTable(
-        `/${this.name}: Rook Build Options`,
+        `/${this.totalCmdName}: Rook Build Options`,
         {}
       )
         .setBorder('|','-','•','•')
@@ -334,7 +334,7 @@ class RookCommand {
     // Run the action
     let actionResult = await this.action(client, interaction, coptions)
 
-    // if (this.name == "testsuite") {
+    // if (this.totalCmdName == "testsuite") {
     //   this.props.description += "\n\n"
     //   this.props.description += codeBlock(Table.toString())
     // }
@@ -349,7 +349,7 @@ class RookCommand {
   }
 
   async print_it(client, interaction, pages) {
-    this.messages.push(`/${this.name}: Print it... DEPRECATED`)
+    this.messages.push(`/${this.totalCmdName}: Print it... DEPRECATED`)
 
     // If no page, set to built Embed Properties
     if (!pages || (pages.length == 0)) {
@@ -474,12 +474,12 @@ class RookCommand {
 
         // If it's Ephemeral, all need to be Ephemeral
         if (page?.ephemeral && page.ephemeral) {
-          // this.messages.push(`/${this.name}: Page ${i} is Ephemeral`)
+          // this.messages.push(`/${this.totalCmdName}: Page ${i} is Ephemeral`)
           this.ephemeral = true
         }
 
         // Build Printing message
-        let msg = `/${this.name}: Printing `
+        let msg = `/${this.totalCmdName}: Printing `
         if (page?.full && !page.full) {
           msg += "slimbed "
           this.pages[i] = await new SlimEmbed(client, page)
@@ -510,7 +510,7 @@ class RookCommand {
   }
 
   async send(client, interaction, pages, independent=false, hasDeferred=false) {
-    this.messages.push(`/${this.name}: Full Send it!`)
+    this.messages.push(`/${this.totalCmdName}: Full Send it!`)
     let rmessage = await new RookMessage(
       client,
       interaction,
@@ -525,7 +525,7 @@ class RookCommand {
 
     // Print it!
     let printResult = await this.print_it(client, interaction, pages)
-    // if (printResult) { this.messages.push(`/${this.name}: Printed!`) }
+    // if (printResult) { this.messages.push(`/${this.totalCmdName}: Printed!`) }
 
     // Ship it!
     let shipResult = await this.ship_it(
@@ -533,7 +533,7 @@ class RookCommand {
       independent,
       hasDeferred
     )
-    // if (shipResult) { this.messages.push(`/${this.name}: Shipped!`) }
+    // if (shipResult) { this.messages.push(`/${this.totalCmdName}: Shipped!`) }
 
     return printResult && shipResult
   }
@@ -543,6 +543,36 @@ class RookCommand {
     if (this.messages.length) {
       console.log(this.messages.join("\n"))
     }
+  }
+
+  async createFullCommandName(client, interaction) {
+    let cmdNameParts = {
+      thisName: interaction?.commandName ?? "???",
+      thisCategory: this.category
+    }
+    if (interaction?.options?.getSubcommandGroup()) {
+      cmdNameParts.subgroup = interaction.options.getSubcommandGroup()
+    }
+    try {
+      if (interaction?.options?.getSubcommand()) {
+        cmdNameParts.subcommand = interaction.options.getSubcommand()
+      }
+    } catch (error) {
+      if (typeof error == DiscordjsTypeError) {
+        // do nothing
+      }
+    }
+
+    let totalCmdName = [cmdNameParts.thisName]
+
+    if (cmdNameParts?.subgroup) {
+      totalCmdName.push(cmdNameParts.subgroup)
+    }
+    if (cmdNameParts?.subcommand) {
+      totalCmdName.push(cmdNameParts.subcommand)
+    }
+    totalCmdName = totalCmdName.join(" ")
+    this.totalCmdName = totalCmdName
   }
 
   async execute(client, interaction, coptions, independent=false) {
@@ -560,10 +590,12 @@ class RookCommand {
       }
     }
 
+    await this.createFullCommandName(client, interaction)
+
     // Print data about the calling of this command
     let now = moment.utc()
     let dateTable = new AsciiTable(
-      `/${this.name}`,
+      `/${this.totalCmdName}`,
       {}
     )
     // UTC
@@ -718,7 +750,7 @@ class RookCommand {
     // Options sent at Execution time
     if (coptions && Object.keys(coptions).length > 0) {
       Table = new AsciiTable(
-        `/${this.name}: Rook Execute Options`,
+        `/${this.totalCmdName}: Rook Execute Options`,
         {}
       )
         .setHeading(
@@ -731,7 +763,7 @@ class RookCommand {
       this.messages.push(Table.toString())
     }
 
-    // this.messages.push(`/${this.name}: Rook Execute`)
+    // this.messages.push(`/${this.totalCmdName}: Rook Execute`)
 
     // Pre-flight checks
     let buildResult = await this.build(client, interaction, coptions)
@@ -790,12 +822,14 @@ class RookCommand {
   }
 
   async test(client, interaction) {
+    await this.createFullCommandName(client, interaction)
+
     // If there's no channel defined, try to get it
     if (!this.channel) {
       this.channel = await this.getChannel(client, interaction, this.channelName)
     }
 
-    this.messages.push(`/${this.name}: Rook Test`)
+    this.messages.push(`/${this.totalCmdName}: Rook Test`)
     let execResult = false
 
     let doTest = true
@@ -823,9 +857,9 @@ class RookCommand {
         let testBooks = this.testIndependent  // Many Books
   
         if (testBook) {
-          this.messages.push(`/${this.name}: Test One Book with ${this.testOptions.length} Pages`)
+          this.messages.push(`/${this.totalCmdName}: Test One Book with ${this.testOptions.length} Pages`)
         } else if (testBooks) {
-          this.messages.push(`/${this.name}: Test ${this.testOptions.length} Books`)
+          this.messages.push(`/${this.totalCmdName}: Test ${this.testOptions.length} Books`)
         }
         // Cycle through test options
         for (let thisTest of this.testOptions) {

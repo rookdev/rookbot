@@ -20,18 +20,26 @@ module.exports = async (client, interaction) => {
   const userIDs = require('../../dbs/userids.json')
   const guildIDs = require('../../dbs/guilds.json')
 
-  const localCommands = await getLocalCommands(client)
+  // let localCommands = await getLocalCommands(client)
+  let localCommands = client.commands
 
   try {
     let commandObject = null
     let cmdName       = interaction.commandName
-    let subCmdName    = null
-
+    let subCmdName    = ""
+    let subGroupName  = ""
+    let cmdNames      = [cmdName]
+    let totalCmdName  = ""
+    
     try {
-      if (interaction?.options?.getSubcommand()) {
-        subCmdName = interaction.options.getSubcommand()
-        if (subCmdName) {
-          commandObject = client.commands[`${cmdName} ${subCmdName}`]
+      if (interaction) {
+        if (interaction?.options?.getSubcommandGroup()) {
+          subGroupName = interaction.options.getSubcommandGroup() 
+          cmdNames.push(subGroupName)
+        }
+        if (interaction?.options?.getSubcommand()) {
+          subCmdName = interaction.options.getSubcommand()
+          cmdNames.push(subCmdName)
         }
       }
     } catch (error) {
@@ -42,18 +50,43 @@ module.exports = async (client, interaction) => {
       }
     }
 
+    // messages.push(JSON.stringify(cmdNames))
+    totalCmdName = cmdNames.join(" ")
+    commandObject = client.commands[totalCmdName]
+
+    if (commandObject) {
+      // messages.push(`/${totalCmdName} found in client.commands!`)
+    }
     if (!commandObject) {
-      commandObject = localCommands.find(
-        cmd => cmd.name === cmdName
-      )
+      // messages.push(`[${totalCmdName}] not found in client.commands! Searching localCommands!`)
+      if (false) {
+        messages.push(
+          totalCmdName,
+          JSON.stringify(Object.keys(client.commands))
+        )
+      }
+      // commandObject = localCommands.find(
+      //   cmd => (cmd.name === totalCmdName)
+      // )
+      if (commandObject) {
+        // messages.push(`/${totalCmdName} found in localCommands!`)
+      } 
     }
 
     let coptions = {}
+
     if (!commandObject) {
-      // console.log(
-      //   interaction.commandName,
-      //   localCommands.map(cmd => cmd.name).join(", ")
-      // )
+      // messages.push(`[${totalCmdName}] not found in localCommands! Searching aliases within localCommands!`)
+      if (false) {
+        messages.push(
+          totalCmdName,
+          JSON.stringify(localCommands.map(cmd => cmd.name))
+        )
+      }
+      if (!Array.isArray(localCommands)) {
+        let newCommands = Object.values(localCommands)
+        localCommands = newCommands
+      }
       for (let cmd of localCommands) {
         if (cmd?.aliases && cmd.aliases.length > 0) {
           for (let alias of cmd.aliases) {
@@ -138,6 +171,7 @@ module.exports = async (client, interaction) => {
       ) {
         let dmChannel = await interaction.user.createDM()
         if (dmChannel.id == interaction.channelId) {
+          messages.push(`/${totalCmdName} being cast from a DM context`)
           coptions.bypass = true
         }
       }
@@ -181,13 +215,13 @@ module.exports = async (client, interaction) => {
       }
     }
 
-    messages = messages.filter(item => item !== "")
-    if (messages.length) {
-      console.log(
-        messages.map(m=>"   " + m).join("\n")
-      )
-      messages = []
-    }
+    // messages = messages.filter(item => item !== "")
+    // if (messages.length) {
+    //   console.log(
+    //     messages.map(m=>"   " + m).join("\n")
+    //   )
+    //   messages = []
+    // }
 
     if (subCmdName) {
       if (commandObject?.subAliases && commandObject.subAliases.length > 0) {
@@ -199,11 +233,21 @@ module.exports = async (client, interaction) => {
         }
       }
     }
-    result = await commandObject.execute(
-      client,
-      interaction,
-      coptions
-    )
+
+    // messages.push(`CASTING /${totalCmdName}`)
+    try {
+      result = await commandObject.execute(
+        client,
+        interaction,
+        coptions
+      )
+    } catch (error) {
+      messages.push(`${await client.getEmoji("results.fail")} There was an error running /${totalCmdName}: ${error.stack}`)
+      // messages.push(Object.keys(commandObject))
+      return [result, messages]
+    }
+    // messages.push("CAST COMPLETE")
+    // messages = [Object.keys(commandObject)]
   } catch (error) {
     messages.push(`${await client.getEmoji("results.fail")} There was an error running /${interaction.commandName}: ${error.stack}`)
     return [result, messages]

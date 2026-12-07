@@ -22,7 +22,8 @@ module.exports = async (client, message) => {
         console.log(cmdName,coptions)
       }
 
-      const localCommands = await getLocalCommands(client)
+      // const localCommands = await getLocalCommands(client)
+      const localCommands = client.commands
 
       try {
         let commandObject = localCommands.find(

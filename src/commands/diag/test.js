@@ -26,7 +26,9 @@ module.exports = class TestCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async execute(client, interaction, coptions, independent=false) {
-    this.messages.push(`/${this.name}: Command Execute`)
+    await this.createFullCommandName(client, interaction)
+
+    this.messages.push(`/${this.totalCmdName}: Command Execute`)
     let page = {
       title: { text: "Title" },
       color: "#ffaf00",

@@ -114,7 +114,7 @@ class BotDevCommand extends AdminCommand {
     // If we've got options sent, print them
     if (coptions && Object.keys(coptions).length > 0) {
       let Table = new AsciiTable(
-        `/${this.name}: BotDev Build Options`,
+        `/${this.totalCmdName}: BotDev Build Options`,
         {}
       )
         .setBorder('|','-','•','•')

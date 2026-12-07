@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-const BotActivityCommand = require('../../commands/botedit/activity')
+const BotActivityCommand = require('../../commands/bot/edit/activity')
 const salutation = require('../maybeReady/salutation')
 
 module.exports = async (client, interaction) => {

@@ -121,12 +121,14 @@ function addSlashCommandOptions(subcommand, options) {
 module.exports = async (client, exceptions = []) => {
   let localCommands = []
 
+  return client.commands
+
   const commandCategories = fileFuncs.getAllFiles(
     [
       "src",
       "commands"
     ],
-    true
+    "dirs"
   )
 
   for (const commandCategory of commandCategories) {
@@ -142,6 +144,7 @@ module.exports = async (client, exceptions = []) => {
       fpath => fpath.split(path.sep).at(-1)
     )
 
+    // HACK: Get basic subcommands
     // If we have an Index file, it's a Subcommand
     let hasSubcommands = filenames.contains("index.js")
 
@@ -335,7 +338,7 @@ module.exports = async (client, exceptions = []) => {
               ) {
                 let cmd = new commandObject(client)
                 cmd.name = commandCategoryName + " " + filename
-                client.commands[cmd.name] = cmd
+                // client.commands[cmd.name] = cmd
               }
             }
             subCommandData[commandCategoryName].push(filename)

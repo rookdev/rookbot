@@ -68,6 +68,9 @@ class ModCommand extends AdminCommand {
     // Category: Mod
     comprops.access = comprops?.access ? comprops.access : "Mod"
 
+    // Description: Mod
+    comprops.description = comprops?.description ? comprops.description : "Mod"
+
     // Create parent object
     super(
       client,
@@ -1057,7 +1060,7 @@ class ModCommand extends AdminCommand {
     // If we've got options sent, print them
     if (coptions && Object.keys(coptions).length > 0) {
       let Table = new AsciiTable(
-        `/${this.name}: Mod Build Options`,
+        `/${this.totalCmdName}: Mod Build Options`,
         {}
       )
         .setBorder('|','-','•','•')

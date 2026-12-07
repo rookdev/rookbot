@@ -78,7 +78,7 @@ function getAFile(directory=[], filename="", format="") {
   return false
 }
 
-function getAllFiles(directory, foldersOnly=false) {
+function getAllFiles(directory, mode="files") {
   let fileNames = []
 
   if (typeof directory != "object") {
@@ -94,20 +94,37 @@ function getAllFiles(directory, foldersOnly=false) {
     { withFileTypes: true }
   )
 
+  if (mode == "all") {
+    fileNames = {
+      dirs:   [],
+      files:  []
+    }
+  }
+
   for (const file of files) {
     const filePath = getAPath(
       directory,
       file.name
     )
 
-    if (foldersOnly) {
+    if (mode == "dirs") {
       if (file.isDirectory()) {
         fileNames.push(filePath)
       }
-    } else {
+    } else if (mode == "files") {
       if (file.isFile()) {
         fileNames.push(filePath)
       }
+    } else if (mode == "all") {
+      if (file.isDirectory()) {
+        fileNames.dirs.push(filePath)
+      } else if (file.isFile()) {
+        fileNames.files.push(filePath)
+      } else {
+        fileNames.push(filePath)
+      }
+    } else {
+      fileNames.push(filePath)
     }
   }
 

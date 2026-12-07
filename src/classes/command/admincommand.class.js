@@ -119,7 +119,7 @@ class AdminCommand extends RookCommand {
     // If we've got options sent, print them
     if (coptions && Object.keys(coptions).length > 0) {
       let Table = new AsciiTable(
-        `/${this.name}: Admin Build Options`,
+        `/${this.totalCmdName}: Admin Build Options`,
         {}
       )
         .setBorder('|','-','•','•')

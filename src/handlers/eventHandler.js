@@ -14,7 +14,7 @@ module.exports = (client) => {
       "src",
       "events"
     ],
-    true
+    "dirs"
   )
 
   // Cycle through folders
@@ -114,7 +114,7 @@ module.exports = (client) => {
                   "presenceUpdate"
                 ].includes(eventName)
               ) {
-                messages = []
+                // messages = []
               }
 
               if (messages.length) {

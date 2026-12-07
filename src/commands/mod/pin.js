@@ -330,6 +330,13 @@ module.exports = class PinCommand extends ModCommand {
     let message = await this.getMessage(client, messageURL)
 
     if (message) {
+      if (message?.system) {
+        this.error = true
+        this.props.description = []
+        this.props.description.push(`Can't pin a system message.`)
+        return !this.error
+      }
+
       targetType = "message"
       targetMention = mentionFuncs.messageMention(message.url)
       targetId = guild.id + '/' + message.channel.id + '/' + message.id

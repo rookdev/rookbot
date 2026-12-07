@@ -46,7 +46,8 @@ module.exports = class TestSuiteCommand extends BotDevCommand {
     this.messages.push(`/${this.name}: TestSuite Action`)
 
     // Get Local Commands
-    const localCommands = await getLocalCommands(client)
+    // const localCommands = await getLocalCommands(client)
+    const localCommands = client.commands
     // Get requested Command Name
     let commandName = coptions["command-name"]
 

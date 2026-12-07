@@ -4,7 +4,7 @@
 const { inlineCode, hyperlink, userMention, ApplicationCommandOptionType } = require('discord.js')
 // ModCommand
 const { ModCommand } = require('../../classes/command/modcommand.class')
-const SayCommand = require('../../commands/botdo/say')
+const SayCommand = require('../../commands/bot/do/say')
 // Rook-branded Embed
 const { RookEmbed } = require('../../classes/embed/rembed.class')
 const fileFuncs = require('../../utils/fs/fileFuncs')

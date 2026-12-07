@@ -20,7 +20,7 @@ module.exports = async (client) => {
       "src",
       "events"
     ],
-    true
+    "dirs"
   )
 
   // Cycle through folders

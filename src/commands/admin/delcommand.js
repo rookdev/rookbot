@@ -57,7 +57,8 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
   async action(client, interaction, coptions) {
     let cmdName = coptions["command-name"] ?? null
     
-    const localCommands = await getLocalCommands(client)
+    // const localCommands = await getLocalCommands(client)
+    const localCommands = client.commands
     
     let isDevelopment = !coptions["scope"].startsWith('prod')
     let commandsManager = null

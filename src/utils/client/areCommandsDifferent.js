@@ -47,29 +47,48 @@ const areChoicesDifferent = (existingChoices, localChoices) => {
 const areOptionsDifferent = (existingOptions, localOptions) => {
   const existingMap = mapByName(existingOptions)
 
+  let different = false
+
   for (const localOption of localOptions) {
     const existingOption = existingMap.get(localOption.name)
 
-    if (
-      // Option missing
-        !existingOption ||
-      // Description mismatch
-        (existingOption.description !== localOption.description) ||
-      // Type mismatch
-        (existingOption.type !== localOption.type) ||
-      // Required flag mismatch
-        (existingOption.required !== (localOption.required || false)) ||
-      // Choice count mismatch
-        areCountsDifferent(existingOption.choices, localOption.choices) ||
-      // Choice values mismatch
-        areChoicesDifferent(existingOption.choices || [], localOption.choices || []) ||
-      false
-    ) {
-      return true
+    let missingOption         = (!existingOption)
+    let descriptionMismatch   = (existingOption.description !== localOption.description)
+    let typingMismatch        = (existingOption.type !== localOption.type)
+    let requiredMismatch      = (existingOption.required !== (localOption.required || false))
+    let choiceCountMismatch   = areCountsDifferent(existingOption.choices, localOption.choices)
+    let choiceValuesMismatch  = areChoicesDifferent(existingOption.choices || [], localOption.choices || [])
+
+    if (missingOption) {
+      console.log(`Missing: ${localOption.name}`)
+      different = true
+    }
+    if (descriptionMismatch) {
+      console.log(`Desc Diff: ${localOption.name}`)
+      different = true
+    }
+    if (typingMismatch) {
+      console.log(`Typing Diff: ${localOption.name} : [${JSON.stringify(existingOption.type)}] [${JSON.stringify(localOption.type)}]`)
+      different = true
+    }
+    if (requiredMismatch) {
+      console.log(`Reqd Diff: ${localOption.name} : [${JSON.stringify(existingOption.required)}] [${JSON.stringify(localOption.required)}]`)
+      different = true
+    }
+    if (choiceCountMismatch) {
+      console.log(`ChoiceCount Diff: ${localOption.name}`)
+      different = true
+    }
+    if (choiceValuesMismatch) {
+      console.log(`ChoiceValues Diff: ${localOption.name}`)
+      different = true
+    }
+    if (different) {
+      return different
     }
   }
 
-  return false
+  return different
 }
 
 // Function to check if subcommands are different
@@ -107,21 +126,34 @@ module.exports = (existingCommand, localCommand) => {
   //   )
   // }
 
-  if (
-    // Description mismatch
-      (existingCommand.description !== localCommand.description) ||
-    // Option count mismatch
-      areCountsDifferent(existingCommand.options, localCommand.options) ||
-    // Subcommand count mismatch
-      areCountsDifferent(existingCommand.subcommands, localCommand.subcommands) ||
-    // Option details mismatch
-      areOptionsDifferent(existingCommand.options || [], localCommand.options || []) ||
-    // Subcommand details mismatch
-      areSubcommandsDifferent(existingCommand.subcommands || [], localCommand.subcommands || []) ||
-    false
-  ) {
-    return true
+  let descriptionMismatch = (existingCommand.description !== localCommand.description)
+  let optCountMismatch    = areCountsDifferent(existingCommand.options, localCommand.options)
+  let subCmdCountMismatch = areCountsDifferent(existingCommand.subcommands, localCommand.subcommands)
+  let optDeetsMismatch    = areOptionsDifferent(existingCommand.options || [], localCommand.options || [])
+  let subCmdDeetsMismatch = areSubcommandsDifferent(existingCommand.subcommands || [], localCommand.subcommands || [])
+
+  let different = false
+
+  if (descriptionMismatch) {
+    console.log(`Desc Diff: ${localCommand.name}`)
+    different = true
+  }
+  if (optCountMismatch) {
+    console.log(`OptCount Diff: ${localCommand.name}`)
+    different = true
+  }
+  if (subCmdCountMismatch) {
+    console.log(`SubCmdCount Diff: ${localCommand.name}`)
+    different = true
+  }
+  if (optDeetsMismatch) {
+    console.log(`OptDeets Diff: ${localCommand.name}`)
+    different = true
+  }
+  if (subCmdDeetsMismatch) {
+    console.log(`SubCmdDeets Diff: ${localCommand.name}`)
+    different = true
   }
 
-  return false
+  return different
 }
