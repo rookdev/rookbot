@@ -659,6 +659,16 @@ async function scanFiles(
       }
     } else {
       // cmdset[<server>]["commands"][<categories>]
+      let cmdDesc = cmd?.description
+      if (cmdDesc != "") {
+        if (isDevelopment) {
+          if (!cmdDesc.endsWith(")")) {
+            cmdDesc += ` (${await client.getEmoji('environments.devText')})`
+            cmdParts.description = cmdDesc
+            cmd.description = cmdDesc
+          }
+        }
+      }
       cmdset[commandCategoryName].commands[cmdName] = cmdParts
       cmddescs[commandCategoryName].commands[cmdName] = {
         description:  cmd?.description,

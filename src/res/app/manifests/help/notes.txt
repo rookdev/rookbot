@@ -1,7 +1,4 @@
-DELETE
-======
-
-NEW STACK
+NEW STACK (by folder)
 =========
 admin [folder] (3)
  delcommand
@@ -108,3 +105,106 @@ seedannounce [subgroup w/ subaliases] (1,6)
  smz3
 upkeep [folder] (1+)
  purge [with aliases]
+
+NEW STACK (by name)
+=========
+bot
+ do
+  bdaynotif
+  say
+ edit
+  activity
+  avatar
+  dbs
+  mongodb
+  nickname
+ guilds
+ invite
+ src
+ uptime
+calc          [misc]
+castiename*
+castIname*
+clear*
+coinflip      [fun]
+color         [misc]
+delcommand    [admin]
+diceroll      [fun]
+embed         [misc]
+emit          [admin]
+exit          [app]
+fugetaboutit  [doi]
+goodbye       [app]
+guild
+ boosts
+ categories
+ edit
+  channel
+  profile
+  role
+  setperms
+  vview
+ features
+ info
+  channel
+  emoji
+  mention
+  message
+  role
+  user
+ invite
+ members
+ roles
+ roster
+ status
+ webhooks
+hello         [app]
+help          [help]
+holyimage     [rando]
+hyperlink     [misc]
+install       [app]
+listcommands  [admin]
+listevents    [help]
+logs          [app]
+mmminfo       [rando]
+mod
+ ban
+ batchmod
+ kick
+ lock
+ lockdown
+ mute
+ pin
+ role_add
+ role_profile
+ role_remove
+ rr
+ search
+ shoutout
+ timeout
+ unban
+ unlock
+ unmute
+ warn
+moth          [doi]
+nickchange    [fun]
+nl            [misc]
+ping          [diag]
+pull          [app]
+purge         [upkeep]
+seedannounce
+ basic
+ alttpr
+ mxfr
+ quad
+ smmr
+ smz3
+seedmeta      [rando]
+shutdown      [app]
+slap          [fun]
+test          [diag]
+testsuite     [app]
+time          [misc]
+trout*
+update        [app]
+wiki          [rando]

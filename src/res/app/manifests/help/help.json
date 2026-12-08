@@ -219,19 +219,19 @@
       "options": [
         {
           "name": "guilds",
-          "description": "Bot Guilds"
+          "description": "Bot Guilds (⚙️)"
         },
         {
           "name": "invite",
-          "description": "Invite rookbot"
+          "description": "Invite rookbot (⚙️)"
         },
         {
           "name": "src",
-          "description": "Links to the GitHub repository of rookbot"
+          "description": "Links to the GitHub repository of rookbot (⚙️)"
         },
         {
           "name": "uptime",
-          "description": "Uptime"
+          "description": "Uptime (⚙️)"
         },
         {
           "name": "do",
@@ -242,7 +242,7 @@
           "description": "edit"
         }
       ],
-      "segment": "current"
+      "segment": "new"
     },
     "guild": {
       "name": "guild",
@@ -251,39 +251,39 @@
       "options": [
         {
           "name": "boosts",
-          "description": "Guild Boosts"
+          "description": "Guild Boosts (⚙️)"
         },
         {
           "name": "categories",
-          "description": "Guild Categories"
+          "description": "Guild Categories (⚙️)"
         },
         {
           "name": "features",
-          "description": "Guild Features"
+          "description": "Guild Features (⚙️)"
         },
         {
           "name": "invite",
-          "description": "Guild Invite"
+          "description": "Guild Invite (⚙️)"
         },
         {
           "name": "members",
-          "description": "Guild Members"
+          "description": "Guild Members (⚙️)"
         },
         {
           "name": "roles",
-          "description": "Guild Roles"
+          "description": "Guild Roles (⚙️)"
         },
         {
           "name": "roster",
-          "description": "Display a Guild Roster"
+          "description": "Display a Guild Roster (⚙️)"
         },
         {
           "name": "status",
-          "description": "Guild Status"
+          "description": "Guild Status (⚙️)"
         },
         {
           "name": "webhooks",
-          "description": "Guild Webhooks"
+          "description": "Guild Webhooks (⚙️)"
         },
         {
           "name": "edit",
@@ -294,7 +294,7 @@
           "description": "info"
         }
       ],
-      "segment": "current"
+      "segment": "new"
     }
   },
   "diagnostic": {
@@ -678,78 +678,78 @@
       "options": [
         {
           "name": "ban",
-          "description": "Bans a user from the server"
+          "description": "Bans a user from the server (⚙️)"
         },
         {
           "name": "batchmod",
-          "description": "Runs a batch of Mod commands"
+          "description": "Runs a batch of Mod commands (⚙️)"
         },
         {
           "name": "kick",
-          "description": "Kicks a user from the server."
+          "description": "Kicks a user from the server. (⚙️)"
         },
         {
           "name": "lock",
-          "description": "Locks a channel, preventing anyone from sending messages."
+          "description": "Locks a channel, preventing anyone from sending messages. (⚙️)"
         },
         {
           "name": "lockdown",
-          "description": "Locks or unlocks all channels for the @everyone role."
+          "description": "Locks or unlocks all channels for the @everyone role. (⚙️)"
         },
         {
           "name": "mute",
-          "description": "Mutes a user in the server"
+          "description": "Mutes a user in the server (⚙️)"
         },
         {
           "name": "pin",
-          "description": "Un/Pin a Message."
+          "description": "Un/Pin a Message. (⚙️)"
         },
         {
           "name": "role_add",
-          "description": "Adds a role to a member"
+          "description": "Adds a role to a member (⚙️)"
         },
         {
           "name": "role_profile",
-          "description": "Apply a Role Profile to a member"
+          "description": "Apply a Role Profile to a member (⚙️)"
         },
         {
           "name": "role_remove",
-          "description": "Removes a role from a member"
+          "description": "Removes a role from a member (⚙️)"
         },
         {
           "name": "rr",
-          "description": "Create Reaction Role posts for cloning."
+          "description": "Create Reaction Role posts for cloning. (⚙️)"
         },
         {
           "name": "search",
-          "description": "Search Logs"
+          "description": "Search Logs (⚙️)"
         },
         {
           "name": "shoutout",
-          "description": "Post a Shoutout for a user."
+          "description": "Post a Shoutout for a user. (⚙️)"
         },
         {
           "name": "timeout",
-          "description": "Times out a user for a specified duration."
+          "description": "Times out a user for a specified duration. (⚙️)"
         },
         {
           "name": "unban",
-          "description": "Unbans a user from the server."
+          "description": "Unbans a user from the server. (⚙️)"
         },
         {
           "name": "unlock",
-          "description": "Unlocks a channel, allowing users to send messages again."
+          "description": "Unlocks a channel, allowing users to send messages again. (⚙️)"
         },
         {
           "name": "unmute",
-          "description": "Unmutes a user in the server"
+          "description": "Unmutes a user in the server (⚙️)"
         },
         {
           "name": "warn",
-          "description": "Warns a user in the server."
+          "description": "Warns a user in the server. (⚙️)"
         }
       ],
-      "segment": "current"
+      "segment": "new"
     },
     "purge": {
       "name": "purge",
