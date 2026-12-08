@@ -1,6 +1,7 @@
 // @ts-nocheck
 
 const { Client, Collection, Events } = require('discord.js')             // Get Discord Client
+const clientMethods = require('../../utils/client/methods')
 const stringFuncs = require('../../utils/primitives/stringFuncs')
 const getProfile = require('../../utils/client/getProfile')  // Get loaded Profile
 const fileFuncs = require('../../utils/fs/fileFuncs')
@@ -53,75 +54,19 @@ class RookClient extends Client {
   }
 
   async getProfileData(section=null, subsection=null) {
-    let ret = null
-
-    if (!section) { return ret }
-
-    let profileSection = this.profile[section]
-    if (!profileSection) { return ret }
-
-    ret = profileSection
-
-    if (!subsection) { return ret }
-    let profileSubsection = profileSection[subsection]
-
-    if (!profileSubsection) { return ret }
-    ret = profileSubsection
-
-    return ret
-  }
-  async getEmojis(emojis) {
-    let ret = []
-
-    for (let emoji of emojis) {
-      ret.push(await this.getEmoji(emoji))
-    }
-
-    return ret.join(" ")
+    return await clientMethods.getProfileData(section, subsection, this.profile)
   }
   async getEmoji(sector=null, name=null) {
-    let emoji = null
-
-    if (!sector)  { return emoji }
-    if (!name)    {
-      if ((typeof sector == "string") && sector.contains('.')) {
-        name    = sector.split('.')[1]
-        sector  = sector.split('.')[0]
-      }
-      if (
-        (typeof sector == "object") &&
-        (Object.keys(sector).length == 2)
-      ) {
-        name    = sector[1]
-        sector  = sector[0]
-      }
-      if (!sector) {
-        return emoji
-      }
-      if (!name) {
-        return emoji
-      }
-    }
-
-    let emojis = await this.getProfileData("emojis", null)
-    // FIXME: Promote when moving emojis within db file
-    emojis = emojis.emojis
-
-    let emojiSet = emojis[sector]
-
-    if (!emojiSet) { return emoji }
-    emoji = emojiSet[name]
-
-    return emoji
+    return await clientMethods.getEmoji(sector, name, await this.getProfileData("emojis"))
+  }
+  async getEmojis(emojis) {
+    return await clientMethods.getEmojis(emojis, await this.getProfileData("emojis"))
   }
   async getTernary(test=false, yes=null, no=null) {
-    return (test ? yes : no)
+    return await clientMethods.getTernary(test, yes, no)
   }
   async getCheck(test=false, yes=null, no=null) {
-    if (!yes) { yes = "checks.check" }
-    if (!no)  { no  = "checks.nocheck" }
-
-    return await this.getEmoji(await this.getTernary(test, yes, no))
+    return await clientMethods.getCheck(test, yes, no, await this.getProfileData("emojis"))
   }
 }
 

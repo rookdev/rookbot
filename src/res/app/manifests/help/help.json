@@ -294,7 +294,7 @@
           "description": "info"
         }
       ],
-      "segment": "new"
+      "segment": "current"
     }
   },
   "diagnostic": {
@@ -318,7 +318,7 @@
       "description": "Test (⚙️)",
       "options": [],
       "access": "unset",
-      "segment": "current",
+      "segment": "new",
       "instanceClassName": "TestCommand",
       "parentClassName": "RookCommand",
       "domain": [

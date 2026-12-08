@@ -1,4 +1,5 @@
 const { client, Events } = require('stoatbot.js')
+const clientMethods = require('../../utils/client/methods')
 const stringFuncs = require('../../utils/primitives/stringFuncs')
 const getProfile = require('../../utils/client/getProfile')  // Get loaded Profile
 const fileFuncs = require('../../utils/fs/fileFuncs')
@@ -45,59 +46,19 @@ class RookSClient extends client {
   }
 
   async getProfileData(section=null, subsection=null) {
-    let ret = null
-
-    if (!section) { return ret }
-
-    let profileSection = this.profile[section]
-    if (!profileSection) { return ret }
-
-    ret = profileSection
-
-    if (!subsection) { return ret }
-    let profileSubsection = profileSection[subsection]
-
-    if (!profileSubsection) { return ret }
-    ret = profileSubsection
-
-    return ret
+    return await clientMethods.getProfileData(section, subsection, this.profile)
   }
   async getEmoji(sector=null, name=null) {
-    let emoji = null
-
-    if (!sector)  { return emoji }
-    if (!name)    {
-      if (Object.keys(sector).length == 2) {
-        name    = sector[1]
-        sector  = sector[0]
-      }
-      if (!sector) {
-        return emoji
-      }
-      if (!name) {
-        return emoji
-      }
-    }
-
-    let emojis = await this.getProfileData("emojis", null)
-    // FIXME: Promote when moving emojis within db file
-    emojis = emojis.emojis
-
-    let emojiSet = emojis[sector]
-
-    if (!emojiSet) { return emoji }
-    emoji = emojiSet[name]
-
-    return emoji
+    return await clientMethods.getEmoji(sector, name, await this.getProfileData("emojis"))
+  }
+  async getEmojis(emojis) {
+    return await clientMethods.getEmojis(emojis, await this.getProfileData("emojis"))
   }
   async getTernary(test=false, yes=null, no=null) {
-    return (test ? yes : no)
+    return await clientMethods.getTernary(test, yes, no)
   }
   async getCheck(test=false, yes=null, no=null) {
-    if (!yes) { yes = ["checks", "check"] }
-    if (!no)  { no  = ["checks", "nocheck"] }
-
-    return await this.getEmoji(await this.getTernary(test, yes, no))
+    return await clientMethods.getCheck(test, yes, no)
   }
 }
 

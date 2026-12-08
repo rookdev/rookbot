@@ -1,7 +1,7 @@
 // @ts-nocheck
 
 // Command Option Types
-const { ApplicationCommandOptionType } = require('discord.js')
+const { ApplicationCommandOptionType, bold, codeBlock } = require('discord.js')
 // AdminCommand
 const { AdminCommand } = require('../../classes/command/admincommand.class')
 const getLocalCommands = require('../../utils/client/getLocalCommands')
@@ -63,6 +63,13 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
     let isDevelopment = !coptions["scope"].startsWith('prod')
     let commandsManager = null
 
+    this.props.title = {
+      text: "Delete Command",
+      emoji: await client.getEmoji('actions.delete')
+    }
+    this.props.description = []
+    this.props.fields = []
+
     if (isDevelopment) {
       const interactionGuild  = await this.getGuild(client, interaction)
       const testGuildID       = interactionGuild?.id ?? process.env.GUILD_ID
@@ -73,9 +80,25 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
         return !this.error
       }
       this.messages.push(`${await client.getEmoji(['environments','devText'])} Managing development mode. Loading Guild Commands of: ${mentionFuncs.guildMention(testGuild.name, testGuildID, { showID: true, textOnly: true, oneLine: true })}`)
+      this.props.fields.push(
+        [
+          {
+            name: "Environment",
+            value: (await client.getEmoji('environments.dev')) + " Development"
+          }
+        ]
+      )
       commandsManager = testGuild.commands
     } else {
       this.messages.push(`${await client.getEmoji(['environments','prodText'])} Managing production mode. Loading Global Commands.`)
+      this.props.fields.push(
+        [
+          {
+            name: "Environment",
+            value: (await client.getEmoji('environments.prod')) + " Production"
+          }
+        ]
+      )
       commandsManager = client.application.commands
     }
 
@@ -87,6 +110,8 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
       cmdNames = applicationCommands.map(cmd => cmd.name)
     }
 
+    let processed = []
+
     for (cmdName of cmdNames) {
       const existingCommand = applicationCommands.find(
         cmd => cmd.name === cmdName
@@ -94,6 +119,7 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
   
       if (existingCommand) {
         this.messages.push(`${await client.getEmoji(['actions','delete'])} Deleting: "${existingCommand.name}"`)
+        processed.push(cmdName)
         try {
           await commandsManager.delete(existingCommand.id)
         } catch (error) {
@@ -102,6 +128,19 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
         }
       } else {
         this.messages.push(`${await client.getEmoji(['responses','no'])} Command not found: "${cmdName}"`)
+      }
+      if (processed.length == 1) {
+        this.props.fields.push(
+          [
+            {
+              name: "Deleting",
+              value: codeBlock(cmdName)
+            }
+          ]
+        )
+      } else {
+        this.props.description.push(bold("Deleting"))
+        this.props.description.push(codeBlock(processed.join("\n")))
       }
       console.log(this.messages.join("\n"))
       this.messages = []

@@ -58,6 +58,7 @@ const manageRoles = async (client, reaction, user, mode="add", logging=false) =>
     //   "Emoji"   + (await client.getEmoji(["responses.no"]))  + ": " +
     //   `${message.guild.name}/${message.channel.name}/${user.username}/${reaction.emoji.name}`
     // )
+    await reaction.remove()
     return [result, messages]
   }
 
