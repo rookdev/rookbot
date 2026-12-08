@@ -318,7 +318,7 @@
       "description": "Test (⚙️)",
       "options": [],
       "access": "unset",
-      "segment": "new",
+      "segment": "current",
       "instanceClassName": "TestCommand",
       "parentClassName": "RookCommand",
       "domain": [

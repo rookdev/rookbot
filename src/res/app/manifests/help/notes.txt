@@ -1,45 +1,5 @@
 DELETE
 ======
-chan_edit
-role_edit
-server_profile
-setperms
-vview
-bdaynotif
-nickchange
-say
-botedit
-ban
-batchmod
-guildboosts
-guildinvite
-kick
-lock
-lockdown
-mute
-pin
-purge
-role_add
-role_profile
-role_remove
-rr
-search
-shoutout
-timeout
-unban
-unlock
-unmute
-uptime
-warn
-seedannounce
-
-bot
-bot do
-bot edit
-guild
-guild edit
-info
-mod
 
 NEW STACK
 =========

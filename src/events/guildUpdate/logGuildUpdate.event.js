@@ -55,9 +55,13 @@ module.exports = class LogGuildUpdateEvent extends EventScript {
     }
     logProps.entities = {
       guild: {
-        name: newGuild.name,
-        avatar: newGuild.iconURL({ size: 128 })
+        name: newGuild.name
       }
+    }
+    if (newGuild?.iconURL) {
+      logProps.entities.guild.avatar = newGuild.iconURL({ size: 128 })
+    } else if (oldGuild?.iconURL) {
+      logProps.entities.guild.avatar = oldGuild.iconURL({ size: 128 })
     }
     logProps.playerTypes = {
       user:   "guild",

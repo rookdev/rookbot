@@ -104,7 +104,7 @@ module.exports = class EmitCommand extends AdminCommand {
         description: "New Description",
         features: [ "THREE", "FOUR", "FIVE" ],
         name: "New Name",
-        ownerId: "263968998645956608",
+        ownerId: interaction.user.id,
         channels: await guild.channels,
         members: await guild.members,
         premiumSubscriptionCount: 2,
@@ -347,6 +347,7 @@ module.exports = class EmitCommand extends AdminCommand {
     if (![
       "inviteCreate",
       "guildMemberUpdate",
+      "guildUpdate",
       "messageCreate",
       "messageDelete",
       "messageReactionAdd",

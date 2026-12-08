@@ -550,10 +550,10 @@ class RookCommand {
       thisName: interaction?.commandName ?? "???",
       thisCategory: this.category
     }
-    if (interaction?.options?.getSubcommandGroup()) {
-      cmdNameParts.subgroup = interaction.options.getSubcommandGroup()
-    }
     try {
+      if (interaction?.options?.getSubcommandGroup()) {
+        cmdNameParts.subgroup = interaction.options.getSubcommandGroup()
+      }
       if (interaction?.options?.getSubcommand()) {
         cmdNameParts.subcommand = interaction.options.getSubcommand()
       }

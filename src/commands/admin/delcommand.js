@@ -1,11 +1,12 @@
 // @ts-nocheck
 
 // Command Option Types
-const { ApplicationCommandOptionType, bold, codeBlock } = require('discord.js')
+const { ApplicationCommandOptionType, bold, italic, codeBlock } = require('discord.js')
 // AdminCommand
 const { AdminCommand } = require('../../classes/command/admincommand.class')
 const getLocalCommands = require('../../utils/client/getLocalCommands')
 const mentionFuncs = require('../../utils/formatters/mentions')
+const stringFuncs = require('../../utils/primitives/stringFuncs')
 const getters = require('../../utils/guild/getters')
 
 module.exports = class DeleteCommandCommand extends AdminCommand {
@@ -110,7 +111,11 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
       cmdNames = applicationCommands.map(cmd => cmd.name)
     }
 
-    let processed = []
+    let processed = {
+      deleted:  [],
+      failed:   [],
+      missing:  []
+    }
 
     for (cmdName of cmdNames) {
       const existingCommand = applicationCommands.find(
@@ -119,29 +124,43 @@ module.exports = class DeleteCommandCommand extends AdminCommand {
   
       if (existingCommand) {
         this.messages.push(`${await client.getEmoji(['actions','delete'])} Deleting: "${existingCommand.name}"`)
-        processed.push(cmdName)
+        let deleted = false
         try {
           await commandsManager.delete(existingCommand.id)
+          deleted = true
         } catch (error) {
+          deleted = false
           this.error = true
           this.messages.push(`${await client.getEmoji(['results','fail'])} Failed to delete: "${existingCommand.name}":`, error.message)
+          failed.push(cmdName)
+        }
+        if (deleted) {
+          processed.deleted.push(cmdName)
         }
       } else {
         this.messages.push(`${await client.getEmoji(['responses','no'])} Command not found: "${cmdName}"`)
+        processed.missing.push(cmdName)
       }
-      if (processed.length == 1) {
-        this.props.fields.push(
-          [
-            {
-              name: "Deleting",
-              value: codeBlock(cmdName)
-            }
-          ]
-        )
-      } else {
-        this.props.description.push(bold("Deleting"))
-        this.props.description.push(codeBlock(processed.join("\n")))
+
+      for (let status of ["deleted","failed","missing"]) {
+        if (processed[status].length == 1) {
+          this.props.fields.push(
+            [
+              {
+                name: status.ucfirst(),
+                value: codeBlock(processed[status])
+              }
+            ]
+          )
+        } else if (processed[status].length > 0) {
+          this.props.description.push(bold(status.ucfirst()))
+          this.props.description.push(codeBlock(processed[status].join("\n")))
+        } else if (status == "deleted") {
+          this.props.description.push(bold(status.ucfirst()))
+          this.props.description.push(italic(`No commands ${status}`))
+        }
       }
+
       console.log(this.messages.join("\n"))
       this.messages = []
     }
