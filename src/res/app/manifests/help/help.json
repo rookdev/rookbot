@@ -242,7 +242,7 @@
           "description": "edit"
         }
       ],
-      "segment": "new"
+      "segment": "current"
     },
     "guild": {
       "name": "guild",
@@ -294,7 +294,7 @@
           "description": "info"
         }
       ],
-      "segment": "new"
+      "segment": "current"
     }
   },
   "diagnostic": {
@@ -749,7 +749,7 @@
           "description": "Warns a user in the server. (⚙️)"
         }
       ],
-      "segment": "new"
+      "segment": "current"
     },
     "purge": {
       "name": "purge",

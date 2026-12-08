@@ -547,7 +547,7 @@ class RookCommand {
 
   async createFullCommandName(client, interaction) {
     let cmdNameParts = {
-      thisName: interaction?.commandName ?? "???",
+      thisName: interaction?.commandName ?? this?.name ?? "???",
       thisCategory: this.category
     }
     try {
