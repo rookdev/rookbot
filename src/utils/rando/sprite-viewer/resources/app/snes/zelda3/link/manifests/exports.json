@@ -1,0 +1,26 @@
+[
+  {
+    "type": "sheet"
+  },
+  {
+    "animationID":  "Stand",
+    "direction":    "down",
+    "frameID":      0,
+    "scale":        4,
+    "palettes":     [ "green", "blue", "red" ]
+  },
+  {
+    "imageID":      "A1",
+    "scale":        4,
+    "extra":        "avatar"
+  },
+  {
+    "animationID":  "Bunny stand",
+    "direction":    "down",
+    "frameID":      0,
+    "scale":        4,
+    "expand":       { "size": [128, 96], "center": true },
+    "palette":      "bunny",
+    "extra":        "SPOILER_"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "type": "sheet"
+  },
+  {
+    "imageID":  [ "elevator", "elevator_varia", "elevator_varia" ],
+    "scale":    4,
+    "palettes": [ "power", "varia", "gravity" ]
+  },
+  {
+    "imageID":  "file_select_head2",
+    "scale":    4,
+    "extra":    "avatar"
+  },
+  {
+    "imageID":  "morphball_stand_right",
+    "scale":    4,
+    "expand":   { "size": [170, 128], "center": true },
+    "palette":  "power",
+    "extra":    "SPOILER_"
+  }
+]

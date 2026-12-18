@@ -1,0 +1,19 @@
+{
+  "name": "sprite-viewer-new",
+  "version": "1.0.0",
+  "description": "",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "allowScripts": {
+    "canvas@3.2.5": true,
+    "tesseract.js@7.0.0": true
+  },
+  "dependencies": {
+    "@archiver/archiver": "^0.3.0",
+    "canvas": "^3.2.5",
+    "tesseract.js": "^7.0.0"
+  }
+}
