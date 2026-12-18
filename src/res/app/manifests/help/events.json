@@ -103,6 +103,13 @@
         "discord"
       ]
     },
+    "zsprFile": {
+      "label": "File Reader",
+      "description": "Read a zspr file uploaded in a message",
+      "platforms": [
+        "discord"
+      ]
+    },
     "txtFile": {
       "label": "File Reader",
       "description": "Read a txt file uploaded in a message",

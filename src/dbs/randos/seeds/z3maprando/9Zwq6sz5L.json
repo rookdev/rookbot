@@ -1,0 +1,2544 @@
+{
+  "metadata": {
+    "seed_name": "9Zwq6sz5L",
+    "generator_version": "1.0",
+    "generator_commit": "7a1ebd7e1ea0c7752e3178e8223b6b1420f17bdd",
+    "logic_catalog_hash": "4398f64b415b9a0bfe4bad10619a14e1778ba42e4d1bcae30b321b1039dc20e2",
+    "retiling_catalog_hash": "0c994dcd705ad6e646d4d1719dd66245b6672930c8e9a02f563ecfdac574215e",
+    "rng_seed": "15311712922028410756",
+    "generated_at": "2026-12-12T02:40:51.782368614Z"
+  },
+  "settings": {
+    "map_layout": "random",
+    "keys": "subdungeon",
+    "randomize_loose_keys": false,
+    "cross_room_dash": false,
+    "skill": {
+      "proficiencies": {
+        "1": 1,
+        "2": 1,
+        "3": 0
+      },
+      "tech": {
+        "4": false,
+        "5": false,
+        "6": false,
+        "7": false,
+        "8": false,
+        "9": false,
+        "10": false,
+        "11": false,
+        "12": false,
+        "13": false,
+        "14": false,
+        "15": true
+      },
+      "notables": {
+        "100": {
+          "1": false
+        },
+        "134": {
+          "1": false
+        },
+        "137": {
+          "1": false,
+          "2": false
+        },
+        "141": {
+          "1": false
+        }
+      }
+    },
+    "item_pool": {
+      "deduct_starting_items": true,
+      "bomb_upgrade_size": 5,
+      "arrow_upgrade_size": 5,
+      "items": {
+        "sword": 4,
+        "shield": 3,
+        "glove": 2,
+        "mail": 2,
+        "boomerang": 2,
+        "bow": 2,
+        "fire_rod": 1,
+        "ice_rod": 1,
+        "hammer": 1,
+        "hookshot": 1,
+        "magic_powder": 1,
+        "bombos": 1,
+        "ether": 1,
+        "quake": 1,
+        "lamp": 1,
+        "shovel": 1,
+        "ocarina": 1,
+        "cane_of_somaria": 1,
+        "cane_of_byrna": 1,
+        "cape": 1,
+        "magic_mirror": 1,
+        "book_of_mudora": 1,
+        "flippers": 1,
+        "moon_pearl": 1,
+        "bug_catching_net": 1,
+        "mushroom": 1,
+        "pegasus_boots": 1,
+        "bottle": 4,
+        "heart_container": 11,
+        "piece_of_heart": 24,
+        "half_magic": 1,
+        "bomb_capacity_upgrade": 8,
+        "arrow_capacity_upgrade": 8,
+        "arrow": 1,
+        "ten_arrows": 6,
+        "three_bombs": 12,
+        "one_rupee": 2,
+        "five_rupees": 2,
+        "twenty_rupees": 23,
+        "fifty_rupees": 7,
+        "one_hundred_rupees": 1,
+        "three_hundred_rupees": 5
+      }
+    },
+    "starting_state": {
+      "equipment": {
+        "fire_rod": false,
+        "ice_rod": false,
+        "hammer": false,
+        "hookshot": false,
+        "magic_powder": false,
+        "bombos": false,
+        "ether": false,
+        "quake": false,
+        "lamp": false,
+        "shovel": false,
+        "cane_of_somaria": false,
+        "cane_of_byrna": false,
+        "cape": false,
+        "magic_mirror": false,
+        "book_of_mudora": false,
+        "flippers": false,
+        "moon_pearl": false,
+        "bug_catching_net": false,
+        "mushroom": false,
+        "pegasus_boots": false,
+        "half_magic": false,
+        "sword": "none",
+        "shield": "none",
+        "glove": "none",
+        "mail": "green",
+        "bow": "none",
+        "boomerang": "none",
+        "ocarina": "none"
+      },
+      "resources": {
+        "heart_capacity": 3,
+        "bomb_capacity": 10,
+        "arrow_capacity": 30,
+        "bombs": 0,
+        "arrows": 0,
+        "rupees": 0,
+        "bottle_1": "none",
+        "bottle_2": "none",
+        "bottle_3": "none",
+        "bottle_4": "none"
+      }
+    },
+    "fortune_teller": {
+      "hint_item_name": false,
+      "hint_location": "region",
+      "mark_map": true,
+      "base_price": 40
+    },
+    "endgame": {
+      "ganons_tower_crystals": 7,
+      "ganon_crystals": 7,
+      "super_bomb_crystals": 2,
+      "fast_ganon": false
+    },
+    "item_progression": {
+      "weights": {
+        "sword": 2,
+        "shield": 2,
+        "glove": 2,
+        "mail": 2,
+        "boomerang": 2,
+        "bow": 2,
+        "fire_rod": 2,
+        "ice_rod": 2,
+        "hammer": 2,
+        "hookshot": 2,
+        "magic_powder": 2,
+        "bombos": 2,
+        "ether": 2,
+        "quake": 2,
+        "lamp": 2,
+        "shovel": 2,
+        "ocarina": 2,
+        "cane_of_somaria": 2,
+        "cane_of_byrna": 2,
+        "cape": 2,
+        "magic_mirror": 2,
+        "book_of_mudora": 2,
+        "flippers": 2,
+        "moon_pearl": 2,
+        "bug_catching_net": 2,
+        "mushroom": 2,
+        "pegasus_boots": 2,
+        "bottle": 2,
+        "heart_container": 1.5,
+        "piece_of_heart": 1,
+        "half_magic": 2,
+        "bomb_capacity_upgrade": 1,
+        "arrow_capacity_upgrade": 1,
+        "arrow": 1,
+        "ten_arrows": 1,
+        "three_bombs": 1,
+        "one_rupee": 1,
+        "five_rupees": 1,
+        "twenty_rupees": 1,
+        "fifty_rupees": 1,
+        "one_hundred_rupees": 1,
+        "three_hundred_rupees": 1,
+        "nothing": 1
+      },
+      "delay_progression": false,
+      "drop_unneeded_items": false
+    }
+  },
+  "settings_document": {
+    "randomizer_version": "1.0",
+    "preset": "default"
+  },
+  "rooms": [
+    {
+      "room_id": 1,
+      "position": [3, 2],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bomb_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 2,
+      "position": [2, 4],
+      "theme": "desert"
+    },
+    {
+      "room_id": 3,
+      "position": [0, 1],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 2,
+          "item": "arrow_capacity_upgrade"
+        },
+        {
+          "item_id": 3,
+          "item": "shield"
+        }
+      ]
+    },
+    {
+      "room_id": 4,
+      "position": [5, 6],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "three_bombs"
+        }
+      ]
+    },
+    {
+      "room_id": 5,
+      "position": [2, 7],
+      "theme": "desert"
+    },
+    {
+      "room_id": 6,
+      "position": [2, 2],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "ice_rod"
+        }
+      ]
+    },
+    {
+      "room_id": 7,
+      "position": [7, 5],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "book_of_mudora"
+        }
+      ]
+    },
+    {
+      "room_id": 8,
+      "position": [7, 6],
+      "theme": "desert"
+    },
+    {
+      "room_id": 9,
+      "position": [3, 1],
+      "theme": "desert"
+    },
+    {
+      "room_id": 10,
+      "position": [1, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 11,
+      "position": [6, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 12,
+      "position": [5, 1],
+      "theme": "desert"
+    },
+    {
+      "room_id": 13,
+      "position": [2, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 14,
+      "position": [3, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 15,
+      "position": [4, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 16,
+      "position": [5, 4],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 2,
+          "item": "arrow_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 17,
+      "position": [7, 7],
+      "theme": "desert"
+    },
+    {
+      "room_id": 18,
+      "position": [0, 3],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bomb_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 19,
+      "position": [2, 1],
+      "theme": "desert"
+    },
+    {
+      "room_id": 20,
+      "position": [3, 6],
+      "theme": "desert"
+    },
+    {
+      "room_id": 21,
+      "position": [5, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 22,
+      "position": [7, 1],
+      "theme": "desert"
+    },
+    {
+      "room_id": 23,
+      "position": [3, 4],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "boomerang"
+        },
+        {
+          "item_id": 2,
+          "item": "heart_container"
+        }
+      ]
+    },
+    {
+      "room_id": 24,
+      "position": [4, 4],
+      "theme": "desert"
+    },
+    {
+      "room_id": 25,
+      "position": [4, 1],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "half_magic"
+        },
+        {
+          "item_id": 2,
+          "item": "heart_container"
+        }
+      ]
+    },
+    {
+      "room_id": 26,
+      "position": [0, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 27,
+      "position": [4, 5],
+      "theme": "desert"
+    },
+    {
+      "room_id": 28,
+      "position": [2, 3],
+      "theme": "desert"
+    },
+    {
+      "room_id": 29,
+      "position": [7, 2],
+      "theme": "desert"
+    },
+    {
+      "room_id": 30,
+      "position": [7, 4],
+      "theme": "desert"
+    },
+    {
+      "room_id": 31,
+      "position": [0, 5],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "arrow"
+        },
+        {
+          "item_id": 2,
+          "item": "piece_of_heart"
+        }
+      ]
+    },
+    {
+      "room_id": 32,
+      "position": [0, 7],
+      "theme": "desert"
+    },
+    {
+      "room_id": 33,
+      "position": [3, 5],
+      "theme": "desert"
+    },
+    {
+      "room_id": 34,
+      "position": [7, 0],
+      "theme": "desert"
+    },
+    {
+      "room_id": 35,
+      "position": [5, 2],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bomb_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 36,
+      "position": [6, 1],
+      "theme": "desert"
+    },
+    {
+      "room_id": 37,
+      "position": [2, 6],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "ten_arrows"
+        }
+      ]
+    },
+    {
+      "room_id": 38,
+      "position": [2, 5],
+      "theme": "desert",
+      "items": [
+        {
+          "item_id": 1,
+          "item": "heart_container"
+        }
+      ]
+    },
+    {
+      "room_id": 39,
+      "position": [1, 7],
+      "theme": "desert"
+    },
+    {
+      "room_id": 40,
+      "position": [7, 3],
+      "theme": "desert"
+    },
+    {
+      "room_id": 41,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "sword"
+        }
+      ]
+    },
+    {
+      "room_id": 42,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 45,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "pegasus_boots"
+        }
+      ]
+    },
+    {
+      "room_id": 48,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 49,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 2,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 3,
+          "item": "bug_catching_net"
+        },
+        {
+          "item_id": 4,
+          "item": "bottle"
+        },
+        {
+          "item_id": 5,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 6,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 7,
+          "item": "glove"
+        }
+      ]
+    },
+    {
+      "room_id": 50,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "cape"
+        }
+      ]
+    },
+    {
+      "room_id": 52,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bomb_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 53,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bottle"
+        }
+      ]
+    },
+    {
+      "room_id": 54,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "sword"
+        }
+      ]
+    },
+    {
+      "room_id": 55,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 57,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 2,
+          "item": "bottle"
+        },
+        {
+          "item_id": 3,
+          "item": "ocarina"
+        },
+        {
+          "item_id": 4,
+          "item": "lamp"
+        },
+        {
+          "item_id": 5,
+          "item": "piece_of_heart"
+        }
+      ]
+    },
+    {
+      "room_id": 58,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "fifty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 63,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "cane_of_somaria"
+        }
+      ]
+    },
+    {
+      "room_id": 64,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "ten_arrows"
+        }
+      ]
+    },
+    {
+      "room_id": 65,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "three_bombs"
+        }
+      ]
+    },
+    {
+      "room_id": 69,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "moon_pearl"
+        },
+        {
+          "item_id": 2,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 3,
+          "item": "bow"
+        },
+        {
+          "item_id": 4,
+          "item": "fire_rod"
+        },
+        {
+          "item_id": 5,
+          "item": "heart_container"
+        }
+      ]
+    },
+    {
+      "room_id": 71,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 74,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "piece_of_heart"
+        }
+      ]
+    },
+    {
+      "room_id": 78,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "arrow_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 79,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 2,
+          "item": "sword"
+        },
+        {
+          "item_id": 3,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 4,
+          "item": "hookshot"
+        },
+        {
+          "item_id": 5,
+          "item": "twenty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 81,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "arrow_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 86,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "ether"
+        }
+      ]
+    },
+    {
+      "room_id": 87,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "shield"
+        }
+      ]
+    },
+    {
+      "room_id": 89,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "mail"
+        },
+        {
+          "item_id": 2,
+          "item": "piece_of_heart"
+        }
+      ]
+    },
+    {
+      "room_id": 90,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 2,
+          "item": "ten_arrows"
+        },
+        {
+          "item_id": 3,
+          "item": "three_hundred_rupees"
+        },
+        {
+          "item_id": 4,
+          "item": "bottle"
+        }
+      ]
+    },
+    {
+      "room_id": 91,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "five_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 93,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "heart_container"
+        }
+      ]
+    },
+    {
+      "room_id": 95,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "piece_of_heart"
+        }
+      ]
+    },
+    {
+      "room_id": 97,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "one_rupee"
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 97,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": "heart_container"
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "small_key": {
+              "room_id": 97,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 5,
+          "item": {
+            "big_key": 97
+          }
+        },
+        {
+          "item_id": 6,
+          "item": "one_rupee"
+        },
+        {
+          "item_id": 7,
+          "item": "arrow_capacity_upgrade"
+        },
+        {
+          "item_id": 8,
+          "item": {
+            "small_key": {
+              "room_id": 97,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 9,
+          "item": "heart_container"
+        },
+        {
+          "item_id": 10,
+          "item": {
+            "map": 97
+          }
+        },
+        {
+          "item_id": 11,
+          "item": {
+            "small_key": {
+              "room_id": 97,
+              "door_id": 5
+            }
+          }
+        },
+        {
+          "item_id": 12,
+          "item": "cane_of_byrna"
+        }
+      ]
+    },
+    {
+      "room_id": 98,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "big_key": 98
+          }
+        },
+        {
+          "item_id": 2,
+          "item": "flippers"
+        },
+        {
+          "item_id": 3,
+          "item": "ten_arrows"
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "small_key": {
+              "room_id": 98,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 5,
+          "item": {
+            "compass": 98
+          }
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "map": 98
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "small_key": {
+              "room_id": 98,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 8,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 9,
+          "item": "crystal1"
+        }
+      ]
+    },
+    {
+      "room_id": 99,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "big_key": 99
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 99,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "map": 99
+          }
+        },
+        {
+          "item_id": 4,
+          "item": "hammer"
+        },
+        {
+          "item_id": 5,
+          "item": "mail"
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "small_key": {
+              "room_id": 99,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "small_key": {
+              "room_id": 99,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 8,
+          "item": {
+            "small_key": {
+              "room_id": 99,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 9,
+          "item": {
+            "compass": 99
+          }
+        },
+        {
+          "item_id": 10,
+          "item": "pendant_of_wisdom"
+        }
+      ]
+    },
+    {
+      "room_id": 100,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "big_key": 100
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 100,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "map": 100
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "compass": 100
+          }
+        },
+        {
+          "item_id": 5,
+          "item": "fifty_rupees"
+        },
+        {
+          "item_id": 6,
+          "item": "glove"
+        },
+        {
+          "item_id": 7,
+          "item": "pendant_of_courage"
+        }
+      ]
+    },
+    {
+      "room_id": 101,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "small_key": {
+              "room_id": 101,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 101,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 101,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "small_key": {
+              "room_id": 101,
+              "door_id": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "room_id": 103,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "three_bombs"
+        }
+      ]
+    },
+    {
+      "room_id": 105,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "three_hundred_rupees"
+        },
+        {
+          "item_id": 2,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 3,
+          "item": "fifty_rupees"
+        },
+        {
+          "item_id": 4,
+          "item": "three_bombs"
+        }
+      ]
+    },
+    {
+      "room_id": 106,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 2,
+          "item": "three_bombs"
+        }
+      ]
+    },
+    {
+      "room_id": 109,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bomb_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 110,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bomb_capacity_upgrade"
+        }
+      ]
+    },
+    {
+      "room_id": 116,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "fifty_rupees"
+        },
+        {
+          "item_id": 2,
+          "item": "sword"
+        }
+      ]
+    },
+    {
+      "room_id": 117,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "bombos"
+        },
+        {
+          "item_id": 2,
+          "item": "bow"
+        },
+        {
+          "item_id": 3,
+          "item": "five_rupees"
+        },
+        {
+          "item_id": 4,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 5,
+          "item": "twenty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 124,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "heart_container"
+        }
+      ]
+    },
+    {
+      "room_id": 125,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        }
+      ]
+    },
+    {
+      "room_id": 126,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "boomerang"
+        }
+      ]
+    },
+    {
+      "room_id": 133,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "small_key": {
+              "room_id": 133,
+              "door_id": 7
+            }
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 133,
+              "door_id": 11
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 133,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "big_key": 133
+          }
+        },
+        {
+          "item_id": 5,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "small_key": {
+              "room_id": 133,
+              "door_id": 9
+            }
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "compass": 133
+          }
+        },
+        {
+          "item_id": 8,
+          "item": {
+            "map": 133
+          }
+        },
+        {
+          "item_id": 9,
+          "item": {
+            "small_key": {
+              "room_id": 133,
+              "door_id": 6
+            }
+          }
+        },
+        {
+          "item_id": 10,
+          "item": "fifty_rupees"
+        },
+        {
+          "item_id": 11,
+          "item": "arrow_capacity_upgrade"
+        },
+        {
+          "item_id": 12,
+          "item": {
+            "small_key": {
+              "room_id": 133,
+              "door_id": 8
+            }
+          }
+        },
+        {
+          "item_id": 13,
+          "item": "magic_powder"
+        },
+        {
+          "item_id": 14,
+          "item": "bomb_capacity_upgrade"
+        },
+        {
+          "item_id": 15,
+          "item": "crystal4"
+        }
+      ]
+    },
+    {
+      "room_id": 134,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "small_key": {
+              "room_id": 134,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "big_key": 134
+          }
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 134,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "small_key": {
+              "room_id": 134,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 5,
+          "item": "heart_container"
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "compass": 134
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "small_key": {
+              "room_id": 134,
+              "door_id": 6
+            }
+          }
+        },
+        {
+          "item_id": 8,
+          "item": {
+            "small_key": {
+              "room_id": 134,
+              "door_id": 7
+            }
+          }
+        },
+        {
+          "item_id": 9,
+          "item": "three_hundred_rupees"
+        },
+        {
+          "item_id": 10,
+          "item": {
+            "map": 134
+          }
+        },
+        {
+          "item_id": 11,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 12,
+          "item": "three_bombs"
+        },
+        {
+          "item_id": 13,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 14,
+          "item": {
+            "small_key": {
+              "room_id": 134,
+              "door_id": 9
+            }
+          }
+        },
+        {
+          "item_id": 15,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 16,
+          "item": "crystal7"
+        }
+      ]
+    },
+    {
+      "room_id": 135,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "compass": 135
+          }
+        },
+        {
+          "item_id": 2,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 135,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "small_key": {
+              "room_id": 135,
+              "door_id": 6
+            }
+          }
+        },
+        {
+          "item_id": 5,
+          "item": {
+            "small_key": {
+              "room_id": 135,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 6,
+          "item": "three_hundred_rupees"
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "small_key": {
+              "room_id": 135,
+              "door_id": 5
+            }
+          }
+        },
+        {
+          "item_id": 8,
+          "item": {
+            "big_key": 135
+          }
+        },
+        {
+          "item_id": 9,
+          "item": {
+            "small_key": {
+              "room_id": 135,
+              "door_id": 7
+            }
+          }
+        },
+        {
+          "item_id": 10,
+          "item": {
+            "map": 135
+          }
+        },
+        {
+          "item_id": 11,
+          "item": "crystal2"
+        }
+      ]
+    },
+    {
+      "room_id": 136,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "big_key": 136
+          }
+        },
+        {
+          "item_id": 2,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 136,
+              "door_id": 7
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "compass": 136
+          }
+        },
+        {
+          "item_id": 5,
+          "item": {
+            "small_key": {
+              "room_id": 136,
+              "door_id": 6
+            }
+          }
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "small_key": {
+              "room_id": 136,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "map": 136
+          }
+        },
+        {
+          "item_id": 8,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 9,
+          "item": "quake"
+        },
+        {
+          "item_id": 10,
+          "item": "three_bombs"
+        },
+        {
+          "item_id": 11,
+          "item": "crystal3"
+        }
+      ]
+    },
+    {
+      "room_id": 137,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "small_key": {
+              "room_id": 137,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 137,
+              "door_id": 6
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 137,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": "heart_container"
+        },
+        {
+          "item_id": 5,
+          "item": "fifty_rupees"
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "compass": 137
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "small_key": {
+              "room_id": 137,
+              "door_id": 7
+            }
+          }
+        },
+        {
+          "item_id": 8,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 9,
+          "item": {
+            "big_key": 137
+          }
+        },
+        {
+          "item_id": 10,
+          "item": {
+            "small_key": {
+              "room_id": 137,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 11,
+          "item": {
+            "small_key": {
+              "room_id": 137,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 12,
+          "item": {
+            "map": 137
+          }
+        },
+        {
+          "item_id": 13,
+          "item": "crystal5"
+        }
+      ]
+    },
+    {
+      "room_id": 138,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "big_key": 138
+          }
+        },
+        {
+          "item_id": 2,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 138,
+              "door_id": 8
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "small_key": {
+              "room_id": 138,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 5,
+          "item": {
+            "small_key": {
+              "room_id": 138,
+              "door_id": 5
+            }
+          }
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "small_key": {
+              "room_id": 138,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "small_key": {
+              "room_id": 138,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 8,
+          "item": {
+            "compass": 138
+          }
+        },
+        {
+          "item_id": 9,
+          "item": {
+            "map": 138
+          }
+        },
+        {
+          "item_id": 10,
+          "item": "shovel"
+        },
+        {
+          "item_id": 11,
+          "item": {
+            "small_key": {
+              "room_id": 138,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 12,
+          "item": "pendant_of_power"
+        }
+      ]
+    },
+    {
+      "room_id": 139,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "big_key": 139
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 139,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": {
+            "small_key": {
+              "room_id": 139,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 4,
+          "item": {
+            "small_key": {
+              "room_id": 139,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 5,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 6,
+          "item": {
+            "small_key": {
+              "room_id": 139,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 7,
+          "item": {
+            "small_key": {
+              "room_id": 139,
+              "door_id": 11
+            }
+          }
+        },
+        {
+          "item_id": 8,
+          "item": "magic_mirror"
+        },
+        {
+          "item_id": 9,
+          "item": {
+            "small_key": {
+              "room_id": 139,
+              "door_id": 9
+            }
+          }
+        },
+        {
+          "item_id": 10,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 11,
+          "item": "one_hundred_rupees"
+        },
+        {
+          "item_id": 12,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 13,
+          "item": {
+            "compass": 139
+          }
+        },
+        {
+          "item_id": 14,
+          "item": {
+            "map": 139
+          }
+        },
+        {
+          "item_id": 15,
+          "item": "crystal6"
+        }
+      ]
+    },
+    {
+      "room_id": 140,
+      "items": [
+        {
+          "item_id": 1,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 6
+            }
+          }
+        },
+        {
+          "item_id": 30,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 1
+            }
+          }
+        },
+        {
+          "item_id": 2,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 2
+            }
+          }
+        },
+        {
+          "item_id": 3,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 4,
+          "item": "three_bombs"
+        },
+        {
+          "item_id": 5,
+          "item": {
+            "map": 140
+          }
+        },
+        {
+          "item_id": 6,
+          "item": "ten_arrows"
+        },
+        {
+          "item_id": 31,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 3
+            }
+          }
+        },
+        {
+          "item_id": 7,
+          "item": "three_bombs"
+        },
+        {
+          "item_id": 8,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 9,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 10,
+          "item": "heart_container"
+        },
+        {
+          "item_id": 11,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 12,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 13,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 4
+            }
+          }
+        },
+        {
+          "item_id": 14,
+          "item": "arrow_capacity_upgrade"
+        },
+        {
+          "item_id": 15,
+          "item": "three_bombs"
+        },
+        {
+          "item_id": 16,
+          "item": "fifty_rupees"
+        },
+        {
+          "item_id": 17,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 18,
+          "item": "arrow_capacity_upgrade"
+        },
+        {
+          "item_id": 19,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 7
+            }
+          }
+        },
+        {
+          "item_id": 20,
+          "item": "piece_of_heart"
+        },
+        {
+          "item_id": 21,
+          "item": "three_hundred_rupees"
+        },
+        {
+          "item_id": 22,
+          "item": "bomb_capacity_upgrade"
+        },
+        {
+          "item_id": 23,
+          "item": {
+            "big_key": 140
+          }
+        },
+        {
+          "item_id": 24,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 25,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 11
+            }
+          }
+        },
+        {
+          "item_id": 26,
+          "item": "shield"
+        },
+        {
+          "item_id": 27,
+          "item": {
+            "small_key": {
+              "room_id": 140,
+              "door_id": 13
+            }
+          }
+        },
+        {
+          "item_id": 28,
+          "item": {
+            "compass": 140
+          }
+        },
+        {
+          "item_id": 29,
+          "item": "three_bombs"
+        }
+      ]
+    },
+    {
+      "room_id": 142,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "mushroom"
+        }
+      ]
+    },
+    {
+      "room_id": 143,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "three_bombs"
+        }
+      ]
+    },
+    {
+      "room_id": 144,
+      "items": [
+        {
+          "item_id": 1,
+          "item": "twenty_rupees"
+        },
+        {
+          "item_id": 2,
+          "item": "ten_arrows"
+        }
+      ]
+    }
+  ],
+  "borders": [
+    {
+      "position": [0, 0],
+      "side": "east",
+      "variant": "dual-upper"
+    },
+    {
+      "position": [0, 0],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [1, 0],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [2, 0],
+      "side": "east",
+      "variant": "horizontal-water-land"
+    },
+    {
+      "position": [2, 0],
+      "side": "south",
+      "variant": "land-water-land"
+    },
+    {
+      "position": [3, 0],
+      "side": "east",
+      "variant": "horizontal-water-land-v2"
+    },
+    {
+      "position": [3, 0],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [5, 0],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [6, 0],
+      "side": "east",
+      "variant": "wide"
+    },
+    {
+      "position": [6, 0],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [7, 0],
+      "side": "south",
+      "variant": "wide"
+    },
+    {
+      "position": [1, 1],
+      "side": "east",
+      "variant": "small-1"
+    },
+    {
+      "position": [2, 1],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [2, 1],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [3, 1],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [3, 1],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [4, 1],
+      "side": "south",
+      "variant": "dual-small"
+    },
+    {
+      "position": [5, 1],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [6, 1],
+      "side": "south",
+      "variant": "vertical-water-land"
+    },
+    {
+      "position": [7, 1],
+      "side": "south",
+      "variant": "wide"
+    },
+    {
+      "position": [2, 2],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [2, 2],
+      "side": "south",
+      "variant": "wide"
+    },
+    {
+      "position": [4, 2],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [6, 2],
+      "side": "east",
+      "variant": "small-1"
+    },
+    {
+      "position": [7, 2],
+      "side": "south",
+      "variant": "vertical-water-land"
+    },
+    {
+      "position": [2, 3],
+      "side": "east",
+      "variant": "small-1"
+    },
+    {
+      "position": [2, 3],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [4, 3],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [4, 3],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [5, 3],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [6, 3],
+      "side": "east",
+      "variant": "horizontal-water-land-v3"
+    },
+    {
+      "position": [6, 3],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [7, 3],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [0, 4],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [1, 4],
+      "side": "east",
+      "variant": "small-1"
+    },
+    {
+      "position": [1, 4],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [2, 4],
+      "side": "south",
+      "variant": "wide"
+    },
+    {
+      "position": [3, 4],
+      "side": "east",
+      "variant": "split-house"
+    },
+    {
+      "position": [3, 4],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [4, 4],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [4, 4],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [6, 4],
+      "side": "east",
+      "variant": "small-1"
+    },
+    {
+      "position": [1, 5],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [2, 5],
+      "side": "east",
+      "variant": "wide"
+    },
+    {
+      "position": [2, 5],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [3, 5],
+      "side": "east",
+      "variant": "wide"
+    },
+    {
+      "position": [3, 5],
+      "side": "south",
+      "variant": "wide"
+    },
+    {
+      "position": [4, 5],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [6, 5],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [7, 5],
+      "side": "south",
+      "variant": "small-2"
+    },
+    {
+      "position": [0, 6],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [1, 6],
+      "side": "east",
+      "variant": "light-and-mirror"
+    },
+    {
+      "position": [1, 6],
+      "side": "south",
+      "variant": "wide"
+    },
+    {
+      "position": [2, 6],
+      "side": "east",
+      "variant": "small-2"
+    },
+    {
+      "position": [2, 6],
+      "side": "south",
+      "variant": "small-1"
+    },
+    {
+      "position": [6, 6],
+      "side": "east",
+      "variant": "small-1"
+    },
+    {
+      "position": [7, 6],
+      "side": "south",
+      "variant": "dual-small"
+    },
+    {
+      "position": [0, 7],
+      "side": "east",
+      "variant": "wide"
+    }
+  ],
+  "progression": [
+    [
+      {
+        "room_id": 79,
+        "item_id": 2
+      }
+    ],
+    [
+      {
+        "room_id": 49,
+        "item_id": 7
+      },
+      {
+        "room_id": 100,
+        "item_id": 6
+      },
+      {
+        "room_id": 69,
+        "item_id": 1
+      }
+    ],
+    [
+      {
+        "room_id": 7,
+        "item_id": 1
+      }
+    ],
+    [
+      {
+        "room_id": 99,
+        "item_id": 4
+      },
+      {
+        "room_id": 79,
+        "item_id": 4
+      },
+      {
+        "room_id": 86,
+        "item_id": 1
+      }
+    ],
+    [
+      {
+        "room_id": 69,
+        "item_id": 4
+      },
+      {
+        "room_id": 136,
+        "item_id": 9
+      },
+      {
+        "room_id": 138,
+        "item_id": 10
+      },
+      {
+        "room_id": 63,
+        "item_id": 1
+      },
+      {
+        "room_id": 50,
+        "item_id": 1
+      }
+    ],
+    [
+      {
+        "room_id": 41,
+        "item_id": 1
+      },
+      {
+        "room_id": 69,
+        "item_id": 3
+      },
+      {
+        "room_id": 6,
+        "item_id": 1
+      },
+      {
+        "room_id": 57,
+        "item_id": 4
+      },
+      {
+        "room_id": 139,
+        "item_id": 8
+      },
+      {
+        "room_id": 98,
+        "item_id": 2
+      },
+      {
+        "room_id": 49,
+        "item_id": 4
+      },
+      {
+        "room_id": 90,
+        "item_id": 4
+      },
+      {
+        "room_id": 25,
+        "item_id": 1
+      }
+    ],
+    [
+      {
+        "room_id": 116,
+        "item_id": 2
+      },
+      {
+        "room_id": 117,
+        "item_id": 2
+      },
+      {
+        "room_id": 98,
+        "item_id": 9
+      },
+      {
+        "room_id": 135,
+        "item_id": 11
+      },
+      {
+        "room_id": 136,
+        "item_id": 11
+      },
+      {
+        "room_id": 133,
+        "item_id": 15
+      },
+      {
+        "room_id": 137,
+        "item_id": 13
+      },
+      {
+        "room_id": 139,
+        "item_id": 15
+      },
+      {
+        "room_id": 134,
+        "item_id": 16
+      }
+    ]
+  ]
+}

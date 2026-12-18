@@ -5,7 +5,11 @@ const fs = require('fs')
 function getAPath(directory=[], filename="") {
   let dirpath = ""
   if (typeof directory === "string") {
-    return path.join(directory, filename)
+    if (filename) {
+      return path.join(directory, filename)
+    } else {
+      return directory
+    }
   }
 
   if (
@@ -21,7 +25,10 @@ function getAPath(directory=[], filename="") {
   ) {
     dirpath = path.join(...directory)
   } else {
-    dirpath = path.join(process.cwd(),...directory)
+    dirpath = path.join(
+      process.cwd(),
+      ...directory
+    )
   }
 
   return path.join(dirpath,filename)
@@ -39,6 +46,12 @@ async function getAURL(url, format=null) {
       let yStr = await req.text()
       let yData = yaml.load(yStr)
       return yData
+    } else if (format == "binary") {
+      let bin = await req.arrayBuffer()
+      if (Object.getPrototypeOf(bin)?.constructor?.name == "ArrayBuffer") {
+        bin = Buffer.from(bin)
+      }
+      return bin
     } else {
       let txt = await req.text()
       return txt
@@ -58,6 +71,7 @@ function getAFile(directory=[], filename="", format="") {
   if (fs.existsSync(filepath)) {
     let basefilename = filepath.split("/").at(-1)
     let filext = format ?? basefilename.split(".").at(-1)
+    let isText = false
     if (
       (
         filepath.endsWith(".json") ||
@@ -70,9 +84,22 @@ function getAFile(directory=[], filename="", format="") {
           .replace(".json","")
           .replace(".js","")
       )
+    } else if (format == "binary") {
+      let bin = null
+      try {
+        bin = fs.readFileSync(filepath)
+        if (Object.getPrototypeOf(bin)?.constructor?.name == "ArrayBuffer") {
+          bin = Buffer.from(bin)
+        }
+      } catch (error) {
+        console.log(error)
+      }
+      return bin
     } else {
       return fs.readFileSync(filepath, { encoding: "utf-8" })
     }
+  } else {
+    // console.log(`${filepath} not found!`)
   }
 
   return false

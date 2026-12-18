@@ -28,6 +28,14 @@ const fs = require('fs/promises')
 
 const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
+/**
+ * Global Commands:                100
+ * Options per Sub/Command:         25
+ * Choices in an option:            25
+ * SubCommands/Groups:              25
+ * Characters in a string option: 6000
+ */
+
 let helpDoc = {}
 let statuses = {
   current:  [],

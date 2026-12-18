@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Set up env vars
-require('@dotenvx/dotenvx').config()
+// require('@dotenvx/dotenvx').config()
 
 let DO_FLUXER   = true
 let DO_DISCORD  = true
@@ -17,7 +17,7 @@ const { WebSocketManager } = require('@discordjs/ws')
 const { GatewayIntentBits, IntentsBitField, Partials, GatewayDispatchEvents } = require('discord.js')
 // Get RookClient
 const { RookClient } = require('./classes/objects/rclient.class')
-const { RookFClient } = require('./classes/objects/rfclient.class')
+// const { RookFClient } = require('./classes/objects/rfclient.class')
 const { RookSClient } = require('./classes/objects/rsclient.class')
 // Event Handler
 const eventHandler = require('./handlers/eventHandler')
@@ -212,6 +212,10 @@ if (DO_FLUXER) {
 
 if (DO_DISCORD || process.env.GITHUB_WORKFLOW) {
   (async () => {
+    process.loadEnvFile("./env/envs/.env.dev")
+    process.loadEnvFile("./env/db/.env.mongodb")
+    process.loadEnvFile("./env/devs/.env.token.gitrook")
+    process.loadEnvFile("./env/devs/.env.client.gitrook")
     const DISCORD_TOKEN = process.env.TOKEN
 
     if (DISCORD_TOKEN) {

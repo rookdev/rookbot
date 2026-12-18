@@ -10,6 +10,7 @@ crun.json
 __pycache__
 ## Resources
 resources/user/*
+src/utils/rando/sprite-viewer*/resources/user/*
 
 # MongoDB scratch files
 src/mongodb/output/*

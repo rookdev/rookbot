@@ -104,7 +104,7 @@ if (bin.includes("WinGet") || uname.stdout.trim().includes("MINGW")) {
   bin = "dotenvx"
 }
 
-let envs = "" // Bucket for env vars to pass to dotenvx
+let envs = [] // Bucket for env vars to pass to dotenvx
 let args = [] // Bucket for CLI arguments to pass to run.js
 
 let haveCUser   = options.cu      // Bundled Client & User
@@ -123,30 +123,30 @@ let profile = ""
 
 if (!process.env.GITHUB_WORKFLOW) {
   // MongoDB if not gitrook
-  envs += `-f ./env/db/.env.mongodb `
+  envs.push(`./env/db/.env.mongodb`)
 }
 
 // CUser
 if (haveCUser && !haveUser && !haveClient) {
   // Set User Token & Client ID
-  envs += `-f ./env/devs/.env.token.${options.cu} `
-  envs += `-f ./env/devs/.env.client.${options.cu} `
+  envs.push(`./env/devs/.env.token.${options.cu}`)
+  envs.push(`./env/devs/.env.client.${options.cu}`)
   user = options.cu
   client = options.cu
 } else {
   // Set User Token
   if (haveUser && !haveServer) {
-    envs += `-f ./env/devs/.env.token.${options.user} `
+    envs.push(`./env/devs/.env.token.${options.user}`)
     user = options.user
   }
   // Set Server Token
   if (!haveUser && haveServer) {
-    envs += `-f ./env/servers/.env.token.${options.server} `
+    envs.push(`./env/servers/.env.token.${options.server}`)
     server = options.server
   }
   // Set Client ID
   if (haveClient) {
-    envs += `-f ./env/devs/.env.client.${options.client} `
+    envs.push(`./env/devs/.env.client.${options.client}`)
     client = options.client
   }
 }
@@ -154,7 +154,12 @@ if (haveCUser && !haveUser && !haveClient) {
 // Dev | Prod
 if (options.environment) {
   env = options.environment.startsWith("prod") ? "prod" : "dev"
-  envs += `-f ./env/envs/.env.${env} `
+  envs.push(`./env/envs/.env.${env}`)
+}
+
+// Load Envs
+for (let envFile of envs) {
+  process.loadEnvFile(envFile)
 }
 
 // Profile to load
@@ -207,10 +212,10 @@ ver.push("ver")
 
 // Use dotenvx with env vars to use node to run run.js with CLI args
 let command = []
-command.push(bin.trim())
-command.push("run")
-command.push(envs.trim())
-command.push("--")
+// command.push(bin.trim())
+// command.push("run")
+// command.push(envs.trim())
+// command.push("--")
 command.push("node ./run.js")
 command.push(args.join(" "))
 

@@ -876,6 +876,10 @@
           "description": "Starts a Super Metroid Map Randomizer Game with all necessary details (⚙️)"
         },
         {
+          "name": "z3mr",
+          "description": "Starts an A Link to the Past Map Randomizer Game with all necessary details (⚙️)"
+        },
+        {
           "name": "mxfr",
           "description": "Starts a Metroid X-Fusion Item Randomizer Game with all necessary details (⚙️)"
         },

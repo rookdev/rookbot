@@ -15,6 +15,7 @@ class RookMessage {
     this.channelName  = globalFuncs.setValue(mprops.channelName, "bot-console")
     this.content      = globalFuncs.setValue(mprops.content, "")
     this.pages        = globalFuncs.setValue(mprops.pages, [])
+    this.files        = globalFuncs.setValue(mprops.files, [])
     this.ephemeral    = globalFuncs.setValue(mprops.ephemeral, false)
 
     this.name = "Message"
@@ -499,6 +500,11 @@ class RookMessage {
       }
     }
 
+    // If we've got files
+    if (!globalFuncs.empty(this.files)) {
+      this_package.files = this.files
+    }
+
     // If it's gonna be Ephemeral, set it
     if (this.ephemeral) {
       this_package.flags = MessageFlags.Ephemeral
@@ -550,6 +556,9 @@ class RookMessage {
           new_package = {
             content: "** **",
             embeds: [ new_embed ]
+          }
+          if (!globalFuncs.empty(this.files)) {
+            new_package.files = this.files
           }
           console.log(
             {

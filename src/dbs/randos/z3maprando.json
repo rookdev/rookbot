@@ -1,0 +1,99 @@
+{
+  "madlibs": [ "z3" ],
+  "rando": {
+    "player": {
+      "name": "A Link to the Past Map Randomizer",
+      "avatar": "https://cdn.discordapp.com/icons/1367568312246075494/0da3f6e8fbefe8ff1c4e4768945ae383.webp?size=1024"
+    },
+    "scripts": [],
+    "permalink": [
+      "https://z3.maprando.com/seed/<hash>"
+    ],
+    "fields": {
+      "sources": {
+        "data": {
+          "url": "http://z3.maprando.com/api/seed/<hash>",
+          "check": "metadata"
+        }
+      },
+      "items": [
+        [
+          {
+            "name": "game_version",
+            "value": ["data","metadata","generator_version"]
+          },
+          {
+            "name": "map_layout",
+            "value": ["data","settings","map_layout"]
+          },
+          {
+            "name": "keys",
+            "value": ["data","settings","keys"]
+          }
+        ],
+        [
+          {
+            "name": "randomize_loose_keys",
+            "value": ["data","settings","randomize_loose_keys"]
+          },
+          {
+            "name": "cross_room_dash",
+            "value": ["data","settings","cross_room_dash"]
+          },
+          {
+            "name": "Fortune Cost",
+            "value": ["data","settings","fortune_teller","base_price"]
+          }
+        ],
+        [
+          {
+            "name": "Fortune Item Name",
+            "value": ["data","settings","fortune_teller","hint_item_name"]
+          },
+          {
+            "name": "Fortune Location Detail",
+            "value": ["data","settings","fortune_teller","hint_location"]
+          },
+          {
+            "name": "Fortune Marks Map",
+            "value": ["data","settings","fortune_teller","mark_map"]
+          }
+        ],
+        [
+          {
+            "name": "resource_hearts",
+            "value": "???"
+          },
+          {
+            "name": "resource_bombs",
+            "value": "???"
+          },
+          {
+            "name": "resource_arrows",
+            "value": "???"
+          }
+        ],
+        [
+          {
+            "name": "tower/ganon",
+            "value": "???"
+          },
+          {
+            "name": "super_bomb_crystals",
+            "value": ["data","settings","endgame","super_bomb_crystals"]
+          },
+          {
+            "name": "goal",
+            "value": "???"
+          }
+        ],
+        [
+          {
+            "name": "hash_id",
+            "value": "???"
+          }
+        ]
+      ]
+    }
+  }
+}

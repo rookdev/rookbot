@@ -220,6 +220,10 @@ module.exports = async (hashID, gameID="z3r", permalinkURL="") => {
     )
   }
 
+  if (gameID == "z3maprando") {
+    console.log(rData["rando"]["fields"])
+  }
+
   for (let itemRow of rData["rando"]["fields"]["items"]) {
     let fieldRow = []
     for (let itemCell of itemRow) {
@@ -319,6 +323,100 @@ module.exports = async (hashID, gameID="z3r", permalinkURL="") => {
               itemValue = hyperlink(
                             inlineCode(hashID),
                             `${domain}/seed/${hashID}/data/visualizer/index.html`
+                          )
+              break
+          }
+        } else if (["z3maprando"].includes(gameID)) {
+          let nums = [
+            "Zero",
+            "One",
+            "Two",
+            "Three",
+            "Four",
+            "Five",
+            "Six",
+            "Seven"
+          ]
+          if (sources?.data?.settings.ganons_tower_crystals) {
+            let tower = sources.data.settings.ganons_tower_crystals
+            // messages.push(`${gameID} Tower: ${tower}`)
+            if (typeof tower == "string") {
+              tower = nums.indexOf(
+                tower.replace(
+                  "crystals",
+                  ""
+                ).ucfirst()
+              )
+            }
+          }
+          if (sources?.data?.settings.ganon_crystals) {
+            let ganon = sources.data.settings.ganon_crystals
+            // messages.push(`${gameID} Ganon: ${ganon}`)
+            if (typeof ganon == "string") {
+              ganon = nums.indexOf(
+                ganon.replace(
+                  "crystals",
+                  ""
+                ).ucfirst()
+              )
+            }
+          }
+          let goal = sources["settings"]?.goal
+          goal = "defeatganon"
+          if (goal) {
+            switch(goal) {
+              case "defeatganon":
+                goal = "🐗Defeat Ganon"
+                break
+              case "fastganon":
+                goal = "🐗Fast Ganon"
+                break
+              case "defeatboth":
+                goal = "🐗Defeat Ganon &" + "\n" + "🧠Mother Brain"
+                break
+              case "defeatmb":
+                goal = "🧠Defeat Mother Brain"
+                break
+              case "fastganondefeatmotherbrain":
+                goal = "🐗Fast Ganon &" + "\n" + "🧠Defeat Mother Brain"
+                break
+              case "alldungeonsdefeatmotherbrain":
+                goal = "⚀⚂⚄⚁⚀⚀All Dungeons &" + "\n" + "🧠Defeat Mother Brain"
+                break
+            }
+          }
+
+          let domain = "https://z3.maprando.com"
+          switch(itemCell["name"]) {
+            // Fortune Teller Cost: 🪙
+            case "resource_hearts":
+              itemValue = ""
+              itemValue += sources.data.settings.starting_state.resources.heart_capacity + '/' + sources.data.settings.starting_state.resources.heart_capacity
+              break
+            case "resource_bombs":
+              itemValue = ""
+              itemValue += sources.data.settings.starting_state.resources.bombs + '/' + sources.data.settings.starting_state.resources.bomb_capacity
+              break
+            case "resource_arrows":
+              itemValue = ""
+              itemValue += sources.data.settings.starting_state.resources.arrows + '/' + sources.data.settings.starting_state.resources.arrow_capacity
+              break
+            case "tower/ganon":
+              itemValue = (
+                sources?.data?.settings?.endgame?.ganons_tower_crystals &&
+                sources.data.settings.endgame.ganons_tower_crystals &&
+                sources.data.settings.endgame.ganons_tower_crystals > -1
+              ) ?
+              `${sources.data.settings.endgame.ganons_tower_crystals} Crystals/${sources?.data?.settings.endgame.ganon_crystals} Crystals` :
+              ""
+              break
+            case "goal":
+              itemValue = goal
+              break
+            case "hash_id":
+              itemValue = hyperlink(
+                            inlineCode(hashID),
+                            `${domain}/seed/${hashID}`
                           )
               break
           }

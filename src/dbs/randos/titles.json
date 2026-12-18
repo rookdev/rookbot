@@ -46,5 +46,13 @@
   "compiled_maps":            "🗺️Compiled Maps",
   "visualizer":               "👀Visualizer",
 
+  "keys":                   "🗝️Keys",
+  "randomize_loose_keys":   "🗝️Randomize Loose Keys?",
+  "cross_room_dash":        "👢Cross Room Dash?",
+  "resource_hearts":        "❤️Hearts",
+  "resource_bombs":         "💣Bombs",
+  "resource_arrows":        "🏹Arrows",
+  "super_bomb_crystals":    "🟠Super Bomb Crytals",
+
   "rando_version":            "📝Randomizer Version"
 }

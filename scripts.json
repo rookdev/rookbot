@@ -27,6 +27,9 @@
       "⏰Outdated",
       "♖Main"
     ],
+    "sprite-viewer": [
+      "Sprite Viewer"
+    ],
     "update": [
       "✏️node ./src/res/ci/common/run-update.js",
       "📊Version",

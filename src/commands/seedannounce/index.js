@@ -84,14 +84,15 @@ module.exports = class SeedAnnounceIndexCommand extends RookCommand {
           description: 'The Game of the seed to play',
           type: ApplicationCommandOptionType.String,
           choices: [
-            { name: "Metroid X-Fusion Item Randomizer", value: "m4xfr" },
-            { name: "A Link to the Past Randomizer",    value: "z3r" },
+            { name: "Metroid X-Fusion Item Randomizer",   value: "m4xfr" },
+            { name: "A Link to the Past Randomizer",      value: "z3r" },
+            { name: "A Link to the Past Map Randomizer",  value: "z3maprando" },
             { name: "Super Metroid and A Link to the Past Crossover Randomizer", value: "z3m3" },
-            { name: "Super Metroid Item Randomizer",    value: "sm-total" },
-            { name: "Super Metroid Map Randomizer",     value: "m3maprando" },
-            { name: "Super Metroid VARIA Randomizer",   value: "varia" },
-            { name: "Quad Randomizer",                  value: "z1m1z3m3" },
-            { name: "Archipelago",                      value: "ap" }
+            { name: "Super Metroid Item Randomizer",      value: "sm-total" },
+            { name: "Super Metroid Map Randomizer",       value: "m3maprando" },
+            { name: "Super Metroid VARIA Randomizer",     value: "varia" },
+            { name: "Quad Randomizer",                    value: "z1m1z3m3" },
+            { name: "Archipelago",                        value: "ap" }
           ]
         },
         {
@@ -121,6 +122,11 @@ module.exports = class SeedAnnounceIndexCommand extends RookCommand {
           name:         "smmr",
           description:  "Starts a Super Metroid Map Randomizer Game with all necessary details",
           options:      { "game-id": "m3maprando" }
+        },
+        {
+          name:         "z3mr",
+          description:  "Starts an A Link to the Past Map Randomizer Game with all necessary details",
+          options:      { "game-id": "z3maprando" }
         },
         {
           name:         "mxfr",
@@ -166,6 +172,10 @@ module.exports = class SeedAnnounceIndexCommand extends RookCommand {
         { "seed-url": "https://maprando.com/seed/gJXBCRqYw", "prep-time": 60 },
         { "seed-url": "https://maprando.com/seed/gJXBCRqYw", "scheduled-time": "3155760000" },
         { "seed-url": "https://maprando.com/seed/gJXBCRqYw", "group-id": "1983" },
+        { "seed-url": "https://z3.maprando.com/seed/9Zwq6sz5L", "ping-multiplayer-role": true },
+        { "seed-url": "https://z3.maprando.com/seed/9Zwq6sz5L", "prep-time": 60 },
+        { "seed-url": "https://z3.maprando.com/seed/9Zwq6sz5L", "scheduled-time": "3155760000" },
+        { "seed-url": "https://z3.maprando.com/seed/9Zwq6sz5L", "group-id": "1983" },
         { "seed-url": "https://variabeta.pythonanywhere.com/customizer/50098285-a918-4a2f-96bc-8e97c47ea410", "ping-multiplayer-role": true },
         { "seed-url": "https://variabeta.pythonanywhere.com/customizer/50098285-a918-4a2f-96bc-8e97c47ea410", "prep-time": 60 },
         { "seed-url": "https://variabeta.pythonanywhere.com/customizer/50098285-a918-4a2f-96bc-8e97c47ea410", "scheduled-time": "3155760000" },

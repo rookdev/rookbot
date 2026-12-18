@@ -35,6 +35,10 @@ module.exports = class SeedMetaCommand extends RookCommand {
               value:  "z3r"
             },
             {
+              name:   "A Link to the Past Map Randomizer",
+              value:  "z3maprando"
+            },
+            {
               name:   "Super Metroid + A Link to the Past Combination Randomizer",
               value:  "z3m3"
             },
@@ -63,6 +67,7 @@ module.exports = class SeedMetaCommand extends RookCommand {
         // { "game-id": "z1m1z3m3",    "hash-id": "MOaOZII0QzS80DG9VTluXw" },
         { "game-id": "z1m1z3m3",    "hash-id": "taMbuylcr1ufQm6K" },
         { "game-id": "m3maprando",  "hash-id": "wPvtmGMpc" },
+        { "game-id": "z3maprando",  "hash-id": "9Zwq6sz5L" },
         { "game-id": "sm-total",    "hash-id": "_TbXSywzRgKAMpFAoaiNLQ" },
         { "game-id": "m4xfr",       "hash-id": "VkFSSUEgSUNFIEZSQU5LRVJaIEJSRUFDSA/" },
 
@@ -71,6 +76,7 @@ module.exports = class SeedMetaCommand extends RookCommand {
         { "hash-id": "https://quad.beta.samus.link/seed/MOaOZII0QzS80DG9VTluXw" },
         { "hash-id": "https://quad.samus.link/seed/taMbuylcr1ufQm6K" },
         { "hash-id": "https://maprando.com/seed/wPvtmGMpc" },
+        { "hash-id": "https://z3.maprando.com/seed/9Zwq6sz5L" },
         { "hash-id": "https://sm.samus.link/seed/_TbXSywzRgKAMpFAoaiNLQ" },
         { "hash-id": "https://mxfrando.com/seed/VkFSSUEgSUNFIEZSQU5LRVJaIEJSRUFDSA//" }
       ]
@@ -111,7 +117,7 @@ module.exports = class SeedMetaCommand extends RookCommand {
       [gameID, hashID, permalinkURL] = await autodetectRando(hashID)
     }
 
-    let fields = await getSeedFields(hashID, gameID, permalinkURL) 
+    let fields = await getSeedFields(hashID, gameID, permalinkURL)
 
     if (!gameID) {
       this.error = true
@@ -134,36 +140,20 @@ module.exports = class SeedMetaCommand extends RookCommand {
       }
     }
 
-    // Z3R
-    if (gameID == "z3r") {
-      this.props.image = {
-        image: `http://alttp.mymm1.com/code/${hashID}.png`
-      }
-    } else if (gameID == "m3maprando") {
-      // M3 Map Rando
-      this.props.image = {
-        image: ""
-      }
-    } else if (gameID == "z3m3") {
-      // Z3M3
-      this.props.image = {
-        image: ""
-      }
-    } else if (gameID == "sm-total") {
-      // SM
-      this.props.image = {
-        image: ""
-      }
+    switch(gameID) {
+      case "z3r":
+        this.props.image = { image: `http://alttp.mymm1.com/code/${hashID}.png` }
+        break
+      default:
+        this.props.image = { image: "" }
     }
 
     if (fields.length > 0) {
       if (fields[0].length > 0) {
         if (fields[0][0].name == "Error") {
           this.error = true
-          this.props.description = fields[0].value
-        } else {
-          this.props.fields = fields
         }
+        this.props.fields = fields
       }
     }
 
