@@ -155,7 +155,6 @@ module.exports = class SpriteFileEvent extends FileReaderEvent {
             basename.pop()
             basename = basename.join(".")
             basenames.push(basename)
-            let filedata = await fileFuncs.getAFile(filename, null, "binary")
             let attachment = await new AttachmentBuilder(
               filepath,
               {

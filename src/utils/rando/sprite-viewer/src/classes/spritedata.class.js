@@ -265,9 +265,9 @@ class SpriteData {
       destination[`setUint${wide?16:8}`](offset,str.charCodeAt(i),true)
       offset += (wide ? 2 : 1)
     }
-    console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
-    console.log(`  "${str}"`)
-    console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
+    // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
+    // console.log(`  "${str}"`)
+    // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
 
     return offset
   }
@@ -278,15 +278,15 @@ class SpriteData {
       let LE = le
       destination[`setUint${dataType}`](offset, data, LE)
       offset += dataType / 8
-      console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
+      // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
       if ((data.length < 18) || true) {
         if (parseInt(data)) {
-          console.log(`  ` + (await this.showEquivs(data, null, le)))
+          // console.log(`  ` + (await this.showEquivs(data, null, le)))
         } else {
-          console.log(`  ` + data)
+          // console.log(`  ` + data)
         }
       }
-      console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
+      // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
     }
 
     return offset
@@ -297,16 +297,16 @@ class SpriteData {
       let i = 0
       for (let [pieceLabel, piece] of Object.entries(data)) {
         offset += piece.length
-        console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label} (${pieceLabel}) [${i++}]]`)
+        // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label} (${pieceLabel}) [${i++}]]`)
         destination.set(piece, oldPtr)
-        console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
+        // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
         oldPtr = offset
       }
     } else {
       offset += data.length
-      console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
+      // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
       destination.set(data, oldPtr)
-      console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
+      // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
     }
 
     return offset
@@ -543,13 +543,13 @@ class SpriteData {
       frameOpts.direction = Object.keys(this.animationsData[frameOpts.animationID])[0]
     }
 
-    console.log(`   ${Object.getPrototypeOf(this)?.constructor?.name} Render Frame: ${frameOpts?.animationID}:${frameOpts?.direction}:${frameOpts?.frameID}, [${frameOpts?.palette}]`)
+    // console.log(`   ${Object.getPrototypeOf(this)?.constructor?.name} Render Frame: ${frameOpts?.animationID}:${frameOpts?.direction}:${frameOpts?.frameID}, [${frameOpts?.palette}]`)
 
     let tiles = this.animationsData[frameOpts?.animationID][frameOpts?.direction][frameOpts?.frameID].tiles
 
     let frameCanvas = makeCanvas(16,22)
 
-    for (let tile of tiles) {
+    for (let tile of tiles.toReversed()) {
       let tileCanvas = await this.renderImage({imageID: tile.image})
       if (tileCanvas) {
         frameCanvas
@@ -620,7 +620,7 @@ class SpriteData {
       imgOpts.palette = null
     }
 
-    console.log(`   ${Object.getPrototypeOf(this)?.constructor?.name} Render Image: ${imgOpts?.imageID}, [${imgOpts?.palette}]`)
+    // console.log(`   ${Object.getPrototypeOf(this)?.constructor?.name} Render Image: ${imgOpts?.imageID}, [${imgOpts?.palette}]`)
 
     const imageSpecs = this.layoutData.images[imgOpts?.imageID]
 

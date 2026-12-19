@@ -201,9 +201,9 @@ async function main(
       const archive = new ZipArchive("zip", { zlib: { level: 9 } })
       archive.pipe(output)
       archive.directory(path.join(BINARIES_PATH),false)
-      archive.finalize()
+      await archive.finalize()
 
-      // produced.push(ZIP_PATH)
+      produced.push(`${loader.sprite.file_slug}-binaries.zip`)
     }
 
     let printSprite = {}
@@ -248,16 +248,18 @@ if (require.main === module) {
 
     console.log(`>Main`)
 
+    let producedFilenames = []
+
     let test = "link.png"
     // test = "swatchy.zspr"
     // test = "output\\binaries\\fourswordslink.zspr"
-    // test = "fourswordslink.zspr"
-    test = "samus.png"
+    test = "fourswordslink.zspr"
+    // test = "samus.png"
     // test = "megamanx.png"
 
     // Link (PNG)
     if (test == "link.png") {
-      await main(
+      producedFilenames = await main(
         "zelda3\\link\\sheets\\link.png",
         {
           "sprite.name":        "Link",
@@ -277,14 +279,14 @@ if (require.main === module) {
       if (test == "fourswordslink.zspr") {
         testfile = "fourswordslink.3.zspr"
       }
-      await main(
+      producedFilenames = await main(
         `zelda3\\link\\sheets\\${testfile}`,
         null,
         "discord"
       )
     }
     if (test.contains("binaries") && test.contains("fourswords")) {
-      await main(
+      producedFilenames = await main(
         `zelda3\\link\\sheets\\${test}`,
         null,
         "discord"
@@ -293,7 +295,7 @@ if (require.main === module) {
 
     // Samus
     if (test == "samus.png") {
-      await main(
+      producedFilenames = await main(
         "metroid3\\samus\\sheets\\samus.png",
         // {
         //   "sprite.name":        "Samus",
@@ -307,7 +309,7 @@ if (require.main === module) {
 
     // Megaman X
     if (test == "megamanx.png") {
-      await main(
+      producedFilenames = await main(
         "metroid3\\samus\\sheets\\megamanx.1.png",
         // {
         //   "sprite.name":        "Mega Man X",
@@ -318,6 +320,8 @@ if (require.main === module) {
         "discord"
       )
     }
+
+    console.log(producedFilenames)
   })();
 }
 
