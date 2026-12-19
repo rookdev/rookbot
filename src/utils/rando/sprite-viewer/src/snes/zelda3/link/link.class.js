@@ -25,13 +25,17 @@ class Z3Link extends Zelda3 {
     this.wrapUp()
   }
 
-  async exportAsZSPR() {
+  async getBinaryPixels() {
     // Sprite Data
-    let pixels  = this.pixels
-    let blocks  = await this.unflattenBlocks(pixels)
-    let sprData = await this.blocksToSpr(blocks)
-    pixels = Buffer.from(sprData)
-    
+    let sprPixels = this.pixels
+    // console.log(sprPixels)
+    let sprBlocks = await this.unflattenBlocks(sprPixels)
+    let sprData = await this.blocksToSpr(sprBlocks)
+    sprPixels = Buffer.from(sprData)
+
+    return sprPixels
+  }
+  async getBinaryPalettes() {
     // Palette Data
     let palettes = []
     for (let [paletteID, palette] of Object.entries(this.palettes)) {
@@ -46,8 +50,19 @@ class Z3Link extends Zelda3 {
     }
     palettes = Buffer.from(bgrs)
 
-    let pixelMsg    = `Pixels:   ${pixels.length} [${0x7000}]    ` + ((pixels.length == 0x7000) ? "Y" : "N")
-    let paletteMsg  = `Palettes:   ${(palettes.length+"").padStart(3)} [${0x78}, ${0x7C}] ` + (((palettes.length == 0x78) || (palettes.length == 0x7C)) ? "Y" : "N")
+    return palettes
+  }
+
+  async exportAsZSPR() {
+    let checksum = null
+    let complement = null
+    let offset = 0
+
+    let sprPixels = await this.getBinaryPixels()
+    let sprPalettes = await this.getBinaryPalettes()
+
+    let pixelMsg    = `Pixels:   ${sprPixels.length} [${0x7000}]    ` + ((sprPixels.length == 0x7000) ? "Y" : "N")
+    let paletteMsg  = `Palettes:   ${(sprPalettes.length+"").padStart(3)} [${0x78}, ${0x7C}] ` + (((sprPalettes.length == 0x78) || (sprPalettes.length == 0x7C)) ? "Y" : "N")
     // console.log(pixelMsg)
     // console.log(paletteMsg)
 
@@ -60,93 +75,95 @@ class Z3Link extends Zelda3 {
       // console.log(`${(metaKey+':').padEnd(20)}${this.metadata[metaKey]}`)
     }
 
-    const pixelLocation = 29 + metaLength
-    const paletteLocation = pixelLocation + pixels.length
+    // Header:                4
+    // Version:               1
+    // Checksum:              4
+    // Sprite Data Location:  4
+    // Sprite Data Length:    2
+    // Palette Data Location: 4
+    // Palette Data Length:   2
+    // Sprite Type ID:        2
+    // RESERVED:              6
+    const headerLength    = 29
+    const pixelLocation   = headerLength + metaLength
+    const paletteLocation = pixelLocation + sprPixels.length
+    const projectedEnd    = paletteLocation + sprPalettes.length
 
-    let binData = Buffer.alloc(29)
-    let ptr     = 0
-
-    const writeZBytes = function (label, data, dataType) {
-      let oldPtr = ptr + 0
-
-      if (dataType) {
-        if (dataType == "ascii") {
-          binData.write(data, ptr, "ascii")
-          ptr += data.length
-        } else {
-          let funcCall = `writeUInt${dataType}`
-          if (parseInt(dataType) > 8) {
-            funcCall += "LE"
-          }
-          binData[funcCall](data, ptr)
-          ptr += parseInt(dataType) / 8
-        }
-      } else {
-        binData = Buffer.concat([binData, data])
-        ptr += data.length
-      }
-
-      // console.log(` Wrte ByteIndex: ($${oldPtr}-$${ptr-1}) (0x${oldPtr.toString(16).padStart(4,'0').toUpperCase()}-0x${(ptr-1).toString(16).padStart(4,'0').toUpperCase()}) [${label}]`)
-      if (data.length < 10) {
-        // console.log(`  ` + data)
-      }
-      // console.log(`  >ByteLength:   ${ptr - oldPtr}`)
-    }
+    const zsprBuffer = new ArrayBuffer(projectedEnd)
+    const zsprView = new DataView(zsprBuffer)
 
     // Header: ZSPR
     // 4 bytes
-    writeZBytes(
+    offset = await this.writeString(
       "ZSPR Header",
       this.headerFlagStr,
-      "ascii"
+      offset,
+      zsprView
     )
 
     // ZSPR Version Number
     // 1 byte, 8bit
-    writeZBytes(
+    offset = await this.writeBytes(
       "ZSPR Version Number",
-      [this.version],
+      this.version,
+      offset,
+      zsprView,
       "8"
     )
 
     // Checksum
     // 4 bytes, 32bit
-    writeZBytes(
+    offset = await this.writeBytes(
       "Checksum",
-      [0x00000000],
-      "32"
+      0x00000000,
+      offset,
+      zsprView,
+      "32",
+      true
     )
 
     // Sprite Data Location
     // 4 bytes, 32bit
-    writeZBytes(
+    offset = await this.writeBytes(
       "Sprite Data Location",
-      [pixelLocation],
-      "32"
+      pixelLocation,
+      offset,
+      zsprView,
+      "32",
+      true
     )
 
     // Sprite Data Length
     // 2 bytes, 16bit
-    writeZBytes(
+    offset = await this.writeBytes(
       "Sprite Data Length",
-      [pixels.length],
-      "16"
+      sprPixels.length,
+      offset,
+      zsprView,
+      "16",
+      true
     )
 
     // Palette Data Location
     // 4 bytes, 32bit
-    writeZBytes(
+    offset = await this.writeBytes(
       "Palette Data Location",
-      [paletteLocation],
-      "32"
+      paletteLocation,
+      offset,
+      zsprView,
+      "32",
+      true
     )
 
     // Palette Data Length
     // 2 bytes, 16bit
-    writeZBytes(
+    offset = await this.writeBytes(
       "Palette Data Length",
-      [palettes.length],
-      "16"
+      sprPalettes.length,
+      offset,
+      zsprView,
+      "16",
+      true
     )
 
     // Sprite Type
@@ -154,46 +171,80 @@ class Z3Link extends Zelda3 {
     /**
      * 0x01: Player Sprite
      */
-    writeZBytes(
+    offset = await this.writeBytes(
       "Sprite Type ID",
-      [this.spriteType],
-      "16"
+      this.spriteType,
+      offset,
+      zsprView,
+      "16",
+      true
     )
 
     // Reserved1
     // 4 bytes
-    writeZBytes(
+    offset = await this.writeBytes(
       "RESERVED1",
-      [0x00000000],
-      "32"
+      0x00000000,
+      offset,
+      zsprView,
+      "32",
+      true
     )
     // Reserved2
     // 2 bytes
-    writeZBytes(
+    offset = await this.writeBytes(
       "RESERVED2",
-      [0x0000],
-      "16"
+      0x0000,
+      offset,
+      zsprView,
+      "16",
+      true
     )
 
-    for (let metaBlock of metadata) {
-      writeZBytes("MetaBlock", metaBlock)
-      // console.log('   "' + metaBlock.toString("ascii") + '"')
-    }
+    // Sprite Name
+    offset = await this.writeString(
+      "Sprite Name",
+      this.metadata["sprite.name"],
+      offset,
+      zsprView,
+      { wide: true, nullTerm: true }
+    )
+    // Author Name
+    offset = await this.writeString(
+      "Author Name",
+      this.metadata["author.name"],
+      offset,
+      zsprView,
+      { wide: true, nullTerm: true }
+    )
+    // Author Name: Short
+    offset = await this.writeString(
+      "Author Name Short",
+      this.metadata["author.name-short"],
+      offset,
+      zsprView,
+      { nullTerm: true }
+    )
 
-    writeZBytes("Sprite Data", pixels)
-    writeZBytes("Palette Data", palettes)
+    const uint8View = new Uint8Array(zsprBuffer)
 
-    let checksum = binData.reduce((total, byte) => total + byte, 0)
-    checksum += 0xFF + 0xFF
-    checksum = checksum % 0x10000
-    let complement = 0xFFFF - checksum
-    binData.writeUInt16LE(checksum, 0x05)
-    binData.writeUInt16LE(complement, 0x07)
+    // Sprite Data
+    offset = await this.writeVBytes("Sprite Data",sprPixels,offset,uint8View)
 
-    console.log(` End ByteIndex:  ${ptr}`)
+    // Palette Data
+    offset = await this.writeVBytes("Palette Data",sprPalettes,offset,uint8View)
+
+    console.log(` End ByteIndex:  ${await this.showEquivs(offset)}`)
 
     console.log(pixelMsg)
     console.log(paletteMsg)
+
+    checksum = Uint8Array.from(uint8View).reduce((total, byte) => total + byte, 0)
+    checksum += 0xFF + 0xFF
+    checksum = checksum % 0x10000
+    complement = 0xFFFF - checksum
+    zsprView.setUint16(0x05, checksum, true)
+    zsprView.setUint16(0x07, complement, true)
 
     fs.writeFileSync(
       path.join(
@@ -203,13 +254,17 @@ class Z3Link extends Zelda3 {
         "binaries",
         `${this.file_slug}.zspr`
       ),
-      binData
+      Buffer.from(zsprBuffer)
     )
   }
 
   async exportAs(filext) {
     if (filext.startsWith('.')) {
       filext = filext.substring(1)
+    }
+    console.log(`Export as ${filext.toUpperCase()}`)
+    if (filext == "rdc") {
+      await this.exportAsRDC()
     }
     if (filext == "zspr") {
       await this.exportAsZSPR()

@@ -72,8 +72,6 @@ class Loader {
     this.sprite.metadata.crc32        = Math.abs(CRC32.buf(data)).toString(16)
     console.log(`   CRC32:    ${this.sprite.metadata.crc32}`)
 
-    console.log(`   Metadata: ` + JSON.stringify(this.sprite.metadata))
-
     let inputFileClassName = Object.getPrototypeOf(this.sprite)?.constructor?.name ?? "???"
     console.log(`   >${inputFileClassName}.readFile()`)
     let readSprite = await this.sprite.readFile(data)
@@ -82,9 +80,9 @@ class Loader {
       if (!this.sprite.metadata["sprite.name"]) {
         let recognized = await this.sprite.getOCR()
         this.sprite.metadata = {...this.sprite.metadata, ...recognized}
-        console.log(`   Metadata: ` + JSON.stringify(this.sprite.metadata))
       }
       await this.sprite.postLoadProcessing()
+      console.log(`   Metadata: ` + JSON.stringify(this.sprite.metadata))
 
       console.log(`  <Loader.readFile()`)
       return this

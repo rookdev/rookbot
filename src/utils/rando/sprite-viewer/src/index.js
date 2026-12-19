@@ -190,6 +190,8 @@ async function main(
         path.join(BINARIES_PATH, `${loader.sprite.file_slug}.json`),
         JSON.stringify(loader.sprite.metadata,null,2)
       )
+      // RDC
+      await loader.sprite.exportAs(".rdc")
       // ZSPR
       await loader.sprite.exportAs(".zspr")
 
@@ -201,7 +203,7 @@ async function main(
       archive.directory(path.join(BINARIES_PATH),false)
       archive.finalize()
 
-      produced.push(ZIP_PATH)
+      // produced.push(ZIP_PATH)
     }
 
     let printSprite = {}
@@ -249,8 +251,8 @@ if (require.main === module) {
     let test = "link.png"
     // test = "swatchy.zspr"
     // test = "output\\binaries\\fourswordslink.zspr"
-    test = "fourswordslink.zspr"
-    // test = "samus.png"
+    // test = "fourswordslink.zspr"
+    test = "samus.png"
     // test = "megamanx.png"
 
     // Link (PNG)

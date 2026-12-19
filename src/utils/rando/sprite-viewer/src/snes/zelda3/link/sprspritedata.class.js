@@ -42,31 +42,6 @@ class SPRSpriteData extends Z3Link {
     super(loader)
   }
 
-  // AI Disclosure: Duck.ai wrote this, seems legit
-  async blocksToSpr(blocks) {
-    const sprData = [];
-
-    for (let i = 0; i < SPRITESIZE; i++) {
-      const g = i % 32;
-      const b = Math.floor(i / 32);
-      const [r, p] = BPPI[g];
-
-      let q = 0;
-
-      for (let c = 0; c < 8; c++) {
-        const bitOn = (blocks[b]?.[r]?.[c] & (1 << p)) !== 0;
-
-        if (bitOn) {
-          q |= 1 << (7 - c);
-        }
-      }
-
-      sprData[i] = q;
-    }
-
-    return sprData;
-  }
-
   async sprTo8x8Blocks(sprData) {
     const ret = []
     let   b   = -1
@@ -88,45 +63,6 @@ class SPRSpriteData extends Z3Link {
     return ret
   }
 
-  // AI Disclosure: Duck.ai wrote this, seems legit
-  async unflattenBlocks(pixels, width=this.baseSheet.width, height=this.baseSheet.height) {
-    if (width % 8 !== 0 || height % 8 !== 0) {
-      throw new RangeError(`Width and Height must be multiples of 8 [${width},${height}]`);
-    }
-
-    const blocksAcross    = width / 8;
-    const blocksDown      = height / 8;
-    const expectedLength  = width * height;
-
-    if (pixels.length !== expectedLength) {
-      throw new RangeError(`Expected ${expectedLength} values in pixels [${pixels.length}]`);
-    }
-
-    const blocks = [];
-
-    for (let i = 0; i < blocksAcross * blocksDown; i++) {
-      const block = [];
-
-      for (let x = 0; x < 8; x++) {
-        block[x] = [];
-
-        for (let y = 0; y < 8; y++) {
-          const index =
-            Math.floor(i / blocksAcross) * 8 * width +
-            (i % blocksAcross) * 8 +
-            y +
-            x * width;
-
-          block[x][y] = pixels[index];
-        }
-      }
-
-      blocks[i] = block;
-    }
-
-    return blocks;
-  }
-
   async flattenBlocks(blocks) {
     const ret = []
     for (let i = 0; i < blocks.length; i++) {
@@ -139,25 +75,6 @@ class SPRSpriteData extends Z3Link {
     }
 
     return ret
-  }
-
-  async convertRGBAArrayToBGR(c) {
-    // RGBA -> BGR Dec
-    let bgr =
-      (Math.floor(c[0] / 8) & 31) |
-      ((Math.floor(c[1] / 8) & 31) << 5) |
-      ((Math.floor(c[2] / 8) & 31) << 10);
-
-    // Dec -> Hex, pad to 4 places
-    bgr = bgr.toString(16).padStart(4,'0')
-
-    // Split into 2 single bytes
-    bgr = bgr.match(/.{1,2}/g).map(h => parseInt(h,16))
-
-    // Reverse
-    bgr = bgr.reverse()
-
-    return bgr
   }
 
   async convertBGRToRGBAArray(bgr) {
