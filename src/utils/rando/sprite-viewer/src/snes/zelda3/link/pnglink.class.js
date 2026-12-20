@@ -55,18 +55,24 @@ module.exports = class PNGZ3Link extends Z3Link {
       }
     )
 
+    let OUTPUT_PATH = fileFuncs.getAPath(
+      [
+        this.SPRITE_RESOURCE_PATH.replace("app","user"),
+        "sheets",
+        "output"
+      ]
+    )
+    fs.rmSync(OUTPUT_PATH, { recursive: true, force: true })
+    fs.mkdirSync(OUTPUT_PATH, { recursive: true })
+
     let filename = this.file_slug
     filename += `-${imageID}`
     if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
     filename += ".png"
     saveCanvas(
       paletteBlockCanvas,
-      fileFuncs.getAPath(
-        [
-          this.SPRITE_RESOURCE_PATH.replace("app","user"),
-          "sheets",
-          "output"
-        ],
+      path.join(
+        OUTPUT_PATH,
         filename
       )
     )
