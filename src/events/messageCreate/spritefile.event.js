@@ -123,7 +123,7 @@ module.exports = class SpriteFileEvent extends FileReaderEvent {
             continue
           }
         }
-        let spriteViewerRes = await spriteViewer.main(aData.url,null,"discord")
+        let spriteViewerRes = await spriteViewer.main(aData.url,metadata,"discord")
         if (!spriteViewerRes?.filenames) {
           // console.log("No files!")
           continue
@@ -205,6 +205,10 @@ module.exports = class SpriteFileEvent extends FileReaderEvent {
               {
                 name: "CRC32",
                 value: metadata?.crc32 ? inlineCode(metadata.crc32) : ""
+              },
+              {
+                name: "Version",
+                value: metadata?.version ? inlineCode(metadata.version) : ""
               }
             ],
             [

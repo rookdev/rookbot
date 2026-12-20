@@ -55,6 +55,10 @@ module.exports = class PNGZ3Link extends Z3Link {
       }
     )
 
+    let filename = this.file_slug
+    filename += `-${imageID}`
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+    filename += ".png"
     saveCanvas(
       paletteBlockCanvas,
       fileFuncs.getAPath(
@@ -63,7 +67,7 @@ module.exports = class PNGZ3Link extends Z3Link {
           "sheets",
           "output"
         ],
-        `${this.file_slug}-${imageID}.png`
+        filename
       )
     )
 

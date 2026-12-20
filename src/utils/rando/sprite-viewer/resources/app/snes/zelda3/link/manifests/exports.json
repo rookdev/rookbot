@@ -3,6 +3,9 @@
     "type": "sheet"
   },
   {
+    "type": "palette_block"
+  },
+  {
     "animationID":  "Stand",
     "direction":    "down",
     "frameID":      0,

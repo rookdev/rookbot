@@ -28,7 +28,9 @@ module.exports = class PNGM3Samus extends M3Samus {
       let imageFilename = [this.file_slug]
       imageFilename.push("sheet")
       imageFilename = imageFilename.filter(ele => ele)
-      imageFilename = imageFilename.join('-') + ".png"
+      imageFilename = imageFilename.join('-')
+      if (this.spriteVersion) { imageFilename += `.${this.spriteVersion}` }
+      imageFilename += ".png"
 
       let savePath = fileFuncs.getAPath(
         [

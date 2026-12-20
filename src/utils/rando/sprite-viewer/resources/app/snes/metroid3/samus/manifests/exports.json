@@ -3,6 +3,9 @@
     "type": "sheet"
   },
   {
+    "type": "palette_block"
+  },
+  {
     "imageID":  [ "elevator", "elevator_varia", "elevator_varia" ],
     "scale":    4,
     "palettes": [ "power", "varia", "gravity" ]

@@ -14,7 +14,7 @@ module.exports = class ZSPRSpriteData extends SPRSpriteData {
     this.headerFlagStr = "ZSPR"
     // [ 0x5a, 0x53, 0x50, 0x52 ] // ZSPR
     this.headerFlag = this.headerFlagStr.split("").map(c => { return c.charCodeAt(0) })
-    this.version    = null
+    this.version    = 0x01
     this.spriteType = null
     this.checksum   = null
   }

@@ -1,4 +1,5 @@
 // Classes
+const { makeCanvas, saveCanvas, setCanvasImageData } = require('../../../utils/canvas')
 const { Zelda3 } = require('../zelda3.class')
 
 // Helpers
@@ -6,6 +7,7 @@ const stringFuncs = require('../../../../../../primitives/stringFuncs')
 const fileFuncs = require('../../../utils/fs/fileFuncs')
 
 // Modules
+const { createImageData } = require('canvas')
 const path = require('path')
 const fs = require('fs')
 
@@ -52,13 +54,46 @@ class Z3Link extends Zelda3 {
 
     return palettes
   }
+  async renderPaletteBlock() {
+    let pixels = []
+    for (let [paletteID, palette] of Object.entries(this.palettes)) {
+      palette = JSON.parse(JSON.stringify(palette))
+      if ([
+        "gloves", // Gloves are handled special
+        "yellow"  // Yellow's gonna be placed at the beginning
+      ].includes(paletteID)) { continue }
+      if (this.palettes.gloves) {
+        for (let [paletteCheck, glovePixelID] of Object.entries({"blue": 0,"red": 1})) {
+          if (paletteCheck == paletteID) {
+            palette[0]  = this.palettes.gloves[glovePixelID]
+            palette[13] = this.palettes.green[13]
+          }
+        }
+      }
+      pixels.push(...palette)
+    }
+
+    if (this.supportsYellowMail) {
+      pixels.unshift(...this.palettes.yellow.flat())
+    } else {
+      pixels.unshift(...Array(16).fill().map(pixel => [255,160,0,0]).flat())
+    }
+
+    let paletteBlockCanvas = makeCanvas(8,10)
+    let paletteBlockCanvasCTX = paletteBlockCanvas.getContext("2d")
+    let imageData = paletteBlockCanvasCTX.createImageData(paletteBlockCanvas.width, paletteBlockCanvas.height)
+    imageData.data.set(pixels.flat())
+    paletteBlockCanvasCTX.putImageData(imageData,0,0)
+
+    return paletteBlockCanvas
+  }
 
   async exportAsZSPR() {
-    let checksum = null
-    let complement = null
-    let offset = 0
+    let checksum    = null
+    let complement  = null
+    let offset      = 0
 
-    let sprPixels = await this.getBinaryPixels()
+    let sprPixels   = await this.getBinaryPixels()
     let sprPalettes = await this.getBinaryPalettes()
 
     let pixelMsg    = `Pixels:   ${sprPixels.length} [${0x7000}]    ` + ((sprPixels.length == 0x7000) ? "Y" : "N")
@@ -89,14 +124,27 @@ class Z3Link extends Zelda3 {
     const paletteLocation = pixelLocation + sprPixels.length
     const projectedEnd    = paletteLocation + sprPalettes.length
 
-    const zsprBuffer = new ArrayBuffer(projectedEnd)
-    const zsprView = new DataView(zsprBuffer)
+    const zsprBuffer  = new ArrayBuffer(projectedEnd)
+    const zsprView    = new DataView(zsprBuffer)
+
+    let zsprSprite = {}
+    if (Object.getPrototypeOf(this).constructor.name != "ZSPRSpriteData") {
+      // Default to basics
+      zsprSprite.headerFlagStr  = "ZSPR"
+      zsprSprite.version        = 0x01
+      zsprSprite.spriteType     = 0x01
+    } else {
+      // Use loaded .zspr
+      zsprSprite.headerFlagStr  = this.headerFlagStr
+      zsprSprite.version        = this.version
+      zsprSprite.spriteType     = this.spriteType
+    }
 
     // Header: ZSPR
     // 4 bytes
     offset = await this.writeString(
       "ZSPR Header",
-      this.headerFlagStr,
+      zsprSprite.headerFlagStr,
       offset,
       zsprView
     )
@@ -105,7 +153,7 @@ class Z3Link extends Zelda3 {
     // 1 byte, 8bit
     offset = await this.writeBytes(
       "ZSPR Version Number",
-      this.version,
+      zsprSprite.version,
       offset,
       zsprView,
       "8"
@@ -173,7 +221,7 @@ class Z3Link extends Zelda3 {
      */
     offset = await this.writeBytes(
       "Sprite Type ID",
-      this.spriteType,
+      zsprSprite.spriteType,
       offset,
       zsprView,
       "16",
@@ -239,20 +287,23 @@ class Z3Link extends Zelda3 {
     console.log(pixelMsg)
     console.log(paletteMsg)
 
-    checksum = Uint8Array.from(uint8View).reduce((total, byte) => total + byte, 0)
-    checksum += 0xFF + 0xFF
-    checksum = checksum % 0x10000
-    complement = 0xFFFF - checksum
+    checksum     = Uint8Array.from(uint8View).reduce((total, byte) => total + byte, 0)
+    checksum    += 0xFF + 0xFF
+    checksum     = checksum % 0x10000
+    complement   = 0xFFFF - checksum
     zsprView.setUint16(0x05, checksum, true)
     zsprView.setUint16(0x07, complement, true)
 
+    let filename = this.file_slug
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+    filename += ".zspr"
     fs.writeFileSync(
       path.join(
         this.SPRITE_RESOURCE_PATH.replace("app","user"),
         "sheets",
         "output",
         "binaries",
-        `${this.file_slug}.zspr`
+        filename
       ),
       Buffer.from(zsprBuffer)
     )

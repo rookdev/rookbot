@@ -4,6 +4,7 @@ const { Metroid3 } = require('../metroid3.class')
 // Helpers
 const stringFuncs = require('../../../../../../primitives/stringFuncs')
 const fileFuncs = require('../../../utils/fs/fileFuncs')
+const { makeCanvas, scaleCanvas } = require('../../../utils/canvas')
 
 class M3Samus extends Metroid3 {
   constructor(loader=null) {
@@ -163,6 +164,28 @@ class M3Samus extends Metroid3 {
     this.layoutData = layoutData
   }
 
+  async renderPaletteBlock() {
+    let pixels = []
+    for (let [paletteID, palette] of Object.entries(this.palettes)) {
+      console.log(paletteID)
+      palette = JSON.parse(JSON.stringify(palette))
+      if ([
+        "gty" // Gty doesn't have a home yet
+      ].includes(paletteID)) { continue }
+      pixels.push(...palette)
+    }
+
+    let paletteBlockCanvas = makeCanvas(15,7)
+    let paletteBlockCanvasCTX = paletteBlockCanvas.getContext("2d")
+    let imageData = paletteBlockCanvasCTX.createImageData(paletteBlockCanvas.width, paletteBlockCanvas.height)
+    imageData.data.set(pixels.flat())
+    paletteBlockCanvasCTX.putImageData(imageData,0,0)
+
+    paletteBlockCanvas = scaleCanvas(paletteBlockCanvas, 8)
+
+    return paletteBlockCanvas
+  }
+ 
   async exportAsRDC() {
     console.log(`M3Samus:exportAsRDC(): NYI`)
   }

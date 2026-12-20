@@ -57,6 +57,7 @@ class SpriteData {
     this.consoleID = null             // Console ID
     this.gameID = null                // Game ID
     this.spriteID = null              // Sprite ID
+    this.spriteVersion = null         // Sprite Version
     this.paletteNames = []            // Palette Names
     this.data = []                    // ImageData buffer
     this.pixels = []                  // Binary Pixels
@@ -131,6 +132,10 @@ class SpriteData {
 
   async getAnimations() {
     // throw Error(`SpriteFile:getAnimations() Must be overridden`)
+  }
+
+  async renderPaletteBlock() {
+    // throw Error(`SpriteFile:renderPaletteBlock() Must be overridden`)
   }
 
   async postLoadProcessing() {
@@ -487,13 +492,16 @@ class SpriteData {
     console.log(pixelMsg)
     console.log(paletteMsg)
 
+    let filename = this.file_slug
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+    filename += ".rdc"    
     fs.writeFileSync(
       path.join(
         this.SPRITE_RESOURCE_PATH.replace("app","user"),
         "sheets",
         "output",
         "binaries",
-        `${this.file_slug}.rdc`
+        filename
       ),
       Buffer.from(rdcBuffer)
     )
@@ -598,7 +606,9 @@ class SpriteData {
     }
 
     imageFilename = imageFilename.filter(ele => ele)
-    imageFilename = imageFilename.join('-') + ".png"
+    imageFilename = imageFilename.join('-')
+    if (this.spriteVersion) { imageFilename += `.${this.spriteVersion}` }
+    imageFilename += ".png"
 
     saveCanvas(
       frameCanvas,
@@ -673,7 +683,9 @@ class SpriteData {
 
     imageFilename = imageFilename.filter(ele => ele)
 
-    imageFilename = imageFilename.join('-') + "." + filetype
+    imageFilename = imageFilename.join('-')
+    if (this.spriteVersion) { imageFilename += `.${this.spriteVersion}` }
+    imageFilename += "." + filetype
 
     saveCanvas(
       exportCanvas,
@@ -780,7 +792,9 @@ class SpriteData {
 
     imageFilename = imageFilename.filter(ele => ele)
 
-    imageFilename = imageFilename.join('-') + ".png"
+    imageFilename = imageFilename.join('-')
+    if (this.spriteVersion) { imageFilename += `.${this.spriteVersion}` }
+    imageFilename += ".png"
 
     saveCanvas(
       setCanvas,

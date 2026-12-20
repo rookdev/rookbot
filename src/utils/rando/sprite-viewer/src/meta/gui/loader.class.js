@@ -61,15 +61,28 @@ class Loader {
         break
     }
 
-    this.sprite.CONSOLE_RESOURCE_PATH = this.CONSOLE_RESOURCE_PATH
-    this.sprite.file_slug             = filename.split(path.sep).at(-1).split('.')[0]
     this.sprite.metadata              = fileparts[2] ?? {}
+    this.sprite.CONSOLE_RESOURCE_PATH = this.CONSOLE_RESOURCE_PATH
+    this.sprite.file_slug             = filename.split(path.sep).at(-1).split('.').at(0)
+    let spriteVersionCheck            = filename.split(path.sep).at(-1).split('.').at(-2)
+    if (
+      parseInt(spriteVersionCheck) &&
+      (
+        spriteVersionCheck !=
+        this.sprite.file_slug
+      )
+    ) {
+      this.sprite.spriteVersion = spriteVersionCheck
+      this.sprite.metadata.version = this.sprite.spriteVersion
+    }
+    console.log(`   Slug:     ${this.sprite.file_slug}`)
+    console.log(`   Version:  ${this.sprite.spriteVersion}`)
 
     if (globalFuncs.empty(this.sprite.metadata)) {
       this.sprite.metadata = {}
     }
 
-    this.sprite.metadata.crc32        = Math.abs(CRC32.buf(data)).toString(16)
+    this.sprite.metadata.crc32 = Math.abs(CRC32.buf(data)).toString(16)
     console.log(`   CRC32:    ${this.sprite.metadata.crc32}`)
 
     let inputFileClassName = Object.getPrototypeOf(this.sprite)?.constructor?.name ?? "???"
