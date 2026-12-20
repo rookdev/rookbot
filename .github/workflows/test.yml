@@ -61,9 +61,7 @@ jobs:
         shell: bash
       # install sprite-viewer modules
       - name: 💿🎨Install sprite-viewer Modules
-        run: cd ./src/utils/rando/sprite-viewer \
-          npm i \
-          cd ../../../../
+        run: cd ./src/utils/rando/sprite-viewer && npm i && cd ../../../../
         shell: bash
       # install cross-env-shell
       - name: 💿Install cross-env-shell
