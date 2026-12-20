@@ -213,7 +213,7 @@ if (DO_FLUXER) {
 if (DO_DISCORD || process.env.GITHUB_WORKFLOW) {
   (async () => {
     if (!process.env.GITHUB_WORKFLOW) {
-      process.loadEnvFile("./env/db/.env.mongodb")
+      process.loadEnvFile("env/db/.env.mongodb")
     }
     const DISCORD_TOKEN = process.env.TOKEN
 

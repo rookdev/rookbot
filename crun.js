@@ -123,30 +123,30 @@ let profile = ""
 
 if (!process.env.GITHUB_WORKFLOW) {
   // MongoDB if not gitrook
-  envs.push(`./env/db/.env.mongodb`)
+  envs.push(`env/db/.env.mongodb`)
 }
 
 // CUser
 if (haveCUser && !haveUser && !haveClient) {
   // Set User Token & Client ID
-  envs.push(`./env/devs/.env.token.${options.cu}`)
-  envs.push(`./env/devs/.env.client.${options.cu}`)
+  envs.push(`env/devs/.env.token.${options.cu}`)
+  envs.push(`env/devs/.env.client.${options.cu}`)
   user = options.cu
   client = options.cu
 } else {
   // Set User Token
   if (haveUser && !haveServer) {
-    envs.push(`./env/devs/.env.token.${options.user}`)
+    envs.push(`env/devs/.env.token.${options.user}`)
     user = options.user
   }
   // Set Server Token
   if (!haveUser && haveServer) {
-    envs.push(`./env/servers/.env.token.${options.server}`)
+    envs.push(`env/servers/.env.token.${options.server}`)
     server = options.server
   }
   // Set Client ID
   if (haveClient) {
-    envs.push(`./env/devs/.env.client.${options.client}`)
+    envs.push(`env/devs/.env.client.${options.client}`)
     client = options.client
   }
 }
@@ -154,9 +154,9 @@ if (haveCUser && !haveUser && !haveClient) {
 // Dev | Prod
 if (options.environment) {
   env = options.environment.startsWith("prod") ? "prod" : "dev"
-  envs.push(`./env/envs/.env.${env}`)
+  envs.push(`env/envs/.env.${env}`)
   if ((user == "gitrook") || (client == "gitrook")) {
-    envs = [`./.env.${env}.ci`]
+    envs = [`.env.${env}.ci`]
   }
 }
 
@@ -217,7 +217,7 @@ shell.exec(ver.join(" "))
 let command = []
 command.push(bin.trim())
 command.push("run")
-command.push(envs.map(e => `-f ${e}`))
+command.push(...envs.map(e => `-f ${e}`))
 command.push("--")
 command.push("node ./run.js")
 command.push(args.join(" "))
