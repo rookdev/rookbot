@@ -71,7 +71,7 @@ async function main(
   )
   let BINARIES_PATH = path.join(OUTPUT_PATH, "binaries")
   fs.rmSync(OUTPUT_PATH, { recursive: true, force: true })
-  fs.mkdirSync(OUTPUT_PATH)
+  fs.mkdirSync(OUTPUT_PATH, { recursive: true })
   fs.mkdirSync(BINARIES_PATH)
 
   let produced = []
