@@ -160,10 +160,9 @@ if (options.environment) {
   }
 }
 
-
 // Load Envs
 for (let envFile of envs) {
-  process.loadEnvFile(envFile)
+  // process.loadEnvFile(envFile)
 }
 
 // Profile to load
@@ -211,15 +210,15 @@ ver.push("npm")
 ver.push("run-script")
 ver.push("ver")
 // Print & run shell command
-// console.log("CLI Command:", ver.join(" "))
-// shell.exec(ver.join(" "))
+console.log("CLI Command:", ver.join(" "))
+shell.exec(ver.join(" "))
 
 // Use dotenvx with env vars to use node to run run.js with CLI args
 let command = []
-// command.push(bin.trim())
-// command.push("run")
-// command.push(envs.trim())
-// command.push("--")
+command.push(bin.trim())
+command.push("run")
+command.push(envs.map(e => `-f ${e}`))
+command.push("--")
 command.push("node ./run.js")
 command.push(args.join(" "))
 
