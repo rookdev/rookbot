@@ -62,12 +62,6 @@ async function main(
     return
   }
 
-  let produced = []
-
-  let saveRes = null
-
-  // console.log(loader.sprite)
-
   let OUTPUT_PATH = fileFuncs.getAPath(
     [
       loader.sprite.SPRITE_RESOURCE_PATH.replace("app","user"),
@@ -76,6 +70,15 @@ async function main(
     ]
   )
   let BINARIES_PATH = path.join(OUTPUT_PATH, "binaries")
+  fs.rmSync(OUTPUT_PATH, { recursive: true, force: true })
+  fs.mkdirSync(OUTPUT_PATH)
+  fs.mkdirSync(BINARIES_PATH)
+
+  let produced = []
+
+  let saveRes = null
+
+  // console.log(loader.sprite)
 
   if (mode == "discord") {
     loader.discord = true
@@ -89,10 +92,6 @@ async function main(
     )
 
     if (exportList) {
-      fs.rmSync(OUTPUT_PATH, { recursive: true, force: true })
-      fs.mkdirSync(OUTPUT_PATH)
-      fs.mkdirSync(BINARIES_PATH)
-
       for (let exportItem of exportList) {
         saveRes = null
         // Palette Block
