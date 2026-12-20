@@ -9,6 +9,8 @@ const {
 const stringFuncs = require('../../../../../../primitives/stringFuncs')
 const fileFuncs = require('../../../utils/fs/fileFuncs')
 
+const fs = require('fs')
+
 module.exports = class PNGZ3Link extends Z3Link {
   constructor(loader=null) {
     super(loader)
