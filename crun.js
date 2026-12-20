@@ -155,7 +155,11 @@ if (haveCUser && !haveUser && !haveClient) {
 if (options.environment) {
   env = options.environment.startsWith("prod") ? "prod" : "dev"
   envs.push(`./env/envs/.env.${env}`)
+  if ((user == "gitrook") || (client == "gitrook")) {
+    envs = [`./.env.${env}.ci`]
+  }
 }
+
 
 // Load Envs
 for (let envFile of envs) {
