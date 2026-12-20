@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-const { Message, codeBlock } = require('discord.js')
+const { ChannelType, Message, codeBlock } = require('discord.js')
 const { EventScript } = require('./eventscript.class')
 const { RookMessage } = require('../objects/rmessage.class')
 const { RookClient } = require('../objects/rclient.class')
@@ -61,12 +61,12 @@ class FileReaderEvent extends EventScript {
 
     let guild = await this.getProp(client, message, "guild")
     if (!guild) {
-      this.message.push("No Guild")
-      return false
+      // this.messages.push("No Guild")
+      // return false
     }
 
     if (!message.channel) {
-      this.message.push("No Channel")
+      this.messages.push("No Channel")
       return false
     }
 
@@ -80,32 +80,51 @@ class FileReaderEvent extends EventScript {
       return false
     }
 
-    if (this?.channelId || this?.channelName) {
-      let check = this?.channelId ?? this?.channelName ?? null
-      if (check) {
-        this.channel = await getters.getCachedChannel(client, guild, check)
-        if (this.channel) {
-          this.channelId = this.channel.id
+    // console.log(
+    //   {
+    //     channelId: this.channelId,
+    //     channelName: this.channelName,
+    //     messageChannelId: message.channel?.id,
+    //     messageChannelName: message.channel?.name
+    //   }
+    // )
+
+    if (guild) {
+      if (this?.channelId || this?.channelName) {
+        let check = this?.channelId ?? this?.channelName ?? null
+        if (check) {
+          this.channel = await getters.getCachedChannel(client, guild, check)
+          if (this.channel) {
+            this.channelId = this.channel.id
+          }
         }
+      } else if (this?.channelSlug) {
+        let dbRes = await dbFuncs.getDB(
+          guild.id,
+          "channels"
+        )      
+        let channelIDs = dbRes[0]
+        this.messages.push(...dbRes[1])
+        if (!channelIDs) {
+          this.messages.push(`Channel IDs not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+        }
+        this.channelId = channelIDs[this.channelSlug]
       }
-    } else if (this?.channelSlug) {
-      let dbRes = await dbFuncs.getDB(
-        guild.id,
-        "channels"
-      )      
-      let channelIDs = dbRes[0]
-      this.messages.push(...dbRes[1])
-      if (!channelIDs) {
-        this.messages.push(`Channel IDs not found for ${mentionFuncs.guildMention(guild.name, guild.id, { showID: true, oneLine: true, textOnly: true })}`)
+      if (!this.channel && this.channelId) {
+        this.channel = await getters.getCachedChannel(client, guild, this.channelId)
       }
-      this.channelId = channelIDs[this.channelSlug]
     }
 
-    if (!this.channel && this.channelId) {
-      this.channel = await getters.getCachedChannel(client, guild, this.channelId)
+    if (!this.channel) {
+      if ([
+        ChannelType.DM,
+        ChannelType.GroupDM
+      ].includes(message.channel.type)) {
+        this.channel = message.channel
+      }
     }
 
-    if (message.channel.id != this.channel.id) {
+    if (message.channel.id != this.channel?.id) {
       // this.messages.push("Not target Channel ID!")
       return false
     }
@@ -140,7 +159,7 @@ class FileReaderEvent extends EventScript {
           JSON.stringify(
             {
               name: message.author.tag,
-              guild: guild.name,
+              guild: guild?.name ?? this.channel?.recipient?.tag,
               channel: message.channel.name,
               filexts: this.filexts,
               filename: aData.name

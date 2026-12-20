@@ -1,6 +1,6 @@
 // @ts-nocheck
 
-const { AttachmentBuilder, Message, codeBlock, inlineCode, italic, hyperlink } = require('discord.js')
+const { AttachmentBuilder, Message, codeBlock, inlineCode, italic, hyperlink, ChannelType } = require('discord.js')
 const { FileReaderEvent } = require('../../classes/event/filereader.class')
 const { RookMessage } = require('../../classes/objects/rmessage.class')
 const { RookClient } = require('../../classes/objects/rclient.class')
@@ -59,10 +59,18 @@ module.exports = class SpriteFileEvent extends FileReaderEvent {
       "spriting"
     ]
     for (let goodString of goodStrings) {
-      if (message.channel.name.contains(goodString)) {
+      if (message.channel.name?.contains(goodString)) {
         goodChannel = true
       }
     }
+
+    if ([
+      ChannelType.DM,
+      ChannelType.GroupDM
+    ].includes(message.channel.type)) {
+      goodChannel = true
+    }
+
     if (!goodChannel) {
       return
     }
@@ -133,7 +141,7 @@ module.exports = class SpriteFileEvent extends FileReaderEvent {
           JSON.stringify(
             {
               name: message.author.tag,
-              guild: message.guild.name,
+              guild: message?.guild?.name ?? message.channel?.recipient?.tag,
               channel: message.channel.name,
               filexts: this.filexts,
               filename: aData.name

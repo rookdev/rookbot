@@ -14,7 +14,12 @@ const { REST } = require('@discordjs/rest')
 const { WebSocketManager } = require('@discordjs/ws')
 
 // Get Intents bitfields, Partials
-const { GatewayIntentBits, IntentsBitField, Partials, GatewayDispatchEvents } = require('discord.js')
+const {
+  GatewayIntentBits,
+  IntentsBitField,
+  Partials,
+  GatewayDispatchEvents
+} = require('discord.js')
 // Get RookClient
 const { RookClient } = require('./classes/objects/rclient.class')
 // const { RookFClient } = require('./classes/objects/rfclient.class')
@@ -125,26 +130,31 @@ Table.addRow("Purge Commands?", purgeCommands ? emojis.emojis.checks.check : emo
 console.log(Table.toString())
 
 const clientIntents = [
-  GatewayIntentBits.Guilds,
-  GatewayIntentBits.GuildInvites,
-  GatewayIntentBits.GuildMembers,
-  GatewayIntentBits.GuildMessageReactions,
-  GatewayIntentBits.GuildMessages,
-  GatewayIntentBits.GuildPresences,
-  GatewayIntentBits.GuildVoiceStates,
-  GatewayIntentBits.MessageContent
+  GatewayIntentBits.DirectMessages,         // Bot Direct Messages;             message[Create|Update|Delete], channelPinsUpdate
+  GatewayIntentBits.Guilds,                 // Guilds; most covered events
+  GatewayIntentBits.GuildInvites,           // Guild Invites;                   invite[Create|Delete]
+  GatewayIntentBits.GuildMembers,           // Guild Members;                   guildMember[Add|Remove|Update]
+  GatewayIntentBits.GuildMessageReactions,  // Guild Message Reactions;         messageReaction[Add|Remove]
+  GatewayIntentBits.GuildMessages,          // Guild Messages;                  message[Create|Update|Delete]
+  GatewayIntentBits.GuildPresences,         // Guild Member Presences;          presenceUpdate
+  GatewayIntentBits.GuildVoiceStates,       // Guild Member Voice Chat States;  voiceStateUpdate
+  GatewayIntentBits.MessageContent          // Message Content
 ]
 const clientPartials = [
-  Partials.GuildMember,
-  Partials.Message,
-  Partials.Reaction,
-  Partials.User
+  Partials.Channel,     // Channels
+  Partials.GuildMember, // Guild Members
+  Partials.Message,     // Messages
+  Partials.Reaction,    // Reactions
+  Partials.User         // Users
 ]
 const clientSettings = {
   /**
    * Intents:
+   *  DirectMessages
    *  Guilds
+   *  GuildInvites
    *  GuildMembers
+   *  GuildMessageReactions
    *  GuildMessages
    *  GuildPresences
    *  GuildVoiceStates
