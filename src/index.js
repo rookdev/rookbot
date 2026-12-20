@@ -212,10 +212,9 @@ if (DO_FLUXER) {
 
 if (DO_DISCORD || process.env.GITHUB_WORKFLOW) {
   (async () => {
-    process.loadEnvFile("./env/envs/.env.dev")
-    process.loadEnvFile("./env/db/.env.mongodb")
-    process.loadEnvFile("./env/devs/.env.token.gitrook")
-    process.loadEnvFile("./env/devs/.env.client.gitrook")
+    if (process.env.GITHUB_WORKFLOW) {
+      process.loadEnvFile("./env/db/.env.mongodb")
+    }
     const DISCORD_TOKEN = process.env.TOKEN
 
     if (DISCORD_TOKEN) {
