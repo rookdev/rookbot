@@ -704,6 +704,16 @@ class SpriteData {
 
   async saveSet(setOpts={}, extra=null) {
     let consoleMessage = `  ${Object.getPrototypeOf(this)?.constructor?.name} Save Set: `
+
+    if (setOpts?.palettes) {
+      if (setOpts.palettes.includes("yellow")) {
+        if (!this.supportsYellowMail) {
+          delete setOpts.palettes[setOpts.palettes.indexOf("yellow")]
+          setOpts.palettes = setOpts.palettes.filter(ele => ele)
+        }
+      }
+    }
+
     if (setOpts?.animationID) {
       consoleMessage += setOpts.animationID
       consoleMessage += ":" + setOpts?.direction

@@ -10,7 +10,7 @@
     "direction":    "down",
     "frameID":      0,
     "scale":        4,
-    "palettes":     [ "green", "blue", "red" ]
+    "palettes":     [ "green", "blue", "red", "yellow" ]
   },
   {
     "imageID":      "A1",

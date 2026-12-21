@@ -57,11 +57,11 @@ class Z3Link extends Zelda3 {
   async renderPaletteBlock() {
     let pixels = []
     for (let [paletteID, palette] of Object.entries(this.palettes)) {
-      palette = JSON.parse(JSON.stringify(palette))
       if ([
         "gloves", // Gloves are handled special
         "yellow"  // Yellow's gonna be placed at the beginning
       ].includes(paletteID)) { continue }
+      palette = JSON.parse(JSON.stringify(palette))
       if (this.palettes.gloves) {
         for (let [paletteCheck, glovePixelID] of Object.entries({"blue": 0,"red": 1})) {
           if (paletteCheck == paletteID) {
@@ -70,6 +70,7 @@ class Z3Link extends Zelda3 {
           }
         }
       }
+      // console.log(paletteID,palette)
       pixels.push(...palette)
     }
 

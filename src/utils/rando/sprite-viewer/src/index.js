@@ -298,20 +298,35 @@ if (require.main === module) {
 
     let test = "link.png"
     // test = "swatchy.zspr"
+    test = "swatchy.png"
     // test = "output\\binaries\\fourswordslink.zspr"
-    test = "fourswordslink.zspr"
-    test = "samus.png"
+    // test = "fourswordslink.zspr"
+    // test = "samus.png"
     // test = "megamanx.png"
 
     // Link (PNG)
-    if (test == "link.png") {
+    if ([
+      "swatchy.png",
+      "link.png"
+    ].contains(test)) {
+      let testfile = "link.png"
+      let meta = {
+        "sprite.name":        "Link",
+        "author.name":        "Nintendo",
+        "author.name-short":  "Nintendo"
+      }
+      if (test == "swatchy.png") {
+        testfile = "swatchy.3.png"
+        meta = {
+          "sprite.name":        "Swatchy",
+          "author.name":        "Minnie Trethewey",
+          "author.name-short":  "MinnieTrethewey"
+        }
+      }
+
       producedFilenames = await main(
-        "zelda3\\link\\sheets\\link.png",
-        {
-          "sprite.name":        "Link",
-          "author.name":        "Nintendo",
-          "author.name-short":  "Nintendo"
-        },
+        `zelda3\\link\\sheets\\${testfile}`,
+        meta,
         "discord"
       )
     }

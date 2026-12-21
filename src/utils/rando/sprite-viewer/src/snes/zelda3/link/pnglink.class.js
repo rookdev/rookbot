@@ -18,10 +18,10 @@ module.exports = class PNGZ3Link extends Z3Link {
   }
 
   async getPalettes(canvas) {
-    const extractPaletteData = async (paletteI) => {
+    const extractPaletteData = async (paletteI, palCanvas, palData) => {
       let ret   = []
-      let start = paletteI * (paletteBlockCanvas.width * 2)
-      let end   = start + (paletteBlockCanvas.width * 2)
+      let start = paletteI * (palCanvas.width * 2)
+      let end   = start + (palCanvas.width * 2)
       for (let i = start; i < end; ++i) {
         let pixel = [
           palData[i * 4 + 0],
@@ -80,7 +80,7 @@ module.exports = class PNGZ3Link extends Z3Link {
       )
     )
 
-    const palData = paletteBlockCanvas
+    const paletteData = paletteBlockCanvas
       .getContext("2d")
       .getImageData(
         0,
@@ -91,15 +91,48 @@ module.exports = class PNGZ3Link extends Z3Link {
       .data
 
     let paletteNames = JSON.parse(JSON.stringify(this.paletteNames))
-    paletteNames.pop()
     let i = 0
     for (let paletteID of paletteNames) {
       this.palettes[paletteID] = []
     }
     this.palettes["gloves"] = []
     for (let paletteID of paletteNames) {
+      if (paletteID == "yellow") { continue }
       console.log(`      Extracting Palette: ${paletteID}`)
-      this.palettes[paletteID] = await extractPaletteData(i++)
+      this.palettes[paletteID] = await extractPaletteData(i++, paletteBlockCanvas, paletteData)
+    }
+
+    let yellowPalCanvas = await cropCanvas(
+      canvas,
+      {
+        x: imageCoords.upLt[0],
+        y: imageCoords.upLt[1]-2,
+        w: imageCoords.w,
+        h: 2
+      }
+    )
+    const yellowPalData = yellowPalCanvas
+      .getContext("2d")
+      .getImageData(
+        0,
+        0,
+        yellowPalCanvas.width,
+        2
+      )
+      .data
+
+    let paletteID = "yellow"
+    console.log(`      Extracting Palette: ${paletteID}`)
+    this.palettes[paletteID] = await extractPaletteData(0, yellowPalCanvas, yellowPalData)
+
+    for (let color of this.palettes.yellow) {
+      if (
+        (color[0] != 0) &&
+        (color[1] != 0) &&
+        (color[2] != 0)
+      ) {
+        this.supportsYellowMail = true
+      }
     }
 
     console.log(`      Building Palette:   gloves`)
