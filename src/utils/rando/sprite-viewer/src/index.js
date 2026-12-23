@@ -1,26 +1,31 @@
-// Classes
+// My Classes
 const { Loader } = require('./meta/gui/loader.class')
 
-// Helpers
-const { saveCanvas, copyCanvas, makeCanvas } = require('./utils/canvas')
+// My Helpers
+const stringFuncs = require('../../../primitives/stringFuncs')
 const fileFuncs = require('./utils/fs/fileFuncs')
+const {
+  saveCanvas,
+  copyCanvas
+} = require('./utils/canvas')
 
-// Modules
+// Installed Modules
 const { ZipArchive } = require('@archiver/archiver')
+
+// Native Modules
 const path = require('path')
 const fs = require('fs')
 
-let loader = null
 async function main(
   filename=null,
   metadata=null,
   mode=null
 ) {
-  let fileparts = []
+  const fileparts = []
 
-  let consoleID = "snes"
+  const consoleID = "snes"
 
-  let SPRITEROOT = fileFuncs.getAPath(
+  const SPRITEROOT = fileFuncs.getAPath(
     [
       "resources",
       "user",
@@ -52,10 +57,12 @@ async function main(
   fileparts.push(metadata)
 
   console.log(` >Loader()`)
+  let loader = null
   loader = new Loader()
   loader.consoleID = consoleID
   console.log(`  >Loader().readFile()`)
   loader = await loader.readFile(fileparts)
+  // console.log(loader.container.sprite)
 
   if (!loader) {
     console.log(`  Failed to Load In Sprite Data`)
@@ -64,12 +71,12 @@ async function main(
 
   let OUTPUT_PATH = fileFuncs.getAPath(
     [
-      loader.sprite.SPRITE_RESOURCE_PATH.replace("app","user"),
+      loader.container.sprite.SPRITE_RESOURCE_PATH.replace("app","user"),
       "sheets",
       "output"
     ]
   )
-  let BINARIES_PATH = path.join(OUTPUT_PATH, "binaries")
+  const BINARIES_PATH = path.join(OUTPUT_PATH, "binaries")
   fs.rmSync(OUTPUT_PATH, { recursive: true, force: true })
   fs.mkdirSync(OUTPUT_PATH, { recursive: true })
   fs.mkdirSync(BINARIES_PATH)
@@ -85,27 +92,28 @@ async function main(
 
     let exportList = fileFuncs.getAFile(
       [
-        loader.sprite.SPRITE_RESOURCE_PATH,
+        loader.container.sprite.SPRITE_RESOURCE_PATH,
         "manifests"
       ],
       "exports.json"
     )
+    exportList = JSON.parse(JSON.stringify(exportList))
 
     if (exportList) {
       for (let exportItem of exportList) {
         saveRes = null
         // Palette Block
         if (exportItem?.type == "palette_block") {
-          let imageFilename = [loader.sprite.file_slug]
+          let imageFilename = [loader.container.sprite.file_slug]
           imageFilename.push("palette_block")
           imageFilename = imageFilename.filter(ele => ele)
           imageFilename = imageFilename.join('-')
-          if (loader.sprite.spriteVersion) { imageFilename += `.${loader.sprite.spriteVersion}` }
+          if (loader.container.sprite.spriteVersion) { imageFilename += `.${loader.container.sprite.spriteVersion}` }
           imageFilename += ".png"
 
           let savePath = path.join(BINARIES_PATH, imageFilename)
 
-          let paletteBlockCanvas = await loader.sprite.renderPaletteBlock()
+          let paletteBlockCanvas = await loader.container.sprite.renderPaletteBlock()
           saveCanvas(
             paletteBlockCanvas,
             savePath
@@ -113,20 +121,20 @@ async function main(
         }
         // Sheet
         if (exportItem?.type == "sheet") {
-          let imageFilename = [loader.sprite.file_slug]
+          let imageFilename = [loader.container.sprite.file_slug]
           imageFilename.push("sheet")
           imageFilename = imageFilename.filter(ele => ele)
           imageFilename = imageFilename.join('-')
-          if (loader.sprite.spriteVersion) { imageFilename += `.${loader.sprite.spriteVersion}` }
+          if (loader.container.sprite.spriteVersion) { imageFilename += `.${loader.container.sprite.spriteVersion}` }
           imageFilename += ".png"
 
-          let baseSheetCopyCanvas = copyCanvas(loader.sprite.baseSheet)
-          let paletteBlockCanvas  = await loader.sprite.renderPaletteBlock()
+          let baseSheetCopyCanvas = copyCanvas(loader.container.sprite.baseSheet)
+          let paletteBlockCanvas  = await loader.container.sprite.renderPaletteBlock()
           if (paletteBlockCanvas) {
             baseSheetCopyCanvas
               .getContext("2d")
               .drawImage(
-                await loader.sprite.renderPaletteBlock(),
+                await loader.container.sprite.renderPaletteBlock(),
                 ...[0,0],
                 ...[
                   paletteBlockCanvas.width,
@@ -148,7 +156,7 @@ async function main(
             savePath
           )
 
-          await loader.sprite.exportAs(".png")
+          // await loader.container.sprite.exportAs(".png")
           savePath = path.join(BINARIES_PATH, imageFilename).replace("-sheet.png",".png")
           saveCanvas(
             baseSheetCopyCanvas,
@@ -159,7 +167,7 @@ async function main(
         }
         // Set
         if (exportItem?.palettes) {
-          saveRes = await loader.sprite.saveSet(
+          saveRes = await loader.container.sprite.saveSet(
             {
               imageID:      exportItem?.imageID,
               animationID:  exportItem?.animationID,
@@ -179,7 +187,7 @@ async function main(
           }
           if (frameID !== null) {
             // Frame
-            saveRes = await loader.sprite.saveFrame(
+            saveRes = await loader.container.sprite.saveFrame(
               {
                 animationID:  exportItem?.animationID,
                 direction:    exportItem?.direction,
@@ -192,7 +200,7 @@ async function main(
             )
           } else {
             // Animation
-            saveRes = await loader.sprite.saveAnimation(
+            saveRes = await loader.container.sprite.saveAnimation(
               {
                 animationID:  exportItem?.animationID,
                 direction:    exportItem?.direction,
@@ -205,7 +213,7 @@ async function main(
           }
         } else if (exportItem?.imageID) {
           // Image
-          saveRes = await loader.sprite.saveImage(
+          saveRes = await loader.container.sprite.saveImage(
             {
               imageID:  exportItem?.imageID,
               palette:  exportItem?.palette,
@@ -224,25 +232,25 @@ async function main(
     if ([
       "snes/metroid3/samus",
       "snes/zelda3/link"
-    ].contains(`${loader.sprite.consoleID}/${loader.sprite.gameID}/${loader.sprite.spriteID}`)) {
+    ].contains(`${loader.container.sprite.consoleID}/${loader.container.sprite.gameID}/${loader.container.sprite.spriteID}`)) {
       // JSON Metadata
-      let filename = loader.sprite.file_slug
-      if (loader.sprite.spriteVersion) { filename += `.${loader.sprite.spriteVersion}` }
+      let filename = loader.container.sprite.file_slug
+      if (loader.container.spriteVersion) { filename += `.${loader.container.sprite.spriteVersion}` }
       fs.writeFileSync(
         path.join(BINARIES_PATH, `${filename}.json`),
-        JSON.stringify(loader.sprite.metadata,null,2)
+        JSON.stringify(loader.container.metadata,null,2)
       )
       // RDC
-      await loader.sprite.exportAs(".rdc")
+      await loader.container.sprite.exportAs(".rdc", loader.container.metadata)
       // ZSPR
-      await loader.sprite.exportAs(".zspr")
+      await loader.container.sprite.exportAs(".zspr", loader.container.metadata)
 
       // Zip up BINARIES_PATH
-      filename = loader.sprite.file_slug
+      filename = loader.container.sprite.file_slug
       filename += "-binaries"
-      if (loader.sprite.spriteVersion) { filename += `.${loader.sprite.spriteVersion}` }
+      if (loader.container.sprite.spriteVersion) { filename += `.${loader.container.sprite.spriteVersion}` }
       filename += ".zip"
-      let ZIP_PATH = path.join(BINARIES_PATH,"..",filename)
+      const ZIP_PATH = path.join(BINARIES_PATH,"..",filename)
       const output = fs.createWriteStream(ZIP_PATH)
       const archive = new ZipArchive("zip", { zlib: { level: 9 } })
       archive.pipe(output)
@@ -253,9 +261,11 @@ async function main(
     }
 
     let printSprite = {}
-    for (let key of Object.keys(loader.sprite)) {
+    for (let key of Object.keys(loader.container.sprite)) {
       if (key != "baseSheet") {
-        printSprite[key] = JSON.parse(JSON.stringify(loader.sprite[key]))
+        if (loader.container.sprite[key]) {
+          printSprite[key] = JSON.parse(JSON.stringify(loader.container.sprite[key]))
+        }
       }
     }
     // Make keys
@@ -278,8 +288,8 @@ async function main(
   // Get filepaths
   let producedFilenames = produced.map(f => fileFuncs.getAPath(OUTPUT_PATH,f))
 
-  let ret = {
-    metadata: loader.sprite.metadata,
+  const ret = {
+    metadata: loader.container.metadata,
     filenames: producedFilenames
   }
 
@@ -296,13 +306,26 @@ if (require.main === module) {
 
     let producedFilenames = []
 
+    // Z3Link: PNG
     let test = "link.png"
+    // test = "swatchy.png"
+
+    // Z3Link: ZSPR
     // test = "swatchy.zspr"
-    test = "swatchy.png"
     // test = "output\\binaries\\fourswordslink.zspr"
     // test = "fourswordslink.zspr"
+
+    // Z3Link: ZSPR (+Yellow)
+    // test = "swatchy.3.zspr"
+
+    // Z3Link: RDC
+    test = "link.rdc"
+
+    // M3Samus: PNG
     // test = "samus.png"
     // test = "megamanx.png"
+
+    // test = ["link.rdc","fourswordslink.3.zspr","swatchy.3.zspr","swatchy.2.zspr"]
 
     // Link (PNG)
     if ([
@@ -334,10 +357,13 @@ if (require.main === module) {
     // Link (ZSPR)
     if ([
       "swatchy.zspr",
+      "swatchy.3.zspr",
       "fourswordslink.zspr"
     ].contains(test)) {
       let testfile = "swatchy.2.zspr"
-      if (test == "fourswordslink.zspr") {
+      if (test == "swatchy.3.zspr") {
+        testfile = test
+      } else if (test == "fourswordslink.zspr") {
         testfile = "fourswordslink.3.zspr"
       }
       producedFilenames = await main(
@@ -349,6 +375,20 @@ if (require.main === module) {
     if (test.contains("binaries") && test.contains("fourswords")) {
       producedFilenames = await main(
         `zelda3\\link\\sheets\\${test}`,
+        null,
+        "discord"
+      )
+    }
+
+    // Link (RDC)
+    if (test == "link.rdc") {
+      producedFilenames = await main(
+        `zelda3\\link\\sheets\\${test}`,
+        // {
+        //   "sprite.name":        "Link",
+        //   "author.name":        "Nintendo",
+        //   "author.name-short":  "Nintendo"
+        // },
         null,
         "discord"
       )
@@ -380,6 +420,27 @@ if (require.main === module) {
         null,
         "discord"
       )
+    }
+
+    if (Object.getPrototypeOf(test).constructor.name == "Array") {
+      for (let filename of test) {
+        producedFilenames = await main(
+          `zelda3\\link\\sheets\\${filename}`,
+          null,
+          "discord"
+        )
+        console.log(producedFilenames)
+
+        const readline = require('node:readline/promises')
+        const rl = readline.createInterface(
+          {
+            input: process.stdin,
+            output: process.stdout
+          }
+        )
+        await rl.question("Press Enter to continue...")
+        rl.close()
+      }
     }
 
     console.log(producedFilenames)

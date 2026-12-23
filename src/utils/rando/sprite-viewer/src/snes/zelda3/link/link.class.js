@@ -1,17 +1,22 @@
-// Classes
-const { makeCanvas, saveCanvas, setCanvasImageData } = require('../../../utils/canvas')
+// My Classes
+const { ZSPRFile } = require('../../../classes/container/zspr.class')
+const { RDCFile } = require('../../../classes/container/rdc.class')
 const { Zelda3 } = require('../zelda3.class')
 
-// Helpers
+// My Helpers
 const stringFuncs = require('../../../../../../primitives/stringFuncs')
 const fileFuncs = require('../../../utils/fs/fileFuncs')
+const {
+  makeCanvas,
+  cropCanvas,
+  saveCanvas
+} = require('../../../utils/canvas')
 
-// Modules
-const { createImageData } = require('canvas')
+// Native Modules
 const path = require('path')
 const fs = require('fs')
 
-class Z3Link extends Zelda3 {
+module.exports = class Z3Link extends Zelda3 {
   constructor(loader=null) {
     super(loader)
 
@@ -24,16 +29,221 @@ class Z3Link extends Zelda3 {
       "bunny",
       "yellow"
     ]
+
+    this.supportsYellowMail = false
+
     this.wrapUp()
   }
 
+  async checkForYellow(yellowPalette) {
+    if (!yellowPalette) { return }
+    if (this.supportsYellowMail) { return }
+
+    let blackPixel = [0,0,0,0]
+    let notBlack = false
+    for (let pixel of yellowPalette) {
+      // console.log(` Checking: ${pixel}`)
+      if (
+        (pixel[0] == blackPixel[0]) &&
+        (pixel[1] == blackPixel[1]) &&
+        (pixel[2] == blackPixel[2]) &&
+        (pixel[3] == blackPixel[3])
+      ) {
+        // console.log(` This matches!`)
+      } else {
+        notBlack = true
+      }
+    }
+    if (notBlack) {
+      this.supportsYellowMail = true
+    }
+  }
+
+  async buildPalettesFromCanvas(canvas) {
+    let palettes = {}
+    const extractPaletteData = async (paletteI, palCanvas, palData) => {
+      let ret   = []
+      let start = paletteI * (palCanvas.width * 2)
+      let end   = start + (palCanvas.width * 2)
+      for (let i = start; i < end; ++i) {
+        let pixel = [
+          palData[i * 4 + 0],
+          palData[i * 4 + 1],
+          palData[i * 4 + 2],
+          palData[i * 4 + 3]
+        ]
+        if ((i == 0) || (i % 16 == 0)) {
+          if (
+            [
+              0,  // Green
+              3   // Bunny
+            ].contains(paletteI)
+          ) {
+            pixel[3] = 0
+          }
+        }
+        ret.push(pixel)
+      }
+
+      return ret
+    }
+
+    let imageID = "palette_block"
+    let imageCoords = this.layoutData.images[imageID].coords
+
+    let paletteBlockCanvas = await cropCanvas(
+      canvas,
+      {
+        x: imageCoords.upLt[0],
+        y: imageCoords.upLt[1],
+        w: imageCoords.w,
+        h: imageCoords.h
+      }
+    )
+
+    let OUTPUT_PATH = fileFuncs.getAPath(
+      [
+        this.SPRITE_RESOURCE_PATH.replace("app","user"),
+        "sheets",
+        "output"
+      ]
+    )
+    fs.rmSync(OUTPUT_PATH, { recursive: true, force: true })
+    fs.mkdirSync(OUTPUT_PATH, { recursive: true })
+
+    let filename = this.file_slug
+    filename += `-${imageID}`
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+    filename += ".png"
+    saveCanvas(
+      paletteBlockCanvas,
+      path.join(
+        OUTPUT_PATH,
+        filename
+      )
+    )
+
+    const paletteData = paletteBlockCanvas
+      .getContext("2d")
+      .getImageData(
+        0,
+        0,
+        paletteBlockCanvas.width,
+        paletteBlockCanvas.height
+      )
+      .data
+
+    let paletteNames = JSON.parse(JSON.stringify(this.paletteNames))
+    let i = 0
+    for (let paletteID of paletteNames) {
+      palettes[paletteID] = []
+    }
+    palettes["gloves"] = []
+    for (let paletteID of paletteNames) {
+      if (paletteID == "yellow") { continue }
+      console.log(`      Extracting Palette: ${paletteID}`)
+      palettes[paletteID] = await extractPaletteData(i++, paletteBlockCanvas, paletteData)
+    }
+
+    let yellowPalCanvas = await cropCanvas(
+      canvas,
+      {
+        x: imageCoords.upLt[0],
+        y: imageCoords.upLt[1]-2,
+        w: imageCoords.w,
+        h: 2
+      }
+    )
+    const yellowPalData = yellowPalCanvas
+      .getContext("2d")
+      .getImageData(
+        0,
+        0,
+        yellowPalCanvas.width,
+        2
+      )
+      .data
+
+    let paletteID = "yellow"
+    console.log(`      Extracting Palette: ${paletteID}`)
+    palettes[paletteID] = await extractPaletteData(0, yellowPalCanvas, yellowPalData)
+    await this.checkForYellow(palettes.yellow)
+
+    console.log(`      Building Palette:   gloves`)
+    for (let [i,paletteID] of ["blue","red","yellow"].entries()) {
+      if ((paletteID == "yellow") && (!this.supportsYellowMail)) { continue }
+      if (paletteID == "yellow" && (palettes[paletteID].filter(ele => ele))) { continue }
+      if (palettes[paletteID]) {
+        palettes.gloves[i]       = palettes[paletteID][0]
+        palettes[paletteID][0]   = palettes.green[0]
+        palettes[paletteID][13]  = palettes.green[13]
+      }
+    }
+
+    return palettes
+  }
+
+  async buildPalettesFromBinary(data, count) {
+    if (count < 4) {
+      throw new Error(`Not enough palettes found ['${count}']!`)
+    }
+
+    const len     = 30
+    const slices  = []
+
+    for (let i = 0; i < count; i++) {
+      slices.push(
+        await this.convertPalData(data.slice(i * len, (i + 1) * len), true)
+      )
+      let paletteIDs = [
+        "green",
+        "blue",
+        "red"
+      ]
+      if (i < 3) {
+        console.log(`      Extracting Palette: ${paletteIDs[i]}`)
+      }
+    }
+    slices.push(
+      await this.convertPalData(data.slice(count * len, count * len + 4), false)
+    )
+    const palettes = {
+      green:  slices[0],
+      blue:   slices[1],
+      red:    slices[2],
+      gloves: slices[count]
+    }
+    if (count === 4) {
+      console.log(`      Extracting Palette: bunny`)
+      palettes.bunny = slices[3]
+    } else if (count === 5) {
+      console.log(`      Extracting Palette: yellow`)
+      palettes.yellow = slices[3]
+      console.log(`      Extracting Palette: bunny`)
+      palettes.bunny  = slices[4]
+    }
+
+    return palettes
+  }
   async getBinaryPixels() {
     // Sprite Data
     let sprPixels = this.pixels
-    // console.log(sprPixels)
+    // console.log(await this.showEquivs(sprPixels.length))
     let sprBlocks = await this.unflattenBlocks(sprPixels)
     let sprData = await this.blocksToSpr(sprBlocks)
+    // console.log(
+    //   {
+    //     pixels: await this.showEquivs(sprPixels.length),
+    //     blocks: await this.showEquivs(sprBlocks.length),
+    //     sprData: await this.showEquivs(sprData.length)
+    //   }
+    // )
     sprPixels = Buffer.from(sprData)
+    // console.log(
+    //   {
+    //     sprPixels: await this.showEquivs(sprPixels.length)
+    //   }
+    // )
 
     return sprPixels
   }
@@ -41,11 +251,21 @@ class Z3Link extends Zelda3 {
     // Palette Data
     let palettes = []
     for (let [paletteID, palette] of Object.entries(this.palettes)) {
+      if (paletteID == "yellow") { continue }
       if (paletteID == "gloves") { continue }
       palette = palette.slice(1)
       palettes.push(...palette)
+      if (paletteID == "red") {
+        if (this.supportsYellowMail) {
+          palette = this.palettes.yellow.slice(1)
+          palettes.push(...palette)
+        }
+      }
     }
     palettes.push(...this.palettes.gloves)
+    // console.log("Palette Keys", Object.keys(this.palettes))
+    // console.log("All Palettes", this.palettes)
+    // console.log("Gathered Palettes", palettes)
     let bgrs = []
     for (let pixel of palettes) {
       bgrs.push(...(await this.convertRGBAArrayToBGR(pixel)))
@@ -89,237 +309,16 @@ class Z3Link extends Zelda3 {
     return paletteBlockCanvas
   }
 
-  async exportAsZSPR() {
-    let checksum    = null
-    let complement  = null
-    let offset      = 0
-
-    let sprPixels   = await this.getBinaryPixels()
-    let sprPalettes = await this.getBinaryPalettes()
-
-    let pixelMsg    = `Pixels:   ${sprPixels.length} [${0x7000}]    ` + ((sprPixels.length == 0x7000) ? "Y" : "N")
-    let paletteMsg  = `Palettes:   ${(sprPalettes.length+"").padStart(3)} [${0x78}, ${0x7C}] ` + (((sprPalettes.length == 0x78) || (sprPalettes.length == 0x7C)) ? "Y" : "N")
-    // console.log(pixelMsg)
-    // console.log(paletteMsg)
-
-    let metadata = []
-    let metaLength = 0
-    for (let metaKey of ["sprite.name","author.name","author.name-short"]) {
-      let metaBuffer = Buffer.from(this.metadata[metaKey] + "\0", "utf" + (metaKey.contains("short") ? "8" : "16le"))
-      metadata.push(metaBuffer)
-      metaLength += metaBuffer.length
-      // console.log(`${(metaKey+':').padEnd(20)}${this.metadata[metaKey]}`)
-    }
-
-    // Header:                4
-    // Version:               1
-    // Checksum:              4
-    // Sprite Data Location:  4
-    // Sprite Data Length:    2
-    // Palette Data Location: 4
-    // Palette Data Length:   2
-    // Sprite Type ID:        2
-    // RESERVED:              6
-    const headerLength    = 29
-    const pixelLocation   = headerLength + metaLength
-    const paletteLocation = pixelLocation + sprPixels.length
-    const projectedEnd    = paletteLocation + sprPalettes.length
-
-    const zsprBuffer  = new ArrayBuffer(projectedEnd)
-    const zsprView    = new DataView(zsprBuffer)
-
-    let zsprSprite = {}
-    if (Object.getPrototypeOf(this).constructor.name != "ZSPRSpriteData") {
-      // Default to basics
-      zsprSprite.headerFlagStr  = "ZSPR"
-      zsprSprite.version        = 0x01
-      zsprSprite.spriteType     = 0x01
-    } else {
-      // Use loaded .zspr
-      zsprSprite.headerFlagStr  = this.headerFlagStr
-      zsprSprite.version        = this.version
-      zsprSprite.spriteType     = this.spriteType
-    }
-
-    // Header: ZSPR
-    // 4 bytes
-    offset = await this.writeString(
-      "ZSPR Header",
-      zsprSprite.headerFlagStr,
-      offset,
-      zsprView
-    )
-
-    // ZSPR Version Number
-    // 1 byte, 8bit
-    offset = await this.writeBytes(
-      "ZSPR Version Number",
-      zsprSprite.version,
-      offset,
-      zsprView,
-      "8"
-    )
-
-    // Checksum
-    // 4 bytes, 32bit
-    offset = await this.writeBytes(
-      "Checksum",
-      0x00000000,
-      offset,
-      zsprView,
-      "32",
-      true
-    )
-
-    // Sprite Data Location
-    // 4 bytes, 32bit
-    offset = await this.writeBytes(
-      "Sprite Data Location",
-      pixelLocation,
-      offset,
-      zsprView,
-      "32",
-      true
-    )
-
-    // Sprite Data Length
-    // 2 bytes, 16bit
-    offset = await this.writeBytes(
-      "Sprite Data Length",
-      sprPixels.length,
-      offset,
-      zsprView,
-      "16",
-      true
-    )
-
-    // Palette Data Location
-    // 4 bytes, 32bit
-    offset = await this.writeBytes(
-      "Palette Data Location",
-      paletteLocation,
-      offset,
-      zsprView,
-      "32",
-      true
-    )
-
-    // Palette Data Length
-    // 2 bytes, 16bit
-    offset = await this.writeBytes(
-      "Palette Data Length",
-      sprPalettes.length,
-      offset,
-      zsprView,
-      "16",
-      true
-    )
-
-    // Sprite Type
-    // 2 bytes, 16bit
-    /**
-     * 0x01: Player Sprite
-     */
-    offset = await this.writeBytes(
-      "Sprite Type ID",
-      zsprSprite.spriteType,
-      offset,
-      zsprView,
-      "16",
-      true
-    )
-
-    // Reserved1
-    // 4 bytes
-    offset = await this.writeBytes(
-      "RESERVED1",
-      0x00000000,
-      offset,
-      zsprView,
-      "32",
-      true
-    )
-    // Reserved2
-    // 2 bytes
-    offset = await this.writeBytes(
-      "RESERVED2",
-      0x0000,
-      offset,
-      zsprView,
-      "16",
-      true
-    )
-
-    // Sprite Name
-    offset = await this.writeString(
-      "Sprite Name",
-      this.metadata["sprite.name"],
-      offset,
-      zsprView,
-      { wide: true, nullTerm: true }
-    )
-    // Author Name
-    offset = await this.writeString(
-      "Author Name",
-      this.metadata["author.name"],
-      offset,
-      zsprView,
-      { wide: true, nullTerm: true }
-    )
-    // Author Name: Short
-    offset = await this.writeString(
-      "Author Name Short",
-      this.metadata["author.name-short"],
-      offset,
-      zsprView,
-      { nullTerm: true }
-    )
-
-    const uint8View = new Uint8Array(zsprBuffer)
-
-    // Sprite Data
-    offset = await this.writeVBytes("Sprite Data",sprPixels,offset,uint8View)
-
-    // Palette Data
-    offset = await this.writeVBytes("Palette Data",sprPalettes,offset,uint8View)
-
-    console.log(` End ByteIndex:  ${await this.showEquivs(offset)}`)
-
-    console.log(pixelMsg)
-    console.log(paletteMsg)
-
-    checksum     = Uint8Array.from(uint8View).reduce((total, byte) => total + byte, 0)
-    checksum    += 0xFF + 0xFF
-    checksum     = checksum % 0x10000
-    complement   = 0xFFFF - checksum
-    zsprView.setUint16(0x05, checksum, true)
-    zsprView.setUint16(0x07, complement, true)
-
-    let filename = this.file_slug
-    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
-    filename += ".zspr"
-    fs.writeFileSync(
-      path.join(
-        this.SPRITE_RESOURCE_PATH.replace("app","user"),
-        "sheets",
-        "output",
-        "binaries",
-        filename
-      ),
-      Buffer.from(zsprBuffer)
-    )
-  }
-
-  async exportAs(filext) {
+  async exportAs(filext, metadata) {
     if (filext.startsWith('.')) {
       filext = filext.substring(1)
     }
     console.log(`Export as ${filext.toUpperCase()}`)
     if (filext == "rdc") {
-      await this.exportAsRDC()
+      await new RDCFile().save(this, metadata)
     }
     if (filext == "zspr") {
-      await this.exportAsZSPR()
+      await new ZSPRFile().save(this, metadata)
     }
   }
 
@@ -327,6 +326,15 @@ class Z3Link extends Zelda3 {
     let layoutData = await fileFuncs.getSpriteSomethingResource(
       `${this.consoleID}/${this.gameID}/${this.spriteID}/manifests/layout.json`
     )
+
+    if (!layoutData) { console.log(`Layout Data not fetched!`); return }
+
+    for (let key of [
+      "$schema",
+      "comment"
+    ]) {
+      delete layoutData[key]
+    }
 
     let i = 0
     let y = 0
@@ -381,16 +389,23 @@ class Z3Link extends Zelda3 {
       `${this.consoleID}/${this.gameID}/${this.spriteID}/manifests/animations.json`
     )
 
+    if (!animationsData) { console.log(`Animations Data not fetched!`); return }
+
+    for (let key of ["$schema"]) {
+      delete animationsData[key]
+    }
+
     for (let [animationID, animation] of Object.entries(animationsData)) {
-      if (animationID != "$schema") {
-        // console.log(animationID, animation)
-      }
+      // console.log(animationID, animation)
     }
 
     this.animationsData = animationsData
   }
 
   async postLoadProcessing() {
+    console.log(`Supports Yellow: ${this.supportsYellowMail}`)
+    await this.checkForYellow(this.palettes.yellow)
+    console.log(`Supports Yellow: ${this.supportsYellowMail}`)
     for (let imageID of Object.keys(this.layoutData.images)) {
       let bunny = false
       if (["Z5", "Z7"].contains(imageID)) { bunny = true }
@@ -401,5 +416,3 @@ class Z3Link extends Zelda3 {
     }
   }
 }
-
-exports.Z3Link = Z3Link

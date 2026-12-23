@@ -1,0 +1,14 @@
+{
+  "header": {
+    "RDC Header":           { "byteLen": 18 },
+    "RDC Version Number":   { "byteLen":  1 },
+    "Number of RDC Blocks": { "byteLen":  4, "le": true }
+  },
+  "metadata": {
+    "Author Name: Short":   { "byteLen": 1 }
+  },
+  "blockTypes": {
+    "0": "MetaBlock",
+    "1": "Z3Link"
+  }
+}

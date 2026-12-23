@@ -23,7 +23,7 @@ const path = require('path')
 module.exports = class SpriteFileEvent extends FileReaderEvent {
   constructor(client) {
     let evtprops = {
-      filexts:      [ "zspr", "spr", "png" ],
+      filexts:      [ "png", "spr", "zspr", "rdc" ],
       channelName:  "bot-testing",
       moo: ""
     }

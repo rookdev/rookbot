@@ -1,5 +1,6 @@
-
-// Helpers
+// My Helpers
+const stringFuncs = require('../../../../../primitives/stringFuncs')
+const fileFuncs = require('../../utils/fs/fileFuncs')
 const {
   makeCanvas,
   copyCanvas,
@@ -7,9 +8,8 @@ const {
   saveCanvas,
   swapCanvas,
   expandCanvas
-} = require('../utils/canvas')
-const fileFuncs = require('../utils/fs/fileFuncs')
-const stringFuncs = require('../../../../primitives/stringFuncs')
+} = require('../../utils/canvas')
+
 const SPRITESIZE = 896 * 32 // bytes
 const BPPI = [
   [0, 0],
@@ -46,27 +46,38 @@ const BPPI = [
   [7, 3],
 ]
 
-// Modules
-const path = require('path')
-const fs = require('fs')
-
 class SpriteData {
   constructor(loader=null) {
-    this.metadata = {}                // Sprite Name, Author Name
-    this.file_slug = null             // Slug for filenames
-    this.consoleID = null             // Console ID
-    this.gameID = null                // Game ID
-    this.spriteID = null              // Sprite ID
-    this.spriteVersion = null         // Sprite Version
-    this.paletteNames = []            // Palette Names
-    this.data = []                    // ImageData buffer
-    this.pixels = []                  // Binary Pixels
-    this.palettes = {}                // Binary Palettes
-    this.CONSOLE_RESOURCE_PATH = null // Console Path
-    this.SPRITE_RESOURCE_PATH = null  // Sprite Path
+    // All Sprites; from Loader
+    this.file_slug              = null
+    this.spriteVersion          = null
+    this.consoleID              = null
+    this.gameID                 = null
+    this.spriteID               = null
+    this.CONSOLE_RESOURCE_PATH  = null
+
+    // Later; from Sprite-specific class
+    this.input                = null
+    this.pixels               = null
+    this.palettes             = null
+    this.paletteNames         = null
+    this.layoutData           = null
+    this.animationsData       = null
+    this.baseSheet            = null
+    this.SPRITE_RESOURCE_PATH = null
+
+    // Z3Link-specific
+    this.supportsYellowMail = null
 
     if (loader) {
-      for (let key of Object.keys(loader)) {
+      for (let key of [
+        "file_slug",
+        "spriteVersion",
+        "consoleID",
+        "gameID",
+        "spriteID",
+        "CONSOLE_RESOURCE_PATH"
+      ]) {
         this[key] = loader[key]
       }
     }
@@ -89,6 +100,7 @@ class SpriteData {
     let gameManifest = await fileFuncs.getSpriteSomethingResource(
       `${this.consoleID}/${this.gameID}/manifests/manifest.json`
     )
+
     if (gameManifest) {
       for (let [_, spriteData] of Object.entries(gameManifest)) {
         if (spriteData["folder name"] == this.spriteID) {
@@ -110,10 +122,6 @@ class SpriteData {
     )
   }
 
-  async readFile() {
-    throw Error(`SpriteFile:readFile() Must be overridden`)
-  }
-
   async getOCR() {
     return {
       "sprite.name":        "Untitled",
@@ -124,10 +132,6 @@ class SpriteData {
 
   async getLayout() {
     throw Error(`SpriteFile:getLayout() Must be overridden`)
-  }
-
-  async getPalettes() {
-    throw Error(`SpriteFile:getPalettes() Must be overridden`)
   }
 
   async getAnimations() {
@@ -142,6 +146,7 @@ class SpriteData {
     // do nothing
   }
 
+  // Blocks to SPR
   // AI Disclosure: Duck.ai wrote this, seems legit
   async blocksToSpr(blocks) {
     const sprData = [];
@@ -167,6 +172,7 @@ class SpriteData {
     return sprData;
   }
 
+  // Blocks to Pixels
   // AI Disclosure: Duck.ai wrote this, seems legit
   async unflattenBlocks(pixels, width=this.baseSheet.width, height=this.baseSheet.height) {
     if (width % 8 !== 0 || height % 8 !== 0) {
@@ -206,6 +212,7 @@ class SpriteData {
     return blocks;
   }
 
+  // RGBA -> BGR
   async convertRGBAArrayToBGR(c) {
     // RGBA -> BGR Dec
     // AI Disclosure: Duck.ai wrote this, seems legit
@@ -227,297 +234,47 @@ class SpriteData {
     return bgr
   }
 
-  async showEquivs(start=null, end=null, le=null) {
-    let decStr = ""
-    let hexStr = ""
+  // BGR -> RGBA
+  async convertBGRToRGBAArray(bgr) {
+    const rgba = []
+    rgba[0] = (bgr % 32) * 8                             // R
+    rgba[1] = (Math.floor(bgr /   32) % 32) * 8          // G
+    rgba[2] = (Math.floor(bgr / 1024) % 32) * 8          // B
+    rgba[3] = bgr != 0 ? 255 : 0 // Black is Transparent // A
 
-    if (start || (start == 0)) {
-      decStr += `$${start}`
-      let hex = start.toString(16).toUpperCase().padStart(4,'0')
-      if (le) {
-        hex = (hex.match(/.{2}/g) || []).reverse().join("");
-      }
-      hexStr += `0x${hex}`
-    }
-
-    if (end) {
-      decStr += `-$${end}`
-      let hex = end.toString(16).toUpperCase().padStart(4,'0')
-      if (le) {
-        hex = (hex.match(/.{2}/g) || []).reverse().join("");
-      }
-      hexStr += `-0x${hex}`
-    }
-
-    if (!end) {
-      decStr = `[${decStr}]`
-      hexStr = `[${hexStr}]`
-    } else {
-      decStr = `(${decStr})`
-      hexStr = `(${hexStr})`
-    }
-
-    return decStr + ' ' + hexStr
+    return rgba
   }
 
-  async writeString(label, str, offset, destination, opts=null) {
-    let oldPtr = offset + 0
-
-    let wide = opts?.wide && opts.wide
-    let nullTerm = opts?.nullTerm && opts.nullTerm
-    if (nullTerm) { str += "\0" }
-    for (let i = 0; i < str.length; i++) {
-      destination[`setUint${wide?16:8}`](offset,str.charCodeAt(i),true)
-      offset += (wide ? 2 : 1)
+  // Binary Palettes -> RGBA Palettes
+  async convertPalData(data, addBlack=false) {
+    const palette = []
+    const dv      = new DataView(data.buffer)
+    for (let i = 0; i < data.length / 2; i++) {
+      palette[i] = await this.convertBGRToRGBAArray(dv.getUint16(i * 2, true))
     }
-    // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
-    // console.log(`  "${str}"`)
-    // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
-
-    return offset
-  }
-  async writeBytes(label, data, offset, destination, dataType, le) {
-    let oldPtr = offset + 0
-
-    if (dataType) {
-      let LE = le
-      destination[`setUint${dataType}`](offset, data, LE)
-      offset += dataType / 8
-      // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
-      if ((data.length < 18) || true) {
-        if (parseInt(data)) {
-          // console.log(`  ` + (await this.showEquivs(data, null, le)))
-        } else {
-          // console.log(`  ` + data)
-        }
-      }
-      // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
+    if (addBlack) {
+      palette.unshift(await this.convertBGRToRGBAArray(0))
     }
 
-    return offset
-  }
-  async writeVBytes(label, data, offset, destination) {
-    let oldPtr = offset + 0
-    if (Object.getPrototypeOf(data).constructor.name == "Object") {
-      let i = 0
-      for (let [pieceLabel, piece] of Object.entries(data)) {
-        offset += piece.length
-        // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label} (${pieceLabel}) [${i++}]]`)
-        destination.set(piece, oldPtr)
-        // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
-        oldPtr = offset
-      }
-    } else {
-      offset += data.length
-      // console.log(` Wrte ByteIndex: ${await this.showEquivs(oldPtr,offset-1)} [${label}]`)
-      destination.set(data, oldPtr)
-      // console.log(`  >ByteLength:   ${await this.showEquivs(offset - oldPtr)}`)
-    }
-
-    return offset
-  }
-
-  async exportAsRDC() {
-    let sprPixels = await this.getBinaryPixels()
-    let sprPalettes = await this.getBinaryPalettes()
-
-    let pixelMsg    = `Pixels:   ${sprPixels.length} [${0x7000}]    ` + ((sprPixels.length == 0x7000) ? "Y" : "N")
-    let paletteMsg  = `Palettes:   ${(sprPalettes.length+"").padStart(3)} [${0x78}, ${0x7C}] ` + (((sprPalettes.length == 0x78) || (sprPalettes.length == 0x7C)) ? "Y" : "N")
-    // console.log(pixelMsg)
-    // console.log(paletteMsg)
-
-    let metaData = JSON.stringify(
-      {
-        "title": this.metadata["sprite.name"],
-        "author": this.metadata["author.name"]
-      }
-    )
-    let metaBlock = Buffer.from([0])
-    metaBlock = Buffer.concat([metaBlock,Buffer.from([0x38])])
-    metaBlock = Buffer.concat([metaBlock,Buffer.from([0])])
-    metaBlock = Buffer.concat([metaBlock,Buffer.from([0])])
-    metaBlock = Buffer.concat([metaBlock,Buffer.from([0])])
-    metaBlock = Buffer.concat([metaBlock,Buffer.from(metaData, "utf-8")])
-
-    // Create Directory
-    // Collect (type & data) and count blocks
-    let blocks = [
-      {
-        label:    "Meta Block",
-        type:     0x00,
-        location: 0x00,
-        data:     metaBlock
-      },
-      {
-        label:    "Link Block",
-        type:     0x01,
-        location: 0x00,
-        data:     { "Sprite Data": sprPixels, "Palette Data": sprPalettes }
-      }
-    ]
-
-    // Header:            18
-    // Version:            1
-    // Number of Blocks:   4
-    const headerLength = 18 + 1 + 4
-
-    // Blocks
-    //  Type:              4
-    //  Location:          4
-    const directoryLength = blocks.length * (4 + 4)
-
-    const authorShortLength = this.metadata["author.name-short"].length
-
-    // Blocks Length
-    let blocksLength = 0
-    for (let block of blocks) {
-      if (Object.getPrototypeOf(block.data).constructor.name == "Object") {
-        for (let [pieceLabel, piece] of Object.entries(block.data)) {
-          // console.log(`${block.label}: ${pieceLabel}: Many Datas: ${headerLength+directoryLength+blocksLength}-${headerLength+directoryLength+blocksLength+piece.length-1}`)
-          blocksLength += piece.length
-        }
-      } else {
-        // console.log(`${block.label}: A Data: ${headerLength+directoryLength+blocksLength}-${headerLength+directoryLength+blocksLength+block.data.length-1}`)
-        blocksLength += block.data.length
-      }
-    }
-
-    const projectedEnd = headerLength + directoryLength + authorShortLength + blocksLength
-
-    console.log(`RDC Length: ${await this.showEquivs(projectedEnd)}`)
-    const rdcBuffer = new ArrayBuffer(projectedEnd)
-    const rdcView = new DataView(rdcBuffer)
-    let offset  = 0
-
-    // Header: RETRODATACONTAINER
-    // 18 bytes
-    offset = await this.writeString(
-      "RDC Header",
-      "RETRODATACONTAINER",
-      offset,
-      rdcView
-    )
-
-    // RDC Version Number
-    // 1 byte, 8bit
-    offset = await this.writeBytes(
-      "RDC Version Number",
-      0x01,
-      offset,
-      rdcView,
-      "8"
-    )
-
-    // Number of RDC Blocks
-    // 4 bytes, 32bit
-    offset = await this.writeBytes(
-      "Number of RDC Blocks",
-      blocks.length,
-      offset,
-      rdcView,
-      "32",
-      true
-    )
-
-    // Calculate Block Locations
-    let i = 0
-    let fakePtr = offset + authorShortLength
-    //          Blocks Amount * (Type + Location)
-    fakePtr += (blocks.length * (4 + 4))
-    for (let block of blocks) {
-      // RDC Block Location
-      if (i == 0) { fakePtr++ } else { fakePtr-- }
-      blocks[i].location = fakePtr
-      if (Object.getPrototypeOf(block.data).constructor.name == "Object") {
-        for (let [label, piece] of Object.entries(block.data)) {
-          fakePtr += piece.length
-        }
-      } else {
-        fakePtr += block.data.length
-      }
-      i++
-    }
-
-    // Output Block Types & Locations
-    i = 0
-    for (let block of blocks) {
-      // RDC Block Type
-      // 4 bytes, 32bit
-      offset = await this.writeBytes(
-        `[${i}] Type: '${block.label}'`,
-        block.type,
-        offset,
-        rdcView,
-        "32",
-        true
-      )
-      // RDC Block Location
-      // 4 bytes, 32bit
-      offset = await this.writeBytes(
-        `[${i}] Location: '${block.label}'`,
-        block.location,
-        offset,
-        rdcView,
-        "32",
-        true
-      )
-      i++
-    }
-
-    // Author Name
-    offset = await this.writeString(
-      "Author Name",
-      this.metadata["author.name-short"],
-      offset,
-      rdcView
-    )
-
-    const uint8View = new Uint8Array(rdcBuffer)
-
-    // Output Block Datas
-    i = 0
-    for (let block of blocks) {
-      // RDC Block Data
-      offset = await this.writeVBytes(
-        `[${i}] Data: '${block.label}'`,
-        block.data,
-        offset,
-        uint8View
-      )
-      i++
-    }
-
-    console.log(` End ByteIndex:  ${await this.showEquivs(offset)}`)
-
-    console.log(pixelMsg)
-    console.log(paletteMsg)
-
-    let filename = this.file_slug
-    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
-    filename += ".rdc"    
-    fs.writeFileSync(
-      path.join(
-        this.SPRITE_RESOURCE_PATH.replace("app","user"),
-        "sheets",
-        "output",
-        "binaries",
-        filename
-      ),
-      Buffer.from(rdcBuffer)
-    )
+    return palette
   }
 
   async exportAs(filext) {
     if (filext.startsWith('.')) {
       filext = filext.substring(1)
     }
-    switch(filext) {
-      case "png":
-        console.warn(`  !Already exported as ${filext}`)
-        break
-      default:
-        await this[`exportAs${filext.toUpperCase()}`]()
-        break
+
+    try {
+      switch(filext) {
+        case "png":
+          console.warn(`  !Already exported as ${filext}`)
+          break
+        default:
+          await this[`exportAs${filext.toUpperCase()}`]()
+          break
+      }
+    } catch (error) {
+      console.log(error,error.stack)
     }
   }
 
@@ -706,10 +463,15 @@ class SpriteData {
     let consoleMessage = `  ${Object.getPrototypeOf(this)?.constructor?.name} Save Set: `
 
     if (setOpts?.palettes) {
+      // console.log("Got Selected Palettes!")
       if (setOpts.palettes.includes("yellow")) {
+        // console.log("Includes Yellow!")
         if (!this.supportsYellowMail) {
+          // console.log("We don't support Yellow, delete it!")
           delete setOpts.palettes[setOpts.palettes.indexOf("yellow")]
+          // console.log(setOpts.palettes)
           setOpts.palettes = setOpts.palettes.filter(ele => ele)
+          // console.log(setOpts.palettes)
         }
       }
     }
@@ -735,6 +497,11 @@ class SpriteData {
 
     if (setOpts?.animationID) {
       let className = Object.getPrototypeOf(this)?.constructor?.name
+      if (
+        `${this.consoleID}/${this.gameID}/${this.spriteID}` == "snes/zelda3/link"
+      ) {
+        className = "ZSPRSpriteData"
+      }
       switch(className) {
         case "SPRSpriteData":
         case "ZSPRSpriteData":

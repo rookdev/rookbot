@@ -1,27 +1,29 @@
-// Classes
-const { SpriteData } = require('../../spritedata.class')
+// My Classes
+const { Container } = require('./container.class')
 
-// Helpers
+// My Helpers
 const {
   makeCanvas,
   Image
-} = require('../../../utils/canvas')
-const fileFuncs = require('../../../utils/fs/fileFuncs')
+} = require('../../utils/canvas')
+const fileFuncs = require('../../utils/fs/fileFuncs')
 
-// Modules
+// Installed Modules
 const imgProbe = require('probe-image-size')
+
+// Native Modules
 const fs = require('fs')
 
-module.exports = class PNGSpriteData extends SpriteData {
-  constructor(loader=null) {
-    super(loader)
+class PNGFile extends Container {
+  constructor(conOpts={}) {
+    super(conOpts)
   }
 
-  async readFile(imgSrcData, cb) {
+  async read(buffer, cb=null) {
     console.log(`    Reading PNG`)
-    if (!imgSrcData) { console.log(`     No Image Source Data`); return false }
-    this.data = imgSrcData
-    let imgDims = imgProbe.sync(imgSrcData)
+    if (!buffer) { console.log(`     No Image Source Data`); return false }
+    this.data = buffer
+    let imgDims = imgProbe.sync(buffer)
     if (!imgDims) { console.log(`     Couldn't get Image Dimensions`); return false }
     this.dims = imgDims
 
@@ -60,7 +62,7 @@ module.exports = class PNGSpriteData extends SpriteData {
         "snes",
         foundGame,
         foundSprite,
-        `png${foundSprite}.class`
+        `${foundSprite}.class`
       ]
     )
     const s = require(spriteClassPath)
@@ -88,7 +90,7 @@ module.exports = class PNGSpriteData extends SpriteData {
           await sprite.getLayout()
           // Get palettes
           console.log(`     Getting Palette Data`)
-          await sprite.getPalettes(canvas)
+          sprite.palettes = await sprite.buildPalettesFromCanvas(canvas)
           // Get animations
           console.log(`     Getting Animations Data`)
           await sprite.getAnimations()
@@ -123,11 +125,15 @@ module.exports = class PNGSpriteData extends SpriteData {
           resolve()
         }
 
-        img.src = imgSrcData
+        img.src = buffer
       }
     ))
     await Promise.all(promiseArray)
-    
-    return sprite
+
+    this.sprite = sprite
+
+    return this
   }
 }
+
+exports.PNGFile = PNGFile

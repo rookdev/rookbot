@@ -1,0 +1,50 @@
+Main
+ Loader()
+  Loader().readFile()
+  SpriteData
+   PNGSpriteData
+   RDCSpriteData
+    Container
+     Header:                RETRODATACONTAINER
+     Version:               0x01
+     Number of RDC Blocks:  0x0000
+     Directory:             [0x00,0x00]
+     Author Name Short:     ""
+     Blocks:                []
+      MetaBlock:            {title:"",author:""} : Sprite Name, Author Name
+      DataBlock:            [0x00...]
+       Z3Link:              [Pixels, Palettes]
+    Sprite Slug Data:
+     Directory has Sprite Type ID
+      Console ID:           snes
+      Game ID:              zelda3
+      Sprite ID:            link
+    Sprite
+     Layout Data:           manifests/layout.json
+     Palette Data:          {green:[],blue:[],red:[],yellow:[],bunny:[],gloves:[]}
+     Animations Data:       manifests/animations.json
+     Pixel Data:            [0x00...]
+   SPRSpriteData
+   ZSPRSpriteData
+    Container
+     Header:                ZSPR
+     Version:               0x01
+     Checksum:              0x00000000
+     Sprite Data Location:  0x0000
+     Sprite Data Length:    0x00
+     Palette Data Location: 0x0000
+     Palette Data Length:   0x00
+     Sprite Type ID:        0x00
+     Sprite Name:           ""
+     Author Name:           ""
+     Author Name Short:     ""
+    Sprite Slug Data
+     Sprite Type ID...
+      Console ID:           snes
+      Game ID:              zelda3
+      Sprite ID:            link
+    Sprite
+     Layout Data:           manifests/layout.json
+     Palette Data:          {green:[],blue:[],red:[],yellow:[],bunny:[],gloves:[]}
+     Animations Data:       manifests/animations.json
+     Pixel Data:            [0x00...]

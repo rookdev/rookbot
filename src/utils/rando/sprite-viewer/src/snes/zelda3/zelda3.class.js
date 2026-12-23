@@ -1,5 +1,5 @@
-// Classes
-const { SpriteData } = require('../../classes/spritedata.class')
+// My Classes
+const { SpriteData } = require('../../classes/sprite/spritedata.class')
 
 class Zelda3 extends SpriteData {
   constructor(loader=null) {

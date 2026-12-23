@@ -1,0 +1,19 @@
+{
+  "header": {
+    "ZSPR Header":            { "byteLen": 4 },
+    "ZSPR Version":           { "byteLen": 1 },
+    "Checksum":               { "byteLen": 4 },
+    "Sprite Data Location":   { "byteLen": 4, "le": true },
+    "Sprite Data Length":     { "byteLen": 2, "le": true },
+    "Palette Data Location":  { "byteLen": 4, "le": true },
+    "Palette Data Length":    { "byteLen": 2, "le": true },
+    "Sprite Type ID":         { "byteLen": 2, "le": true },
+    "RESERVED1":              { "byteLen": 4 },
+    "RESERVED2":              { "byteLen": 2 }
+  },
+  "metadata": {
+    "Sprite Name":        { "key": "sprite.name",       "byteLen": 2 },
+    "Author Name":        { "key": "author.name",       "byteLen": 2 },
+    "Author Name Short":  { "key": "author.name-short", "byteLen": 1 }
+  }
+}
