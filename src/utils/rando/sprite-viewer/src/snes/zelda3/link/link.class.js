@@ -174,7 +174,7 @@ module.exports = class Z3Link extends Zelda3 {
     for (let [i,paletteID] of ["blue","red","yellow"].entries()) {
       if ((paletteID == "yellow") && (!this.supportsYellowMail)) { continue }
       if (paletteID == "yellow" && (palettes[paletteID].filter(ele => ele))) { continue }
-      if (palettes[paletteID]) {
+      if (palettes[paletteID] && palettes[paletteID][0]) {
         palettes.gloves[i]       = palettes[paletteID][0]
         palettes[paletteID][0]   = palettes.green[0]
         palettes[paletteID][13]  = palettes.green[13]
@@ -248,22 +248,29 @@ module.exports = class Z3Link extends Zelda3 {
 
     return sprPixels
   }
-  async getBinaryPalettes() {
+  async getBinaryPalettes(mode="modern") {
     // Palette Data
     let palettes = []
     for (let [paletteID, palette] of Object.entries(this.palettes)) {
       if (paletteID == "yellow") { continue }
       if (paletteID == "gloves") { continue }
-      palette = palette.slice(1)
+      if (mode == "modern") {
+        palette = palette.slice(1)
+      }
       palettes.push(...palette)
       if (paletteID == "red") {
         if (this.supportsYellowMail) {
-          palette = this.palettes.yellow.slice(1)
+          palette = this.palettes.yellow
+          if (mode == "modern") {
+            palette = palette.slice(1)
+          }
           palettes.push(...palette)
         }
       }
     }
-    palettes.push(...this.palettes.gloves)
+    if (mode == "modern") {
+      palettes.push(...this.palettes.gloves)
+    }
     // console.log("Palette Keys", Object.keys(this.palettes))
     // console.log("All Palettes", this.palettes)
     // console.log("Gathered Palettes", palettes)
@@ -283,7 +290,7 @@ module.exports = class Z3Link extends Zelda3 {
         "yellow"  // Yellow's gonna be placed at the beginning
       ].includes(paletteID)) { continue }
       palette = JSON.parse(JSON.stringify(palette))
-      if (this.palettes.gloves) {
+      if (this.palettes.gloves && (this.palettes.gloves.length > 0)) {
         for (let [paletteCheck, glovePixelID] of Object.entries({"blue": 0,"red": 1})) {
           if (paletteCheck == paletteID) {
             palette[0]  = this.palettes.gloves[glovePixelID]
@@ -318,7 +325,7 @@ module.exports = class Z3Link extends Zelda3 {
 
     if (Object.getPrototypeOf(paletteID).constructor.name == "Array") {
       newPalette = this.palettes[paletteID[0]]
-      if (this.palettes?.gloves) {
+      if (this.palettes?.gloves && (this.palettes.gloves.length > 0)) {
         let glovesID = ["power","titan"].indexOf(paletteID[1])
         if (glovesID > -1) {
           newPalette[13] = this.palettes.gloves[glovesID]
@@ -333,17 +340,47 @@ module.exports = class Z3Link extends Zelda3 {
     return canvas
   }
 
-  async exportAs(filext, metadata) {
-    if (filext.startsWith('.')) {
-      filext = filext.substring(1)
-    }
-    console.log(`Export as ${filext.toUpperCase()}`)
-    if (filext == "rdc") {
-      await new RDCFile().save(this, metadata)
-    }
-    if (filext == "zspr") {
-      await new ZSPRFile().save(this, metadata)
-    }
+  async exportAs4BPP() {
+    let FOURbpp = await this.getBinaryPixels()
+
+    let filename = this.file_slug
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+    filename += ".4bpp"
+
+    fs.writeFileSync(
+      path.join(
+        this.SPRITE_RESOURCE_PATH.replace("app","user"),
+        "sheets",
+        "output",
+        "binaries",
+        filename
+      ),
+      Buffer.from(FOURbpp)
+    )
+  }
+  async exportAsPAL() {
+    let palData = await this.getBinaryPalettes("ancient")
+
+    let filename = this.file_slug
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+    filename += ".pal"
+
+    fs.writeFileSync(
+      path.join(
+        this.SPRITE_RESOURCE_PATH.replace("app","user"),
+        "sheets",
+        "output",
+        "binaries",
+        filename
+      ),
+      Buffer.from(palData)
+    )
+  }
+  async exportAsRDC(metadata) {
+    await new RDCFile().save(this, metadata)
+  }
+  async exportAsZSPR(metadata) {
+    await new ZSPRFile().save(this, metadata)
   }
 
   async getLayout() {

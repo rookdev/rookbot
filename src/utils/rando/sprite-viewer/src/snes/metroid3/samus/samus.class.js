@@ -349,13 +349,6 @@ module.exports = class M3Samus extends Metroid3 {
     }
   }  
   
-  async exportAsRDC() {
-    console.log(`M3Samus:exportAsRDC(): NYI`)
-  }
-  async exportAsZSPR() {
-    console.log(`M3Samus:exportAsZSPR(): Not Applicable`)
-  }
-
   async postLoadProcessing() {
     let paletteIntervals = {}
     let i = 0

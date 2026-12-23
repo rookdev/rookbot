@@ -240,6 +240,10 @@ async function main(
         path.join(BINARIES_PATH, `${filename}.json`),
         JSON.stringify(loader.container.metadata,null,2)
       )
+      // 4BPP
+      await loader.container.sprite.exportAs(".4bpp", loader.container.metadata)
+      // Binary Palette
+      await loader.container.sprite.exportAs(".pal", loader.container.metadata)
       // RDC
       await loader.container.sprite.exportAs(".rdc", loader.container.metadata)
       // ZSPR
@@ -311,7 +315,7 @@ if (require.main === module) {
     // test = "swatchy.png"
 
     // Z3Link: ZSPR
-    test = "swatchy.zspr"
+    // test = "swatchy.zspr"
     // test = "output\\binaries\\fourswordslink.zspr"
     // test = "fourswordslink.zspr"
 

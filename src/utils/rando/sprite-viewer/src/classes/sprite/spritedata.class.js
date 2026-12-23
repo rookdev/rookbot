@@ -255,22 +255,32 @@ class SpriteData {
     return palette
   }
 
-  async exportAs(filext) {
+  async exportAs(filext, metadata) {
     if (filext.startsWith('.')) {
       filext = filext.substring(1)
     }
+    filext = filext.toLowerCase()
 
-    try {
-      switch(filext) {
-        case "png":
-          console.warn(`  !Already exported as ${filext}`)
-          break
-        default:
-          await this[`exportAs${filext.toUpperCase()}`]()
-          break
+    if (filext == "png") {
+      console.warn(`  !Already exported as ${filext}`)
+    } else {
+      let supportedTypes = Object.getOwnPropertyNames(
+        Object.getPrototypeOf(this)
+      )
+      .filter(
+        k =>
+          k.startsWith("exportAs")
+      )
+      .map(
+        e =>
+          e.replace("exportAs","").toLowerCase()
+      )
+      if (supportedTypes.includes(filext)) {
+        console.log(`  Exporting as ${filext.toUpperCase()}`)
+        await this[`exportAs${filext.toUpperCase()}`](metadata)
+      } else {
+        console.log(`  ${Object.getPrototypeOf(this).constructor.name}:exportAs${filext.toUpperCase()}(): NYI`)
       }
-    } catch (error) {
-      console.log(error,error.stack)
     }
   }
 
