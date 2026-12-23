@@ -1,5 +1,5 @@
 // My Classes
-const { SPRFile } = require('./spr.class')
+const { Container } = require('./container.class')
 
 // My Helpers
 const {
@@ -12,7 +12,7 @@ const fileFuncs = require('../../utils/fs/fileFuncs')
 const path = require('path')
 const fs = require('fs')
 
-class ZSPRFile extends SPRFile {
+class ZSPRFile extends Container {
   constructor() {
     super(
       {
@@ -33,56 +33,71 @@ class ZSPRFile extends SPRFile {
     // Read ZSPR into memory
     this.data = new Uint8ClampedArray(buffer)
 
-    let offset  = 0
-    let readRes = []
+    let sprDataOffset = 0
+    let sprDataLength = 0
+    let palDataOffset = 0
+    let palDataLength = 0
 
-    let responses = {}
-    let manifest = await fileFuncs.getAFile(
-      [
-        ".",
-        "resources",
-        "app",
-        "meta",
-        "specs"
-      ],
-      "zspr.1.json"
-    )
+    if (this.version <= 0x00) {
+      this.consoleID  = "snes"
+      this.gameID     = "zelda3"
+      this.spriteID   = "link"
+      sprDataOffset   = 0x0000
+      sprDataLength   = 0x7000
+      palDataOffset   = 0x7000
+      palDataLength   = 0x007C
+    } else if (this.version > 0x00) {
+      let offset  = 0
+      let readRes = []
 
-    for (let [chunkLabel, chunkData] of Object.entries(manifest.header)) {
-      readRes = await this.readBytes(
-        chunkLabel,
-        this.data,
-        offset,
-        chunkData.byteLen,
-        chunkData?.le
+      let responses = {}
+      let manifest = await fileFuncs.getAFile(
+        [
+          ".",
+          "resources",
+          "app",
+          "meta",
+          "specs"
+        ],
+        "zspr.1.json"
       )
-      offset = readRes[1]
-      readRes = readRes[0]
-      responses[chunkLabel] = readRes
-    }
 
-    // Check header, should be ZSPR
-    // 4 bytes
-    if (responses["ZSPR Header"] != String.fromCharCode(...this.headerFlag)) {
-      throw new Error(`Not a valid ZSPR header: [${responses['ZSPR Header']}]`)
-    }
+      for (let [chunkLabel, chunkData] of Object.entries(manifest.header)) {
+        readRes = await this.readBytes(
+          chunkLabel,
+          this.data,
+          offset,
+          chunkData.byteLen,
+          chunkData?.le
+        )
+        offset = readRes[1]
+        readRes = readRes[0]
+        responses[chunkLabel] = readRes
+      }
 
-    this.version        = responses["ZSPR Version"]
-    this.checksum       = responses["Checksum"]
-    const sprDataOffset = responses["Sprite Data Location"]
-    const sprDataLength = responses["Sprite Data Length"]
-    const palDataOffset = responses["Palette Data Location"]
-    const palDataLength = responses["Palette Data Length"]
-    this.spriteType     = responses["Sprite Type ID"]
+      // Check header, should be ZSPR
+      // 4 bytes
+      if (responses["ZSPR Header"] != String.fromCharCode(...this.headerFlag)) {
+        throw new Error(`Not a valid ZSPR header: [${responses['ZSPR Header']}]`)
+      }
 
-    if (this.spriteType !== 0x01) {
-      throw new Error("Not a Player Sprite")
-    }
+      this.version    = responses["ZSPR Version"]
+      this.checksum   = responses["Checksum"]
+      sprDataOffset   = responses["Sprite Data Location"]
+      sprDataLength   = responses["Sprite Data Length"]
+      palDataOffset   = responses["Palette Data Location"]
+      palDataLength   = responses["Palette Data Length"]
+      this.spriteType = responses["Sprite Type ID"]
 
-    for (let [chunkLabel,chunkData] of Object.entries(manifest.metadata)) {
-      readRes = await this.readString(chunkLabel,this.data,offset,chunkData.byteLen)
-      offset  = readRes[1]; readRes = readRes[0]
-      this.metadata[chunkData.key] = readRes
+      if (this.spriteType !== 0x01) {
+        throw new Error("Not a Player Sprite")
+      }
+
+      for (let [chunkLabel,chunkData] of Object.entries(manifest.metadata)) {
+        readRes = await this.readString(chunkLabel,this.data,offset,chunkData.byteLen)
+        offset  = readRes[1]; readRes = readRes[0]
+        this.metadata[chunkData.key] = readRes
+      }
     }
 
     // Slice pixel data
@@ -95,9 +110,9 @@ class ZSPRFile extends SPRFile {
     const sprBlocks = await this.sprTo8x8Blocks(sprData)
 
     if (this.spriteType == 0x01) {
-      this.consoleID = "snes"
-      this.gameID = "zelda3"
-      this.spriteID = "link"
+      this.consoleID  = "snes"
+      this.gameID     = "zelda3"
+      this.spriteID   = "link"
     }
 
     // Get Sprite-Specific class

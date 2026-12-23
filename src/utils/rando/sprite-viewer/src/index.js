@@ -311,7 +311,7 @@ if (require.main === module) {
     // test = "swatchy.png"
 
     // Z3Link: ZSPR
-    // test = "swatchy.zspr"
+    test = "swatchy.zspr"
     // test = "output\\binaries\\fourswordslink.zspr"
     // test = "fourswordslink.zspr"
 
@@ -319,7 +319,10 @@ if (require.main === module) {
     // test = "swatchy.3.zspr"
 
     // Z3Link: RDC
-    test = "link.rdc"
+    // test = "link.rdc"
+
+    // Z3Link: SPR
+    // test = "pika.spr"
 
     // M3Samus: PNG
     // test = "samus.png"
@@ -330,7 +333,8 @@ if (require.main === module) {
     // Link (PNG)
     if ([
       "swatchy.png",
-      "link.png"
+      "link.png",
+      "pika.spr"
     ].contains(test)) {
       let testfile = "link.png"
       let meta = {
@@ -344,6 +348,14 @@ if (require.main === module) {
           "sprite.name":        "Swatchy",
           "author.name":        "Minnie Trethewey",
           "author.name-short":  "MinnieTrethewey"
+        }
+      }
+      if (test == "pika.spr") {
+        testfile = "pika.2.spr"
+        meta = {
+          "sprite.name":        "Pikachu",
+          "author.name":        "Touchan",
+          "author.name-short":  "Touchan"
         }
       }
 

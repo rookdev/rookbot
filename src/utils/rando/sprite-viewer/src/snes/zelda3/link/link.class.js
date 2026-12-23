@@ -9,6 +9,7 @@ const fileFuncs = require('../../../utils/fs/fileFuncs')
 const {
   makeCanvas,
   cropCanvas,
+  swapCanvas,
   saveCanvas
 } = require('../../../utils/canvas')
 
@@ -307,6 +308,29 @@ module.exports = class Z3Link extends Zelda3 {
     paletteBlockCanvasCTX.putImageData(imageData,0,0)
 
     return paletteBlockCanvas
+  }
+  async applyPalette(canvas, paletteID) {
+    // Apply palette
+    // Default just gets this.palettes[paletteID]
+    // Z3Link gets this.palettes[paletteID] and swaps in this.palettes.gloves[x] accordingly
+    let basePalette = this.palettes[this.paletteNames[0]]
+    let newPalette = null
+
+    if (Object.getPrototypeOf(paletteID).constructor.name == "Array") {
+      newPalette = this.palettes[paletteID[0]]
+      if (this.palettes?.gloves) {
+        let glovesID = ["power","titan"].indexOf(paletteID[1])
+        if (glovesID > -1) {
+          newPalette[13] = this.palettes.gloves[glovesID]
+        } 
+      }
+    } else {
+      newPalette = this.palettes[paletteID]
+    }
+
+    canvas = swapCanvas(canvas, basePalette, newPalette)
+
+    return canvas
   }
 
   async exportAs(filext, metadata) {

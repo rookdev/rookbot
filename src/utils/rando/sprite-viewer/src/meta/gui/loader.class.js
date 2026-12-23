@@ -1,7 +1,6 @@
 // My Classes
 const { ZSPRFile } = require('../../classes/container/zspr.class')
 const { PNGFile } = require('../../classes/container/png.class')
-const { SPRFile } = require('../../classes/container/spr.class')
 const { RDCFile } = require('../../classes/container/rdc.class')
 
 // My Helpers
@@ -46,11 +45,16 @@ class Loader {
 
     if (!ext) { return }
 
-    // console.log(` Filepath: ${path.join(fileparts[0],fileparts[1])}`)
-    console.log(`   Filename: ${filename}`)
-    console.log(`   Ext:      ${ext}`)
+    let padLimit = "ZPACK Version: ".length
 
-    console.log(`   Detected: ${ext.toUpperCase()}`)
+    let msgs = [
+      // ["Filepath",path.join(fileparts[0],fileparts[1])],
+      ["Filename",filename],
+      ["Ext",ext],
+      ["Detected",ext.toUpperCase()]
+    ]
+
+    // console.log(` Filepath: ${path.join(fileparts[0],fileparts[1])}`)
     switch(ext.toLowerCase()) {
       case "png":
         // PNG
@@ -62,13 +66,18 @@ class Loader {
         break
       case "spr":
         // SPR
-        this.container = new SPRFile()
+        this.container = new ZSPRFile()
+        this.container.version = 0x00
         break
       case "zspr":
         // ZSPR
         this.container = new ZSPRFile()
         break
     }
+
+    msgs.push(
+      [ext.toUpperCase() + " Version",this.container?.version]
+    )
 
     this.container.metadata               = fileparts[2] ?? {}
     this.container.consoleID              = this.consoleID
@@ -85,15 +94,21 @@ class Loader {
       this.container.spriteVersion     = spriteVersionCheck
       this.container.metadata.version  = this.container.spriteVersion
     }
-    console.log(`   Slug:     ${this.container.file_slug}`)
-    console.log(`   Version:  ${this.container.spriteVersion}`)
+    msgs.push(
+      ["Slug",this.container.file_slug],
+      ["Version",this.container.spriteVersion]
+    )
 
     if (globalFuncs.empty(this.container.metadata)) {
       this.container.metadata = {}
     }
 
     this.container.metadata.crc32 = Math.abs(CRC32.buf(data)).toString(16)
-    console.log(`   CRC32:    ${this.container.metadata.crc32}`)
+    msgs.push(
+      ["CRC32",this.container.metadata.crc32]
+    )
+
+    console.log(msgs.map(ele => { return ("   " + (ele[0] + ":").padEnd(padLimit) + ele[1]) }).join("\n"))
 
     let inputFileClassName = Object.getPrototypeOf(this.container)?.constructor?.name ?? "???"
     console.log(`   >${inputFileClassName}.readFile()`)

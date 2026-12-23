@@ -85,10 +85,6 @@ class SpriteData {
 
   async applyPalette(canvas, paletteID) {
     // Apply palette
-    // FIXME: Get Gloves option (secondary palette modifier)
-    // this.getPalette(string: paletteID | string[]: paletteIDs)
-    // Default just gets this.palettes[paletteID]
-    // Z3Link gets this.palettes[paletteID] and swaps in this.palettes.gloves[x] accordingly
     let basePalette = this.palettes[this.paletteNames[0]]
     let newPalette = this.palettes[paletteID]
     canvas = swapCanvas(canvas, basePalette, newPalette)
