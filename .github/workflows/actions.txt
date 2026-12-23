@@ -1,7 +1,7 @@
 ┌---------------------------------------------┐
 | .\.github\actions\get-parent-dir\action.yml |
 ├------------------------------------------------------------------- 
-| mad9000/actions-find-and-replace-string 	6         	6 |
+| mad9000/actions-find-and-replace-string 	v7.0.0    	v7.0.0 |
 └------------------------------------------------------------------- 
 
 ┌--------------------------------------┐
@@ -21,7 +21,7 @@
 | actions/deploy-pages                    	v5.0.1    	v5.0.1 |
 | actions/download-artifact               	v8.0.2    	v8.0.2 |
 | actions/setup-python                    	v7.1.0    	v7.1.0 |
-| actions/upload-pages-artifact           	v5.0.0    	v5.0.0 |
+| actions/upload-pages-artifact           	v5.0.1    	v5.0.1 |
 └------------------------------------------------------------------- 
 
 ┌---------------------------------┐

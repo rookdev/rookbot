@@ -9,8 +9,8 @@ on: [push, pull_request]
 #########
 # actions/checkout@v7.0.1
 # actions/setup-python@v7.1.0
-# rookdev/rookbot/install
-# rookdev/rookbot/test
+# actions/upload-pages-artifact@v5.0.1
+# actions/deploy-pages@v5.0.1
 
 #########
 # runners
@@ -99,7 +99,7 @@ jobs:
       # upload pages artifact for later step
       - name: 🔼Upload Pages Artifact
         id: deployment
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           name: pages-${{ matrix.os-name }}
           path: ${{ steps.parentDir.outputs.parentDir }}/pages
