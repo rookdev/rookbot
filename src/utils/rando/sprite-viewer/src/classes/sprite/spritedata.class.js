@@ -10,6 +10,10 @@ const {
   expandCanvas
 } = require('../../utils/canvas')
 
+// Native Modules
+const path = require('path')
+const fs = require('fs')
+
 const SPRITESIZE = 896 * 32 // bytes
 const BPPI = [
   [0, 0],
@@ -281,6 +285,116 @@ class SpriteData {
       } else {
         console.log(`  ${Object.getPrototypeOf(this).constructor.name}:exportAs${filext.toUpperCase()}(): NYI`)
       }
+    }
+  }
+
+  async exportPalette() {
+    let palData = await this.getBinaryPalettes()
+
+    let filename = this.file_slug
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+    filename += ".palette"
+
+    fs.writeFileSync(
+      path.join(
+        this.SPRITE_RESOURCE_PATH.replace("app","user"),
+        "sheets",
+        "output",
+        "binaries",
+        filename
+      ),
+      Buffer.from(palData)
+    )
+  }
+  async exportTextPalette(mode="pdn", metadata) {
+    let lines = []
+    let line = ""
+    if (mode == "aspr") {
+      lines.push("---")
+      for (let [paletteID, palette] of Object.entries(this.palettes)) {
+        lines.push(`${paletteID}:`)
+        let i = 0
+        for (let pixel of palette) {
+          line = `    col${i.toString(16).toUpperCase()}: (${pixel.slice(0,3).join(', ')})`
+          lines.push(line)
+          i++
+        }
+      }
+    } else if (mode == "gimp") {
+      let paletteID = this.paletteNames[0]
+      let palette = this.palettes[paletteID]
+      lines.push("GIMP Palette")
+      let meta = [
+        ["Base Sprite Name", this.spriteID],
+        ["Base Palette Name", paletteID],
+        ["Base Game Name", `${this.consoleID}/${this.gameID}`],
+        ["Custom Sprite Name", metadata["sprite.name"]],
+        ["Author", metadata["author.name"]],
+        ["Columns", "0"]
+      ]
+      for (let [label, value] of meta) {
+        lines.push((label+":").padEnd(20) + value)
+      }
+      lines.push("#")
+      for (let pixel of palette) {
+        lines.push(pixel.slice(0,3).map(e => (e+"").padStart(3)).join(' '))
+      }
+    } else if (mode == "jasc") {
+      let paletteID = this.paletteNames[0]
+      let palette = this.palettes[paletteID]
+      lines.push("JASC-PAL")
+      lines.push("0100")
+      lines.push("16")
+      for (let pixel of palette) {
+        lines.push(pixel.slice(0,3).join(' '))
+      }
+    } else if (mode == "pdn") {
+      let paletteID = this.paletteNames[0]
+      let palette = this.palettes[paletteID]
+      lines.push(
+...`; paint.net Palette File
+; Lines that start with a semicolon are comments
+; Colors are written as 8-digit hexadecimal numbers: aarrggbb
+; For example, this would specify green: FF00FF00
+; The alpha ('aa') value specifies how transparent a color is. FF is fully opaque, 00 is fully transparent.
+; A palette must consist of ninety six (96) colors. If there are less than this, the remaining color
+; slots will be set to white (FFFFFFFF). If there are more, then the remaining colors will be ignored.
+;`.split("\n")
+      )
+      let meta = [
+        ["Base Sprite Name", this.spriteID],
+        ["Base Palette Name", paletteID],
+        ["Base Game Name", `${this.consoleID}/${this.gameID}`],
+        ["Custom Sprite Name", metadata["sprite.name"]],
+        ["Author", metadata["author.name"]]
+      ]
+      for (let [label, value] of meta) {
+        lines.push(('; ' + label+":").padEnd(20+2) + value)
+      }
+      for (let pixel of palette) {
+        lines.push("FF" + pixel.slice(0,3).map(e => e.toString(16).padStart(2,'0').toUpperCase()).join(''))
+      }
+      for (let i = 0; i < 96-16; i++) {
+        lines.push("FF"+"FFFFFF")
+      }
+    }
+
+    if (lines.length > 0) {
+      lines.push("")
+      let filename = this.file_slug
+      if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+      filename += `.${mode}-palette`
+
+      fs.writeFileSync(
+        path.join(
+          this.SPRITE_RESOURCE_PATH.replace("app","user"),
+          "sheets",
+          "output",
+          "binaries",
+          filename
+        ),
+        lines.join("\n")
+      )
     }
   }
 

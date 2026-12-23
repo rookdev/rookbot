@@ -13,6 +13,9 @@ const {
   saveCanvas
 } = require('../../../utils/canvas')
 
+// Installed Modules
+const { create, convert } = require('xmlbuilder2')
+
 // Native Modules
 const path = require('path')
 const fs = require('fs')
@@ -381,6 +384,54 @@ module.exports = class Z3Link extends Zelda3 {
   }
   async exportAsZSPR(metadata) {
     await new ZSPRFile().save(this, metadata)
+  }
+  async exportAsZPACK(metadata) {
+    let filename = this.file_slug
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+
+    const obj = {
+      zpack: {
+        "@version": "1.0",
+        "@xmlns": "https://alttpr.com/zpack",
+        meta: {
+          name: metadata["sprite.name"],
+          author: metadata["author.name"],
+          version: this.spriteVersion,
+          game: `${this.consoleID}/${this.gameID}`
+        },
+        contents: {
+          file: [
+            {
+              "@target": "z3r.gfx.player",
+              "@author": metadata["author.name"],
+              "@name": "Player Sprite",
+              "@compressed": true,
+              "#": `${filename}.4bpp`
+            },
+            {
+              "@target": "z3r.palette.player",
+              "@author": metadata["author.name"],
+              "@name": "Player Palette",
+              "#": `${filename}.palette`
+            }
+          ]
+        }
+      }
+    }
+
+    const doc = create({ version: "1.0", encoding: "UTF-8" }, obj)
+    const xml = doc.end({ prettyPrint: true }) + "\n"
+
+    fs.writeFileSync(
+      path.join(
+        this.SPRITE_RESOURCE_PATH.replace("app","user"),
+        "sheets",
+        "output",
+        "binaries",
+        filename + ".zpack.xml"
+      ),
+      xml
+    )
   }
 
   async getLayout() {

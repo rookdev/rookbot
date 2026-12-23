@@ -248,6 +248,13 @@ async function main(
       await loader.container.sprite.exportAs(".rdc", loader.container.metadata)
       // ZSPR
       await loader.container.sprite.exportAs(".zspr", loader.container.metadata)
+      // ZPack
+      await loader.container.sprite.exportAs(".zpack", loader.container.metadata)
+
+      // TXT Palettes
+      for (let fmt of ["aspr","gimp","jasc","pdn"]) {
+        await loader.container.sprite.exportTextPalette(fmt, loader.container.metadata)
+      }
 
       // Zip up BINARIES_PATH
       filename = loader.container.sprite.file_slug
@@ -320,7 +327,7 @@ if (require.main === module) {
     // test = "fourswordslink.zspr"
 
     // Z3Link: ZSPR (+Yellow)
-    // test = "swatchy.3.zspr"
+    test = "swatchy.3.zspr"
 
     // Z3Link: RDC
     // test = "link.rdc"
