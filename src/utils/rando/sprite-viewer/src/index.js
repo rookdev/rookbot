@@ -5,6 +5,7 @@ const { Loader } = require('./meta/gui/loader.class')
 const stringFuncs = require('../../../primitives/stringFuncs')
 const fileFuncs = require('./utils/fs/fileFuncs')
 const {
+  makeCanvas,
   saveCanvas,
   copyCanvas
 } = require('./utils/canvas')
@@ -118,6 +119,19 @@ async function main(
             paletteBlockCanvas,
             savePath
           )
+
+          if (`${loader.container.sprite.consoleID}/${loader.container.sprite.gameID}/${loader.container.sprite.spriteID}` == "snes/zelda3/link") {
+            let doiPalettes = await loader.container.sprite.getBinaryPalettes("z3doi")
+            let z3doiPaletteBlockCanvas = makeCanvas(5,16)
+            let z3doiPaletteBlockCanvasCTX = z3doiPaletteBlockCanvas.getContext("2d")
+            let imageData = z3doiPaletteBlockCanvasCTX.createImageData(z3doiPaletteBlockCanvas.width, z3doiPaletteBlockCanvas.height)
+            imageData.data.set(doiPalettes.flat())
+            z3doiPaletteBlockCanvasCTX.putImageData(imageData,0,0)
+            saveCanvas(
+              z3doiPaletteBlockCanvas,
+              savePath.replace("palette_block","z3doi_palette_block")
+            )
+          }
         }
         // Sheet
         if (exportItem?.type == "sheet") {
@@ -319,7 +333,7 @@ if (require.main === module) {
 
     // Z3Link: PNG
     let test = "link.png"
-    // test = "swatchy.png"
+    test = "swatchy.png"
 
     // Z3Link: ZSPR
     // test = "swatchy.zspr"
@@ -327,16 +341,16 @@ if (require.main === module) {
     // test = "fourswordslink.zspr"
 
     // Z3Link: ZSPR (+Yellow)
-    test = "swatchy.3.zspr"
+    // test = "swatchy.3.zspr"
 
     // Z3Link: RDC
     // test = "link.rdc"
 
     // Z3Link: SPR
-    // test = "pika.spr"
+    test = "pika.spr"
 
     // M3Samus: PNG
-    // test = "samus.png"
+    test = "samus.png"
     // test = "megamanx.png"
 
     // test = ["link.rdc","fourswordslink.3.zspr","swatchy.3.zspr","swatchy.2.zspr"]

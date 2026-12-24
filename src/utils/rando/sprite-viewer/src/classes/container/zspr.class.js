@@ -42,6 +42,7 @@ class ZSPRFile extends Container {
       this.consoleID  = "snes"
       this.gameID     = "zelda3"
       this.spriteID   = "link"
+      this.spriteType = 0x0001
       sprDataOffset   = 0x0000
       sprDataLength   = 0x7000
       palDataOffset   = 0x7000
@@ -90,7 +91,7 @@ class ZSPRFile extends Container {
       this.spriteType = responses["Sprite Type ID"]
 
       if (this.spriteType !== 0x01) {
-        throw new Error("Not a Player Sprite")
+        throw new Error(`Not a Player Sprite: [${this.spriteType}]`)
       }
 
       for (let [chunkLabel,chunkData] of Object.entries(manifest.metadata)) {
@@ -245,7 +246,7 @@ class ZSPRFile extends Container {
     )
 
     let values = {
-      "ZSPR Version Number":    zsprSprite.version,
+      "ZSPR Version":           zsprSprite.version,
       "Checksum":               0x00000000,
       "Sprite Data Location":   pixelLocation,
       "Sprite Data Length":     sprPixels.length,

@@ -75,9 +75,9 @@ class Loader {
         break
     }
 
-    msgs.push(
-      [ext.toUpperCase() + " Version",this.container?.version]
-    )
+    // msgs.push(
+    //   [ext.toUpperCase() + " Version",this.container?.version]
+    // )
 
     this.container.metadata               = fileparts[2] ?? {}
     this.container.consoleID              = this.consoleID

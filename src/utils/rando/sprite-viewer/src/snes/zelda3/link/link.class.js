@@ -254,34 +254,59 @@ module.exports = class Z3Link extends Zelda3 {
   async getBinaryPalettes(mode="modern") {
     // Palette Data
     let palettes = []
-    for (let [paletteID, palette] of Object.entries(this.palettes)) {
-      if (paletteID == "yellow") { continue }
-      if (paletteID == "gloves") { continue }
-      if (mode == "modern") {
-        palette = palette.slice(1)
-      }
-      palettes.push(...palette)
-      if (paletteID == "red") {
-        if (this.supportsYellowMail) {
-          palette = this.palettes.yellow
-          if (mode == "modern") {
-            palette = palette.slice(1)
+    if ([
+      "modern",
+      "ancient",
+      null
+    ].includes(mode)) {
+      for (let [paletteID, palette] of Object.entries(this.palettes)) {
+        if (paletteID == "yellow") { continue }
+        if (paletteID == "gloves") { continue }
+        if (mode == "modern") {
+          palette = palette.slice(1)
+        }
+        palettes.push(...palette)
+        if (paletteID == "red") {
+          if (this.supportsYellowMail) {
+            palette = this.palettes.yellow
+            if (mode == "modern") {
+              palette = palette.slice(1)
+            }
+            palettes.push(...palette)
           }
-          palettes.push(...palette)
+        }
+      }
+      if (mode == "modern") {
+        palettes.push(...this.palettes.gloves)
+      }
+      // console.log("Palette Keys", Object.keys(this.palettes))
+      // console.log("All Palettes", this.palettes)
+      // console.log("Gathered Palettes", palettes)
+      let bgrs = []
+      for (let pixel of palettes) {
+        bgrs.push(...(await this.convertRGBAArrayToBGR(pixel)))
+      }
+      palettes = Buffer.from(bgrs)
+    } else if (mode == "z3doi") {
+      let paletteKeys = [ "green", "blue", "red", "yellow", "bunny" ]
+      if (!this.supportsYellowMail) {
+        paletteKeys[paletteKeys.indexOf("yellow")] = "green"
+      }
+      for (let i = 0; i < this.palettes.green.length; i++) {
+        for (let paletteID of paletteKeys) {
+          let pixel = this.palettes[paletteID][i]
+          if (i == 0) {
+            if (["blue","red","yellow"].includes(paletteID)) {
+              let glovesI =["blue","red","yellow"].indexOf(paletteID)
+              if (this.palettes.gloves[glovesI]) {
+                pixel = this.palettes.gloves[glovesI]
+              }
+            }
+          }
+          palettes.push(pixel)
         }
       }
     }
-    if (mode == "modern") {
-      palettes.push(...this.palettes.gloves)
-    }
-    // console.log("Palette Keys", Object.keys(this.palettes))
-    // console.log("All Palettes", this.palettes)
-    // console.log("Gathered Palettes", palettes)
-    let bgrs = []
-    for (let pixel of palettes) {
-      bgrs.push(...(await this.convertRGBAArrayToBGR(pixel)))
-    }
-    palettes = Buffer.from(bgrs)
 
     return palettes
   }
