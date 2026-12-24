@@ -14,6 +14,7 @@
   "dependencies": {
     "@archiver/archiver": "^0.3.0",
     "canvas": "^3.2.5",
+    "js-yaml": "^5.6.1",
     "tesseract.js": "^7.0.0",
     "xmlbuilder2": "^5.1.4"
   }

@@ -252,7 +252,7 @@ async function main(
       if (loader.container.spriteVersion) { filename += `.${loader.container.sprite.spriteVersion}` }
       fs.writeFileSync(
         path.join(BINARIES_PATH, `${filename}.json`),
-        JSON.stringify(loader.container.metadata,null,2)
+        JSON.stringify(loader.container.metadata,null,2) + "\n"
       )
       // 4BPP
       await loader.container.sprite.exportAs(".4bpp", loader.container.metadata)
@@ -262,6 +262,8 @@ async function main(
       await loader.container.sprite.exportAs(".rdc", loader.container.metadata)
       // ZSPR
       await loader.container.sprite.exportAs(".zspr", loader.container.metadata)
+      // ZHX
+      await loader.container.sprite.exportAs(".zhx", loader.container.metadata)
       // ZPack
       await loader.container.sprite.exportAs(".zpack", loader.container.metadata)
 
@@ -333,7 +335,7 @@ if (require.main === module) {
 
     // Z3Link: PNG
     let test = "link.png"
-    test = "swatchy.png"
+    // test = "swatchy.png"
 
     // Z3Link: ZSPR
     // test = "swatchy.zspr"
@@ -341,16 +343,16 @@ if (require.main === module) {
     // test = "fourswordslink.zspr"
 
     // Z3Link: ZSPR (+Yellow)
-    // test = "swatchy.3.zspr"
+    test = "swatchy.3.zspr"
 
     // Z3Link: RDC
     // test = "link.rdc"
 
     // Z3Link: SPR
-    test = "pika.spr"
+    // test = "pika.spr"
 
     // M3Samus: PNG
-    test = "samus.png"
+    // test = "samus.png"
     // test = "megamanx.png"
 
     // test = ["link.rdc","fourswordslink.3.zspr","swatchy.3.zspr","swatchy.2.zspr"]

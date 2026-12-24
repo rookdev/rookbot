@@ -383,7 +383,7 @@ class SpriteData {
       lines.push("")
       let filename = this.file_slug
       if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
-      filename += `.${mode}-palette`
+      filename += `.palette-${mode}`
 
       fs.writeFileSync(
         path.join(

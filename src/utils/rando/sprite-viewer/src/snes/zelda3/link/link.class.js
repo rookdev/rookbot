@@ -15,6 +15,7 @@ const {
 
 // Installed Modules
 const { create, convert } = require('xmlbuilder2')
+const yaml = require('js-yaml')
 
 // Native Modules
 const path = require('path')
@@ -410,6 +411,56 @@ module.exports = class Z3Link extends Zelda3 {
   async exportAsZSPR(metadata) {
     await new ZSPRFile().save(this, metadata)
   }
+  async exportAsZHX(metadata) {
+    let filename = this.file_slug
+    if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
+
+    let zhx = {
+      meta: {
+        game: `${this.consoleID}/${this.gameID}`,
+        package: {
+          name: metadata["sprite.name"],
+          author: metadata["author.name"],
+          name_rom: metadata["sprite.name"].replace(/[^a-z0-9]/gi, ''),
+          author_rom: metadata["author.name"].replace(/[^a-z0-9]/gi, '')
+        }
+      },
+      included: [
+        [
+          {
+            file: `${filename}.4bpp`,
+            read: "raw",
+            type: "PlayerGraphics"
+          },
+          {
+            file: `${filename}.pal`,
+            read: "raw",
+            type: "PlayerPalette"
+          },
+          {
+            file: `${filename}.png`,
+            type: "PlayerPreview"
+          }
+        ]
+      ]
+    }
+
+    let lines = [
+      "---"
+    ]
+    lines.push(...yaml.dump(zhx).split("\n"))
+
+    fs.writeFileSync(
+      path.join(
+        this.SPRITE_RESOURCE_PATH.replace("app","user"),
+        "sheets",
+        "output",
+        "binaries",
+        filename + ".zhx.yml"
+      ),
+      lines.join("\n")
+    )
+  }
   async exportAsZPACK(metadata) {
     let filename = this.file_slug
     if (this.spriteVersion) { filename += `.${this.spriteVersion}` }
@@ -437,7 +488,7 @@ module.exports = class Z3Link extends Zelda3 {
               "@target": "z3r.palette.player",
               "@author": metadata["author.name"],
               "@name": "Player Palette",
-              "#": `${filename}.palette`
+              "#": `${filename}.pal`
             }
           ]
         }
