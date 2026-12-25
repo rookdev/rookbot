@@ -351,162 +351,9 @@ class RookCommand {
   async print_it(client, interaction, pages) {
     this.messages.push(`/${this.totalCmdName}: Print it... DEPRECATED`)
 
-    // If no page, set to built Embed Properties
-    if (!pages || (pages.length == 0)) {
-      pages = [ this.props ]
-    }
-
-    // If we've got pages
-    if (pages) {
-      let i = 0
-      // Cycle through them
-      for (let page of pages) {
-        // Initialize Entities
-        if (!page?.entities) {
-          page.entities = {}
-        }
-        // Default PlayerTypes to Bot|Caller
-        if (!page?.playerTypes) {
-          page.playerTypes = {
-            user: "bot",
-            target: "caller"
-          }
-        }
-        // FIXME: Standardize Discord icons
-        // Discord Entity
-        page.entities.discord = {
-          type:   "discord",
-          id:     0,
-          name:   "Discord",
-          url:    "http://example.com/discord",
-          avatar: "https://cdn.iconscout.com/icon/free/png-512/free-discord-logo-icon-download-in-svg-png-gif-file-formats--social-media-pack-logos-icons-3073764.png?f=webp&w=256",
-          tag:    "discord"
-        }
-
-        // Bot Entity
-        page.entities.bot = {
-          type:   "bot",
-          id:     client.user.id,
-          name:   client.user.displayName,
-          url:    "http://example.com/bot",
-          avatar: await client.user.displayAvatarURL({ size: 128 }),
-          tag:    client.user.tag
-        }
-
-        let guild = await this.getGuild(client, interaction)
-        // If we've got an Interaction
-        if (interaction?.id) {
-          // Get Guild version of Client User
-          let clientMember = guild?.members.me
-          // Get Guild version of Caller
-          let callerMember = await interaction?.member
-
-          // Guild Client Entity
-          if (clientMember) {
-            page.entities.botMember = {
-              type:   "botMember",
-              id:     clientMember.id,
-              name:   clientMember.displayName,
-              url:    "http://example.com/botMember",
-              avatar: await clientMember.displayAvatarURL({ size: 128 }),
-              tag:    clientMember.user.tag
-            }
-          }
-
-          if (interaction?.user) {
-            // Caller Entity
-            page.entities.caller = {
-              type:   "caller",
-              id:     interaction.user.id,
-              name:   interaction.user.displayName,
-              url:    "http://example.com/caller",
-              tag:    interaction.user.tag
-            }
-            if (typeof interaction.user?.displayAvatarURL === "function") {
-              page.entities.caller.avatar = await interaction.user.displayAvatarURL({ size: 128 })
-            }
-          }
-
-          // Guild Caller Entity
-          if (callerMember) {
-            page.entities.callerMember = {
-              type:   "callerMember",
-              id:     callerMember.id,
-              name:   callerMember.displayName,
-              url:    "http://example.com/callerMember",
-              tag:    callerMember.user.tag
-            }
-            if (typeof callerMember?.displayAvatarURL === "function") {
-              page.entities.callerMember.avatar = await callerMember.displayAvatarURL({ size: 128 })
-            }
-          }
-
-          // If there's no Guild Entity set yet
-          //  Set it
-          if ((!page.entities?.guild) && (guild)) {
-            page.entities.guild = {
-              type:   "guild",
-              id:     guild?.id,
-              name:   guild?.name,
-              url:    "http://example.com/guild",
-              avatar: globalFuncs.isStoat(client) ? "" : await guild?.iconURL({ size: 128 })
-            }
-          }
-        }
-
-        // Prefer Member version over Base version
-        for (let playerType of ["user", "target"]) {
-          for (let entityType of ["bot", "caller"]) {
-            if (page.playerTypes[playerType] == entityType) {
-              let memberType = entityType + "Member"
-              if (page.entities[memberType]) {
-                page.playerTypes[playerType] = memberType
-              }
-            }
-          }
-        }
-
-        // Set User & Target Players
-        page.players = {
-          user: page.entities[page.playerTypes.user],
-          target: page.entities[page.playerTypes.target]
-        }
-
-        // If it's Ephemeral, all need to be Ephemeral
-        if (page?.ephemeral && page.ephemeral) {
-          // this.messages.push(`/${this.totalCmdName}: Page ${i} is Ephemeral`)
-          this.ephemeral = true
-        }
-
-        // Build Printing message
-        let msg = `/${this.totalCmdName}: Printing `
-        if (page?.full && !page.full) {
-          msg += "slimbed "
-          this.pages[i] = await new SlimEmbed(client, page)
-        } else if (page?.plain && page.plain) {
-          msg += "plain   "
-          this.pages[i] = await new RookPlain(client, page)
-        } else {
-          msg += "embed   "
-          this.pages[i] = await new RookEmbed(client, page)
-        }
-        msg += ((i+1)+"").padStart(2,'0')
-        msg += '/'
-        msg += ((pages.length)+"").padStart(2,'0')
-        msg += "..."
-        let title = page?.caption?.text ?? page?.title?.text ?? ""
-        msg += `[${title}]`
-        this.messages.push(msg)
-        i++
-      }
-
-      // Return the pages we built
-      return this.pages
-    }
-
     // If we didn't build pages,
     //  Return whether or not we generated an error
-    return !this.error
+    return false
   }
 
   async send(client, interaction, pages, independent=false, hasDeferred=false) {
@@ -541,6 +388,15 @@ class RookCommand {
   async printMessages() {
     this.messages = this.messages.filter(item=>item !== "")
     if (this.messages.length) {
+      let messages = this.messages
+      let i = 0
+      for (let message of messages) {
+        if (typeof message == "object") {
+          message = JSON.stringify(message)
+          messages[i] = message
+        }
+        i++
+      }
       console.log(this.messages.join("\n"))
     }
   }
@@ -576,6 +432,7 @@ class RookCommand {
   }
 
   async execute(client, interaction, coptions, independent=false) {
+    this.pages = [] // zero-out pages
     if (interaction) {
       if (typeof interaction.deferReply === "function") {
         let intOptions = {}
@@ -792,7 +649,7 @@ class RookCommand {
       if (!this.pages.length) {
         this.pages = [ this.props ]
       }
-      let rmessage = await new RookMessage(
+      let rmessage = new RookMessage(
         client,
         interaction,
         {

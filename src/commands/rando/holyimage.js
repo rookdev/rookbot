@@ -58,7 +58,6 @@ module.exports = class HolyImageCommand extends RookCommand {
   async action(client, interaction, coptions) {
     let gameID = coptions['game-id'] ?? "z3r"     // Get Game ID
     let slugID = coptions['slug-id'] ?? "verify"  // Get Slug ID
-    // this.messages.push(gameID,slugID)
 
     // Get Game Names
     let gameNames = await fileFuncs.getAURL(
@@ -135,6 +134,14 @@ module.exports = class HolyImageCommand extends RookCommand {
           name: "Holy Image",
           avatar: image_url
         }
+      }
+
+      if (image["discord-image"]) {
+        let discord_image_url = image["discord-image"]
+        if(discord_image_url.indexOf("http://") < 0 && discord_image_url.indexOf("https://") < 0) {
+          discord_image_url = `http://alttp.mymm1.com/holyimage/${discord_image_url}`
+        }
+        this.props.image = { image: discord_image_url }
       }
 
       let interactionGuild = await this.getGuild(client, interaction)

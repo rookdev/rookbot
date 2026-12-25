@@ -229,7 +229,7 @@ class RookMessage {
     this.messages.push(`/${this.name}: Print it...`)
 
     // If no page, set to built Embed Properties
-    if (!this.pages || (this.pages.length == 0)) {
+    if ((!this.pages) || (this.pages.length == 0)) {
       this.pages = [ this.props ]
     }
 
@@ -394,7 +394,7 @@ class RookMessage {
           (!page.full)
         ) {
           msg += "slimbed "
-          this.pages[i] = await new SlimEmbed(this.client, page)
+          this.pages[i] = new SlimEmbed(this.client, page)
         } else if (
           (
             (page?.plain) &&
@@ -403,10 +403,10 @@ class RookMessage {
           (globalFuncs.isStoat(this.client))
         ) {
           msg += "plain   "
-          this.pages[i] = await new RookPlain(this.client, page)
+          this.pages[i] = new RookPlain(this.client, page)
         } else {
           msg += "embed   "
-          this.pages[i] = await new RookEmbed(this.client, page)
+          this.pages[i] = new RookEmbed(this.client, page)
         }
         msg += ((i+1)+"").padStart(2,'0')
         msg += '/'
