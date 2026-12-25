@@ -66,9 +66,9 @@
         "mysterypaintwo": "0x5F5F90",
         "github": "0xFFFFFF"
       },
-      "travis": {
-        "author": "Travis CI",
-        "avatar": "https://travis-ci.com/images/logos/TravisCI-Mascot-pride.png"
+      "actions": {
+        "author": "actions",
+        "avatar": "https://github.com/fluidicon.png"
       },
       "timezone": "America/Los_Angeles"
     }

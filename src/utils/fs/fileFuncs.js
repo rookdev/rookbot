@@ -15,10 +15,11 @@ function getAPath(directory=[], filename="") {
   if (
     directory[0] &&
     (
-      directory[0].includes(`home${path.sep}minerva`) ||
-      directory[0].includes(`home${path.sep}runner`) ||
-      directory[0].includes(`opt${path.sep}rookbot`) ||
-      directory[0].includes(`opt${path.sep}minrook`) ||
+      directory[0].includes(`home${path.sep}minerva`) ||  // HP All-in-One
+      directory[0].includes(`home${path.sep}runner`) ||   // GHA
+      directory[0].includes(`opt${path.sep}rookbot`) ||   // rookbot
+      directory[0].includes(`opt${path.sep}minrook`) ||   // minrook
+      directory[0].includes(`mnt${path.sep}c`) ||         // GHA Emulator
       directory[0].includes(`:${path.sep}`) ||
       directory[0].includes(`:${path.sep}${path.sep}`)
     )

@@ -12,6 +12,11 @@ __pycache__
 resources/user/*
 src/utils/rando/sprite-viewer*/resources/user/*
 
+# GHA Emulator Artifacts
+.artifacts/*
+# GHA Emulator gh-pages
+pages/*
+
 # MongoDB scratch files
 src/mongodb/output/*
 

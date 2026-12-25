@@ -37,8 +37,8 @@ def prepare_discord_notif():
 
     env = common.prepare_env()  # get env vars
 
-    env["COMMIT_AUTHOR"] = CI_SETTINGS["common"]["prepare_discord_notif"]["travis"]["author"]
-    env["COMMIT_AVATAR"] = CI_SETTINGS["common"]["prepare_discord_notif"]["travis"]["avatar"]
+    env["COMMIT_AUTHOR"] = CI_SETTINGS["common"]["prepare_discord_notif"]["actions"]["author"]
+    env["COMMIT_AVATAR"] = CI_SETTINGS["common"]["prepare_discord_notif"]["actions"]["avatar"]
     commits = []
     query = ""
     timestamp = ""
@@ -214,12 +214,15 @@ def prepare_discord_notif():
     DISCORD_WEBHOOK = os.environ.get("DISCORD_WEBHOOK")
 
     if DISCORD_WEBHOOK:
-        # send request
-        r = requests.post(
-            DISCORD_WEBHOOK,
-            data=json.dumps(payload),
-            headers={"Content-type": "application/json"}
-        )
+        if not os.environ.get("ACT"):
+            # send request
+            r = requests.post(
+                DISCORD_WEBHOOK,
+                data=json.dumps(payload),
+                headers={"Content-type": "application/json"}
+            )
+        else:
+            print("Running in ACT")
     else:
         print("No Webhook URL")
         print(json.dumps(payload,indent=2))

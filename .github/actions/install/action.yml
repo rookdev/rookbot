@@ -1,4 +1,4 @@
-name: 💿Install
+name: 💿 Install
 description: Install app
 inputs:
   calling-job:
@@ -15,18 +15,19 @@ inputs:
 # actions
 #########
 # actions/setup-python@v7.1.0
-# actions/upload-artifact@v7.0.2
+# actions/upload-artifact@v5
+## actions/upload-artifact@v7.0.2
 
 runs:
   using: "composite"
   steps:
     # install python
-    - name: 💿Install Python
+    - name: 💿 Install Python
       uses: actions/setup-python@v7.1.0
       with:
         python-version: ${{ inputs.python-version }}
     # install modules via pip
-    - name: 💿Install Modules
+    - name: 💿 Install Modules
       shell: bash
       env:
         OS_NAME: ${{ inputs.os-name }}
@@ -40,8 +41,8 @@ runs:
         echo "PipLine"
         cat ./resources/user/meta/manifests/pipline.txt
     # upload pipline
-    - name: 🔼Upload PipLine
-      uses: actions/upload-artifact@v7.0.2
+    - name: 🔼 Upload PipLine
+      uses: actions/upload-artifact@v5
       with:
         name: pipline-${{ inputs.calling-job }}-${{ inputs.os-name }}-py${{ inputs.python-version }}-pil${{ inputs.pillow-version }}
         path: ./resources/user/meta/manifests
