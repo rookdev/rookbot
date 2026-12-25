@@ -66,6 +66,7 @@ class RookCommand {
 
   init(client, props={}) {
     // Initialize global properties
+    this.channel      = null            // Bucket for Destination Channel
     this.pages        = []              // Bucket for Pages to Print
     this.content      = ""              // Message Content
     this.error        = false           // Did we have an error?
@@ -238,40 +239,43 @@ class RookCommand {
   async getChannel(client, interaction, channelTypes=[]) {
     // console.log(`Get ${channelTypes} of guild`)
     let guild = await this.getGuild(client, interaction)
-    if (guild && (!globalFuncs.empty(channelTypes))) {
-      // console.log(`Get ${channelTypes} of ${guild.name}`)
-      return await this.getCache(
-        client,
-        guild,
-        "channels",
-        channelTypes
-      )
-    } else {
-      // Interaction Channel
-      if (interaction?.channel) {
-        // console.log("INTERACTION CHANNEL")
-        return interaction.channel
+
+    if (guild) {
+      if (!globalFuncs.empty(channelTypes)) {
+        // console.log(`Get ${channelTypes} of ${guild.name}`)
+        return await this.getCache(
+          client,
+          guild,
+          "channels",
+          channelTypes
+        )
       }
-      // User DM Channel
-      if ((interaction?.user) && (interaction?.user?.dmChannel)) {
-        // console.log("USER DM CHANNEL")
-        return interaction.user.dmChannel
+    }
+
+    // Interaction Channel
+    if (interaction?.channel) {
+      // console.log("INTERACTION CHANNEL")
+      return interaction.channel
+    }
+    // User DM Channel
+    if ((interaction?.user) && (interaction?.user?.dmChannel)) {
+      // console.log("USER DM CHANNEL")
+      return interaction.user.dmChannel
+    }
+    // User DM Channel via Interaction Channel ID comparison
+    if (
+      (interaction?.user) &&
+      (interaction?.channelId)
+    ) {
+      let dmChannel = await interaction.user.createDM()
+      if (dmChannel.id == interaction.channelId) {
+        // console.log("INTERACTION DM CHANNEL")
+        return dmChannel
       }
-      // User DM Channel via Interaction Channel ID comparison
-      if (
-        (interaction?.user) &&
-        (interaction?.channelId)
-      ) {
-        let dmChannel = await interaction.user.createDM()
-        if (dmChannel.id == interaction.channelId) {
-          // console.log("INTERACTION DM CHANNEL")
-          return dmChannel
-        }
-      }
-      if (interaction?.channel?.recipient) {
-        // console.log("RECIPIENT CHANNEL")
-        return interaction.channel.recipient
-      }
+    }
+    if (interaction?.channel?.recipient) {
+      // console.log("RECIPIENT CHANNEL")
+      return interaction.channel.recipient
     }
 
     // console.log("CAN'T FIND A CHANNEL")
@@ -517,12 +521,17 @@ class RookCommand {
     // If there's no channel defined, try to get it
     if (!this.channel) {
       // Sent Channel
-      if ((!this.channel) && (coptions?.channel)) { this.channel = coptions.channel }
+      if ((!this.channel) && (coptions?.channel)) {
+        this.channel = coptions.channel
+        // this.messages.push(`Sent Channel: ${this.channel?.name}`)
+      }
       // Calculate channel
       this.channel = await this.getChannel(client, interaction)
+      // this.messages.push(`Calculate Channel: ${this.channel?.name}`)
       // Default channel
       if ((!this.channel)) {
         this.channel = await this.getChannel(client, client, this.channelName)
+        // this.messages.push(`Default Channel: ${this.channel?.name}`)
       }
     }
 
