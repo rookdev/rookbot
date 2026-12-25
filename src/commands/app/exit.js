@@ -49,6 +49,9 @@ module.exports = class ExitCommand extends BotDevCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async execute(client, interaction, coptions={}, independent=false) {
+    if (!this?.props?.title) {
+      this.props.title = {}
+    }
     // If we can defer, do it
     if (
       interaction &&

@@ -72,8 +72,14 @@ class RookCommand {
     this.ephemeral    = false           // Make sure Ephemeral Response
     this.testPageNum  = 0
 
-    // Set sent Embed properties
-    this.props = {...props}
+    if (props) {
+      // Set sent Embed properties
+      this.props = {...props}
+    } else {
+      this.props = {
+        title: {}
+      }
+    }
 
     // Default Embed:Full to true
     if (!Object.hasOwn(this.props, "full")) {
@@ -438,6 +444,9 @@ class RookCommand {
 
   async execute(client, interaction, coptions, independent=false) {
     this.init(client, {})
+    if (!this.props?.title) {
+      this.props.title = {}
+    }
     if (interaction) {
       if (typeof interaction.deferReply === "function") {
         let intOptions = {}
