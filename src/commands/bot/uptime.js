@@ -38,6 +38,9 @@ module.exports = class UptimeCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions={}) {
+    if (!this.props.title) {
+      this.props.title = {}
+    }
     this.props.title.emoji = await client.getEmoji(['actions','uptime'])
 
     // Get uptime

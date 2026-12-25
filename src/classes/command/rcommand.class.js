@@ -42,17 +42,7 @@ class RookCommand {
     this.errors           = require('../../dbs/errors.json')
     this.playerTypes      = setValue(comprops.playerTypes,      null)
 
-    this.init(props)
-  }
-
-  init(client, props={}) {
-    // Initialize global properties
-    this.profile      = client.profile  // Loaded Profile
-    this.pages        = []              // Bucket for Pages to Print
-    this.content      = ""              // Message Content
-    this.error        = false           // Did we have an error?
-    this.ephemeral    = false           // Make sure Ephemeral Response
-    this.testPageNum  = 0
+    this.profile          = client.profile  // Loaded Profile
 
     // Figure out if we're in Production or Development
     let PROD = false
@@ -70,6 +60,17 @@ class RookCommand {
       DEV = false
     }
     this.DEV = !PROD
+
+    this.init(props)
+  }
+
+  init(client, props={}) {
+    // Initialize global properties
+    this.pages        = []              // Bucket for Pages to Print
+    this.content      = ""              // Message Content
+    this.error        = false           // Did we have an error?
+    this.ephemeral    = false           // Make sure Ephemeral Response
+    this.testPageNum  = 0
 
     // Set sent Embed properties
     this.props = {...props}
