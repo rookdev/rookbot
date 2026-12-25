@@ -81,6 +81,7 @@ jobs:
     name: 🌎 -> 📦
     runs-on: ${{ matrix.os-name }}
     needs: [install-test]
+    if: ${{ !github.event.act }}
 
     strategy:
       matrix:
