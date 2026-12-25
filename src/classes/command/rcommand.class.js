@@ -42,6 +42,10 @@ class RookCommand {
     this.errors           = require('../../dbs/errors.json')
     this.playerTypes      = setValue(comprops.playerTypes,      null)
 
+    this.init(props)
+  }
+
+  init(client, props={}) {
     // Initialize global properties
     this.profile      = client.profile  // Loaded Profile
     this.pages        = []              // Bucket for Pages to Print
@@ -432,7 +436,7 @@ class RookCommand {
   }
 
   async execute(client, interaction, coptions, independent=false) {
-    this.pages = [] // zero-out pages
+    this.init(client, {})
     if (interaction) {
       if (typeof interaction.deferReply === "function") {
         let intOptions = {}
@@ -679,6 +683,7 @@ class RookCommand {
   }
 
   async test(client, interaction) {
+    this.init(client, {})
     await this.createFullCommandName(client, interaction)
 
     // If there's no channel defined, try to get it

@@ -1,11 +1,12 @@
 // @ts-nocheck
 
 // Command Option Types, Formatters: italic
-const { ApplicationCommandOptionType, italic } = require('discord.js')
+const { ApplicationCommandOptionType, italic, inlineCode, hyperlink, bold } = require('discord.js')
 // Base Rook Command
 const { RookCommand } = require('../../classes/command/rcommand.class')
 const globalFuncs = require('../../utils/primitives/globalFuncs')
 const fileFuncs = require('../../utils/fs/fileFuncs')
+const dbFuncs = require('../../utils/db/dbFuncs')
 
 module.exports = class HolyImageCommand extends RookCommand {
   constructor(client) {
@@ -56,8 +57,21 @@ module.exports = class HolyImageCommand extends RookCommand {
   // declare props: import('../../types/embed').EmbedProps
 
   async action(client, interaction, coptions) {
-    let gameID = coptions['game-id'] ?? "z3r"     // Get Game ID
-    let slugID = coptions['slug-id'] ?? "verify"  // Get Slug ID
+    let defaultGameID = "z3r"
+    let interactionGuild = await this.getGuild(client, interaction)
+    if (interactionGuild) {
+      let dbRes = await dbFuncs.getDB(interactionGuild.id,"meta")
+      if (dbRes[0]) {
+        let meta = dbRes[0]
+        if (meta?.holyimages) {
+          defaultGameID = meta.holyimages
+        }
+      }
+      this.messages.push(...dbRes[1])
+    }
+
+    let gameID = coptions['game-id'] ?? defaultGameID // Get Game ID
+    let slugID = coptions['slug-id'] ?? "verify"      // Get Slug ID
 
     // Get Game Names
     let gameNames = await fileFuncs.getAURL(
@@ -231,7 +245,27 @@ module.exports = class HolyImageCommand extends RookCommand {
       )
     } else {
       this.error = true
-      this.props.description = "Holy Image not found!"
+      let hyperlinks = [
+        hyperlink(
+          `${inlineCode(gameID)} Index Listing`,
+          `http://alttp.mymm1.com/holyimage/debug.php?game=${gameID}`
+        )
+      ]
+      if (gameID != defaultGameID) {
+        hyperlinks.push(
+          hyperlink(
+            `${inlineCode(defaultGameID)} Index Listing`,
+            `http://alttp.mymm1.com/holyimage/debug.php?game=${defaultGameID}`
+          )
+        )
+      }
+      this.props.description = [
+        `Holy Image ${inlineCode(gameID + '-' + slugID)} not found!`,
+        `Default ${inlineCode('gameID')} is set to ${inlineCode(defaultGameID)}.`,
+        "",
+        bold("Links"),
+        hyperlinks.join(", ")
+      ]
     }
 
     return !this.error
